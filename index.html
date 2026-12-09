@@ -6166,5 +6166,12 @@ document.addEventListener("click",function(ev){
 
 </script>
 <div id="printArea" aria-hidden="true"></div>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
