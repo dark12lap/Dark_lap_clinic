@@ -3496,6 +3496,7 @@ function openSettings(){
     +'<div class="authsub">'+esc(t("requireSignInSub"))+'</div></div>'
     +'<label class="switch"><input type="checkbox" id="s_authOn"'+(authCfg().on?" checked":"")+'><span></span></label></div>'
     +accListHtml()
+    +swSectionHtml()
     +'<div class="acchead">'+esc(t("addAccount"))+'</div>'
     +'<div class="field"><label for="a_user">'+esc(t("username"))+'</label><input id="a_user" type="text" autocapitalize="none" spellcheck="false"></div>'
     +'<div class="field"><label for="a_pass">'+esc(t("newPassword"))+'</label><input id="a_pass" type="password" autocomplete="new-password"></div>'
@@ -5910,7 +5911,8 @@ function gdRestore(){
   });
 }
 function gdriveSectionHtml(){
-  var h='<div class="authbox"><div class="authrow"><div><div class="authlabel">'+esc(t("gTitle"))+'</div>';
+  var h='<div class="authbox"><div class="authsub" style="margin:0 0 10px">'+esc(t("gOpt"))+'</div>';
+  h+='<div class="authrow"><div><div class="authlabel">'+esc(t("gTitle"))+'</div>';
   if(!gdLoaded()){
     h+='<div class="authsub">'+esc(t(location.protocol==="file:"?"gNeedLink":"gNoLib"))+'</div>';
   } else if(!gdReady()){
@@ -5978,7 +5980,8 @@ document.addEventListener("click",function(ev){
 (function(){
   var en=I18N.en, ar=I18N.ar;
   en.gTitle="Google Drive";
-  en.gOff="Not connected. Sign in with Google to keep a copy in your Drive.";
+  en.gOpt="Optional. The app works and saves everything on this phone without signing in. Signing in only adds a Drive backup copy.";
+  en.gOff="Not signed in.";
   en.gOn="Connected as {e}";
   en.gSignIn="Sign in with Google";
   en.gInOk="Signed in";
@@ -5997,7 +6000,8 @@ document.addEventListener("click",function(ev){
   en.gNoLib="Google did not load. Check the connection and reload.";
   en.gNotSet="Google is not set up yet.";
   ar.gTitle="جوجل درايف";
-  ar.gOff="مش متوصل. ادخل بحساب جوجل عشان يبقى عندك نسخة على درايف.";
+  ar.gOpt="اختياري. التطبيق شغال وبيحفظ كل حاجة على الموبايل من غير ما تدخل بحساب. الدخول بس بيضيف نسخة احتياطية على درايف.";
+  ar.gOff="مش داخل بحساب.";
   ar.gOn="متوصل بحساب {e}";
   ar.gSignIn="ادخل بحساب جوجل";
   ar.gInOk="تم تسجيل الدخول";
@@ -6103,6 +6107,59 @@ openSettings=function(){
   }catch(e){}
 })();
 /* ==================== SETTINGS FOLD - END ==================== */
+
+/* ==================== ACCOUNT SWITCH - BEGIN ====================
+   A second person may use the same phone. Switching between staff
+   accounts asks for the password of the account being entered, so
+   nobody lands in another person's session without it.
+   ============================================================= */
+function swSectionHtml(){
+  var list=accountsArr(), cur=String(sessionUser()||"");
+  var h='<div class="acchead">'+esc(t("swHead"))+'</div><div class="acclist">';
+  for(var i=0;i<list.length;i++){
+    var a=list[i], me=(String(a.user).toLowerCase()===cur.toLowerCase());
+    h+='<div class="accrow accitem"><span class="accname">'+esc(a.user)+'</span>'
+      +(me?'<span class="chip-btn" style="pointer-events:none;opacity:.7">'+esc(t("swNow"))+'</span>'
+          :'<button class="chip-btn" type="button" data-sw="'+esc(a.user)+'">'+esc(t("swBtn"))+'</button>')
+      +'</div>';
+  }
+  h+='</div><div class="authsub">'+esc(t("swHint"))+'</div>';
+  return h;
+}
+function swPrompt(u){
+  var a=accByName(u);
+  if(!a) return;
+  openSheetRaw(t("swTitle",{u:a.user}),
+    '<div class="authsub" style="margin:0 0 8px">'+esc(t("swSub"))+'</div>'
+    +'<div class="field"><label for="sw_pass">'+esc(t("password"))+'</label>'
+    +'<input id="sw_pass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false"></div>',
+    t("swGo"), function(){
+      var p=String((document.getElementById("sw_pass")||{}).value||"");
+      if(!accCheckPass(a,p)){ toast(t("wrongPass")); return; }
+      sessionSet(a.user);
+      closeSheet();
+      applyBrand();
+      renderView();
+      toast(t("swDone",{u:a.user}));
+    });
+}
+document.addEventListener("click",function(ev){
+  var n=ev.target;
+  while(n&&n!==document){ if(n.getAttribute&&n.getAttribute("data-sw")){ break; } n=n.parentNode; }
+  if(!n||n===document) return;
+  ev.preventDefault();
+  swPrompt(n.getAttribute("data-sw"));
+});
+(function(){
+  var en=I18N.en, ar=I18N.ar;
+  en.swHead="Switch account"; en.swBtn="Switch"; en.swNow="Signed in";
+  en.swHint="Switching asks for the password of the account you are entering.";
+  en.swTitle="Switch to {u}"; en.swSub="Enter this account's password."; en.swGo="Sign in"; en.swDone="Now using {u}";
+  ar.swHead="تغيير الحساب"; ar.swBtn="تغيير"; ar.swNow="الحساب الحالي";
+  ar.swHint="التبديل بيطلب كلمة سر الحساب اللي داخل عليه.";
+  ar.swTitle="الدخول بحساب {u}"; ar.swSub="اكتب كلمة سر الحساب ده."; ar.swGo="دخول"; ar.swDone="بقيت على حساب {u}";
+})();
+/* ==================== ACCOUNT SWITCH - END ==================== */
 
 })();
 
