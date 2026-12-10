@@ -122,7 +122,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
   .icon-btn{width:37px;height:37px}
   .chip-btn{padding:0 10px;font-size:12.5px}
 }
-.brand img.logo{width:27px;height:27px;object-fit:contain;display:block}
+.brand img.logo{width:27px;height:27px;object-fit:cover;border-radius:50%;display:block}
 .brand img.logo[hidden]{display:none}
 .brand span#brandName{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logoRow{display:flex;align-items:center;gap:12px}
@@ -198,6 +198,7 @@ html[data-theme="dark"] #cliBtn{background:var(--surface-2)}
 .pmxnoneic svg{width:22px;height:22px}
 .pmxnone b{font-size:15px;font-weight:800}
 .pmxnone i{font-style:normal;font-size:12px;color:var(--muted)}
+#acctBtn[data-multi="0"] .acctchev{display:none}
 #acctBtn .acctchev{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;opacity:.55;flex:0 0 auto;background:none;border:0;border-radius:0}
 .acctcol{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
 #acctBtn .acctcol{align-items:flex-start;line-height:1.12;gap:1px}
@@ -631,6 +632,8 @@ html[data-theme="dark"] .btn{background:var(--surface-2)}
 .list.grid2{grid-template-columns:1fr 1fr;gap:10px;align-items:start;grid-auto-rows:auto}
 .list.grid1{grid-template-columns:1fr;gap:10px}
 .list.grid2 .pcell.wide{grid-column:1/-1}
+.list.grid2 .drugcard.wide{grid-column:1/-1}
+.list.grid2 .drugcard .item-name{white-space:normal;overflow-wrap:anywhere}
 .pcell{display:flex;flex-direction:column;height:auto;position:relative}
 .pcell .item-top{min-height:20px;padding-inline-end:32px}
 .pcell .item-name{min-height:2.5em}
@@ -984,6 +987,17 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 .sghead span:nth-child(2),.sghead span:nth-child(3),.sghead span:nth-child(4){text-align:end;min-width:44px}
 #catList,#drugList,#vacList,#vacCatList{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;grid-auto-rows:1fr}
 #drugList{align-items:start;grid-auto-rows:auto}
+#drugList.grid1{grid-template-columns:1fr}
+#drugList.grid2{grid-template-columns:1fr 1fr}
+#vacList.grid1,#vacCatList.grid1,#catList.grid1{grid-template-columns:1fr}
+#vacList.grid2,#vacCatList.grid2,#catList.grid2{grid-template-columns:1fr 1fr}
+.list.grid2.auto2>*:nth-child(3n){grid-column:1/-1}
+.list.grid2>.item{min-width:0}
+.noteslist.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.noteslist.grid2 .noterow{min-width:0}
+.noteslist.grid2 .noterow .item-top{flex-direction:column;align-items:flex-start;gap:6px}
+.noteslist.grid2 .noterow .item-name{white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.3}
+.noteslist.grid2 .noterow .nact{margin-inline-start:0;flex-wrap:wrap;gap:6px}
 #drugList .dtop,#vacList .dtop{display:block}
 #drugList .dthumb,#vacList .dthumb{width:40px;height:40px;flex:0 0 40px;margin-bottom:8px;border-radius:10px}
 #drugList .dmain,#vacList .dmain{width:100%;min-width:0}
@@ -1321,7 +1335,7 @@ html.has-sheets .sheet-panel{--ink:var(--a-sheets-ink);--muted:var(--a-sheets-mu
 .notetxt{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.45}
 </style>
 <script id="gsi-client" src="https://accounts.google.com/gsi/client" async defer></script>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <style id="pgSize">@page{size:58mm auto;margin:0}</style>
 </head>
 <body>
@@ -1497,13 +1511,14 @@ var I18N={
     cardColorLabel:"Card colour", useMyColors:"Use my own colours",
     useMyColorsSub:"Off: the app uses the theme as it is. On: every colour below comes from what you pick in this theme.",
     colorNote:"Pick any colours you like. The app builds every other colour from them, so the page and the cards always match.",
-    orderTitle:"Species order", orderHint:"Move a species up or down. This order is used everywhere in the app.",
+    ordTitle:"Order", ordHint:"Move an item up or down. Each screen keeps its own order.", orderTitle:"Species order", orderHint:"Move a species up or down. This order is used everywhere in the app.",
     catName:"Category name", newCat:"New category", editCat:"Edit category", addCategory:"+ Add category",
     confirmDeleteCat:"Delete this category? The drugs in it stay, they move to No type.",
     dPhoto:"Photo", noPhoto:"No photo", dDose:"Dose", dDoseHint:"e.g. 2 ml, twice a day", dUsage:"Usage", drugFormType:"Type", formAny:"Not set", formLiquid:"Liquid", formSolid:"Tablets", formPowder:"Powder", powderAsk:"Pure or mixed?", powderPure:"Pure", powderMixed:"Mixed", contentLabel:"What it contains", contentAdd:"Add another", contentPh:"Content", takenAsk:"Is the jar or bottle full?", takenFull:"Full", takenFrom:"Taken from it", takenLeft:"How much is left (cc)", takenHint:"Type what is actually left.", restockAdd:"Add this pack to the stock", restockNow:"On hand now", restockHint:"Adding the same drug again tops up what is already there instead of replacing it.", restockDone:"Stock topped up", cropTitle:"Adjust photo", cropHint:"Drag to move it. Pinch or use the slider to zoom.", cropUse:"Use photo", cropZoom:"Zoom", contAsk:"Container", ingLabel:"Ingredients", ingPh:"Ingredient", tabMats:"Resources", factorLbl:"Factor", photoHint:"Best photo: 800 × 800 square on a white background.", xfTitle:"More fields", noteOn:"Show in notes", noteDone:"Mark as done", newCategory:"New category", resType:"Type", resTypeNewPh:"New type, e.g. Bucket", resQtyPack:"By pack", resQtyBag:"By bag", resQtyOwn:"Type the number myself", resQtyHintPack:"Counted in packs.", resQtyHintBag:"Counted in bags.", statusAutoHint:"Follows the stock: none left is Shortage, one or less is Low stock.", qtyWholePack:"Whole pack", qtyTypeOwn:"Type the number myself", qtyPackHint:"Filled from the pack size.", qtyPackNoSize:"Set tablets per strip and strips per box first.", catsHead:"Categories", itemStraight:"An item straight away", noteStatAll:"Total", noteStatUnread:"Unread", noteStatRead:"Read", noteClear:"Remove from the list", notesTitle:"Notes", notesEmpty:"Nothing to buy right now.", noteDur:"How long", ndForever:"Forever", ndDay:"A day", ndWeek:"A week", ndMonth:"A month", ndDate:"Pick a date", xfEdit:"Edit", xfDone:"Done", xfAdd:"Add field", xfName:"Field name", xfText:"Text", xfNum:"Number", xfLong:"Long text", xfEmpty:"No extra fields yet.", reviewLbl:"Review", rvGood:"Good", rvBad:"Bad", rvOther:"Other", rvNotePh:"Any comment", matCat:"Category", resSize:"Size", matCatName:"Category name", matCatNew:"New resource category", matCatEdit:"Edit category", matCatNone:"No category", matCatAsk:"Would you like to add it inside this category, or add it normally?", matAddAsk:"Would you like to add a card, or an item?", matAddCard:"A card (a category inside)", matAddItem:"An item", matCatInside:"Inside {n}", matCatNormal:"Add it normally", matCatDeleteQ:"Delete this category? {n} items stay in the list without a category.", noPay:"No payment", fuDays:"After {n} days", fuPick:"Pick a date", cashDef:"Default cash per category", placeClinic:"Clinic", placeHome:"Home visit", setFees:"Fees", waterTitle:"Water", waterSub:"{n} kg = 1 L per 12 hours", waterBirds:"Birds", waterPerBird:"W (kg)", waterNeed:"Type the count and the weight.", waterTotal:"Total weight {v}", waterRule:"{n} kg of live weight = 1 litre every 12 hours.", water12:"{l} L / 12 h", water24:"{l} L / 24 h", waterRuleLbl:"Water: kg per litre",
- d2Title:"Dose from weight", d2Sub:"mg/kg \u00d7 kg = mg, then \u00f7 mg/ml = ml", d2Conc:"C (mg/ml)", d2Wt:"W (kg)", d2Dose:"D (mg/kg)", d2Freq:"Given every", d2Every24:"24 h", d2Every12:"12 h", d2Need:"Type the concentration, the weight and the dose.", d2Eq1:"Daily dose (mg) = dose mg/kg \u00d7 weight kg", d2Eq2:"Daily dose (ml) = mg \u00f7 concentration mg/ml", cvTitle:"Convert", cvSub:"cm / mm / L / ml / kg / g",
+ d2Unverified:"UNVERIFIED - not for clinical use", d2UnverifiedSub:"The inputs, units and dosing interval here still need Mohamed to confirm them.",
+ d2Title:"Concentration % dose", d2Sub:"Dose = (count \u00d7 weight \u00f7 concentration) \u00d7 10", d2Conc:"Concentration %", d2Wt:"W (kg)", d2Dose:"Count", d2Freq:"Given every", d2Every24:"24 h", d2Every12:"12 h", d2Need:"Type the concentration and the weight. A blank count counts as 1.", d2Eq1:"Dose (ml) = (count \u00d7 weight kg \u00f7 concentration %) \u00d7 10", d2Eq2:"Blank count = 1 \u00b7 weight in g is converted to kg",
  spaceTitle:"Space", spaceSub:"{s} chicks/m\u00b2 summer, {w} winter", spaceChicks:"Chicks", spaceSummer:"Summer {v} m\u00b2", spaceWinter:"Winter {v} m\u00b2", spaceBetween:"between {a} and {b} m\u00b2", spaceNeed:"Type the number of chicks.", spaceRuleS:"Space: chicks per m\u00b2 (summer)",
- fmNew:"New formula", fmEdit:"Edit formula", fmName:"Name", fmInputs:"Inputs", fmAddVar:"Input", fmVarLabel:"Label", fmVarUnit:"Unit", fmExpr:"Formula", fmUnit:"Result unit", fmNote:"Note (optional)", fmBadChar:"Wrong character: {c}", fmUnknownVar:"\"{v}\" is not one of the inputs", fmBadExpr:"The formula is not valid", fmBadVar:"Each input needs one letter", fmNeedLabel:"Give each input a name", fmDupVar:"Two inputs use the same letter", fmNeedName:"Type a name", fmNeedExpr:"Type the formula", fmNeedVar:"Add at least one input", fmFill:"Fill {n} more", fmDeleteQ:"Delete {n}?", spaceRuleW:"Space: chicks per m\u00b2 (winter)", d2MgDay:"{v} mg / day", d2MlDay:"{v} ml / day", d2Each24:"Each 24 h: {v} ml", d2Each12:"Each 12 h: {v} ml", lightTitle:"Lighting & temperature by age", lightSub:"Hours of light and the target temperature for each day.", lightDay:"Age (days)", lightWeekIs:"week {n}", lightUnit:"hours of light", lightNeed:"Type the age in weeks.", lightR1:"Weeks 1-7: 24 − 2 × (week − 1)", lightR2:"Weeks 7-17: 12 hours", lightR3:"Weeks 18-21: +1 hour a week (13 → 16)", lightR4:"Week 21 on: 16 hours", tempLabel:"Temperature", wtTitle:"Weight by age", wtSub:"Expected live weight for broilers.", wtBroiler:"Broiler", wtNative:"Native", wtDay:"Age (days)", wtGram:"g", wtKg:"kg", wtNeed:"Type the age in days.", wtNativeSoon:"Native numbers are coming.", wtNote:"Approximate figures for guidance only.", tabRations:"Rations", ratpTitle:"Compose a ration", ratpSub:"Pick the materials you have and the protein you want. The app splits the kilos.", ratpStage:"Type / stage", ratpTarget:"Protein wanted %", ratpRefInfo:"Energy {e} kcal/kg \u00b7 published reference ({s}), not from your notes \u2014 the % is editable.", ratpMats:"Materials you have", ratpGo:"Work out the mix", ratpNeed:"Pick at least one material that has a protein value.", ratpNeedTarget:"Type the protein you want.", ratpTooHigh:"All of these are too high: even the lowest mix gives {m}% against {t}% wanted. You need an energy material like corn.", ratpInfeasible:"Can't reach {t}% with these materials. The most they give is {m}% - you need a higher protein material (soybean meal or fish meal) or more of it.", ratpWarn:"{m}: {note}", ratpSave:"Save this mix", ratpOK:"Done - {t}% protein.", ratpStarter:"Starter", ratpGrower:"Grower", ratpFinisher:"Finisher", ratDuck:"Duck", ratGoose:"Goose", ratNoteCotton:"the notes say cottonseed meal is only 5-10% for poultry", ratNoteLinseed:"the notes say linseed meal is 5% at most for chickens", ratNoteFish:"the notes say fish meal is 7-10% for poultry, removed at the end of finishing", ratNoteBlood:"the notes say blood meal is not for young chicks, 1-2% for older birds", ratNoteBran:"the notes say wheat bran is 5-15% for layers and 5-8% for broilers", ratNoteMeat:"the notes say meat meal up to 10-15%", ratTitle:"Ration \u00b7 100 kg", ratSub:"Pick your raw materials and the kilos in the mix. The app adds up the protein, fat, carbs, fiber and salt, and the cost.", ratType:"Ration type", ratLayer:"Layer", ratPick:"Choose a material", ratMat:"Material", ratAddMat:"Add material", ratEmpty:"Add a row and pick a material.", ratNoMats:"Add your raw materials first, from the list below.", ratTotals:"Totals in the mix", ratProtein:"Protein", ratFat:"Fat", ratCarbs:"Carbs", ratFiber:"Fiber", ratAsh:"Ash", ratTDN:"TDN", ratSalt:"Salt", ratEnergyKcal:"kcal/kg", ratCostKg:"{v} {c} / kg", ratMissing:"Some materials have no values yet, so the totals read low.", ratBags:"Divide into bags", ratBagCount:"{n} bags of {s} kg", ratSave:"Save ration", ratNeedMat:"Pick a material and type the kilos.", ratSaveTitle:"Save ration", ratName:"Ration name", ratSaved:"Ration saved", ratMats:"Feed materials", ratMatsEmpty:"No feed materials yet.", matAdd:"Add ingredient", matFormNew:"New material", matFormEdit:"Edit material", matName:"Name", matProtein:"Protein %", matFat:"Fat %", matCarbs:"Carbs %", matFiber:"Fiber %", matAsh:"Ash / minerals %", matTDN:"TDN %", matSalt:"Salt %", matEnergy:"Energy (kcal/kg)", matPrice:"Price / kg", matDelQ:"Delete this material?", ratSavedList:"Saved rations", ratSavedEmpty:"No saved rations yet.", ratDelQ:"Delete this ration?", ratKgShort:"kg", ratValuesSoon:"Values are not in yet. Send the tables and they go in here.", tempR1:"Days 0-3: \u22121 \u00b0C a day", tempR2:"Days 3-7: \u22120.5 \u00b0C a day", tempR3:"Days 7-22: \u22120.5 \u00b0C every 2 days", tempR4:"Days 22-28: \u22120.5 \u00b0C a day", tempR5:"After day 28: 23.3 \u00b0C", necroLbl:"Necropsy", necroHint:"Adds {n} to the cash.", cashDefOther:"No category", cashDefHint:"Cash fills itself with this amount when you add a visit. Type more in the small box and it adds on top.", cashTotal:"Total", cashExtra:"Extra amount", resAdd:"Add resource", resEdit:"Edit resource", resName:"Name", resQty:"Quantity", resUnit:"Unit", resUnitPh:"e.g. bottle, jar, kg", resNotes:"Notes", resPhoto:"Photo", resEmpty:"No resources yet.", resDeleteQ:"Delete this resource?", resNameNeeded:"Type a name first.", ingAll:"Show all", ingLess:"Show less",
+ fmNew:"New formula", fmEdit:"Edit formula", fmName:"Name", fmInputs:"Inputs", fmAddVar:"Input", fmVarLabel:"Label", fmVarUnit:"Unit", fmExpr:"Formula", fmUnit:"Result unit", fmNote:"Note (optional)", fmBadChar:"Wrong character: {c}", fmUnknownVar:"\"{v}\" is not one of the inputs", fmBadExpr:"The formula is not valid", fmBadVar:"Each input needs one letter", fmNeedLabel:"Give each input a name", fmDupVar:"Two inputs use the same letter", fmNeedName:"Type a name", fmNeedExpr:"Type the formula", fmNeedVar:"Add at least one input", fmFill:"Fill {n} more", fmDeleteQ:"Delete {n}?", spaceRuleW:"Space: chicks per m\u00b2 (winter)", d2MgDay:"{v} mg / day", d2MlDay:"{v} ml", dRefTitle:"Reference-weight dose", dRefSub:"Dose = (count \u00d7 weight) \u00f7 the weight printed on the drug", dRefWt:"Animal weight (kg)", dRefRef:"Weight on the label (kg)", dRefNeed:"Type the animal weight and the weight on the label.", dRefOut:"{v} ml", dRefEq:"Dose (ml) = (count \u00d7 weight kg) \u00f7 label weight kg", d2Each24:"Each 24 h: {v} ml", d2Each12:"Each 12 h: {v} ml", lightTitle:"Lighting & temperature by age", lightSub:"Hours of light and the target temperature for each day.", lightDay:"Age (days)", lightWeekIs:"week {n}", lightUnit:"hours of light", lightNeed:"Type the age in weeks.", lightR1:"Weeks 1-7: 24 − 2 × (week − 1)", lightR2:"Weeks 7-17: 12 hours", lightR3:"Weeks 18-21: +1 hour a week (13 → 16)", lightR4:"Week 21 on: 16 hours", tempLabel:"Temperature", wtTitle:"Weight by age", wtSub:"Expected live weight for broilers.", wtBroiler:"Broiler", wtNative:"Native", wtDay:"Age (days)", wtGram:"g", wtKg:"kg", wtNeed:"Type the age in days.", wtNativeSoon:"Native numbers are coming.", wtNote:"Approximate figures for guidance only.", tabRations:"Rations", ratpTitle:"Compose a ration", ratpSub:"Pick the materials you have and the protein you want. The app splits the kilos.", ratpStage:"Stage", ratpType:"Type", ratTurkey:"Turkey", ratQuail:"Quail", ratpBreeder:"Breeding", ratpDuckStarter:"Starter 0-2 wk", ratpDuckGrower:"Grower 2-7 wk", ratpGooseStarter:"Starter 0-4 wk", ratpGooseGrower:"Grower after 4 wk", ratpTurkeyStarter:"Starter 0-4 wk", ratpTurkeyGrower:"Grower 4-8 wk", ratpTurkeyFinisher:"Finisher 8-12 wk", ratpQuailStarter:"Start-grow", ratpQuailBreeder:"Breeding", ratpTarget:"Protein wanted %", ratpRefInfo:"Energy {e} kcal/kg \u00b7 published reference ({s}), not from your notes \u2014 the % is editable.", ratpMats:"Materials you have", ratpGo:"Work out the mix", ratpNeed:"Pick at least one material that has a protein value.", ratpNeedTarget:"Type the protein you want.", ratpTooHigh:"All of these are too high: even the lowest mix gives {m}% against {t}% wanted. You need an energy material like corn.", ratpInfeasible:"Can't reach {t}% with these materials. The most they give is {m}% - you need a higher protein material (soybean meal or fish meal) or more of it.", ratpWarn:"{m}: {note}", ratpSave:"Save this mix", ratpOK:"Done - {t}% protein.", ratpStarter:"Starter", ratpGrower:"Grower", ratpFinisher:"Finisher", ratDuck:"Duck", ratGoose:"Goose", ratNoteCotton:"the notes say cottonseed meal is only 5-10% for poultry", ratNoteLinseed:"the notes say linseed meal is 5% at most for chickens", ratNoteFish:"the notes say fish meal is 7-10% for poultry, removed at the end of finishing", ratNoteBlood:"the notes say blood meal is not for young chicks, 1-2% for older birds", ratNoteBran:"the notes say wheat bran is 5-15% for layers and 5-8% for broilers", ratNoteMeat:"the notes say meat meal up to 10-15%", ratTitle:"Ration \u00b7 100 kg", ratSub:"Pick your raw materials and the kilos in the mix. The app adds up the protein, fat, carbs, fiber and salt, and the cost.", ratType:"Ration type", ratLayer:"Layer", ratPick:"Choose a material", ratMat:"Material", ratAddMat:"Add material", ratEmpty:"Add a row and pick a material.", ratNoMats:"Add your raw materials first, from the list below.", ratTotals:"Totals in the mix", ratProtein:"Protein", ratFat:"Fat", ratCarbs:"Carbs", ratFiber:"Fiber", ratAsh:"Ash", ratTDN:"TDN", ratSalt:"Salt", ratEnergyKcal:"kcal/kg", ratCostKg:"{v} {c} / kg", ratMissing:"Some materials have no values yet, so the totals read low.", ratBags:"Divide into bags", ratBagCount:"{n} bags of {s} kg", ratSave:"Save ration", ratNeedMat:"Pick a material and type the kilos.", ratSaveTitle:"Save ration", ratName:"Ration name", ratSaved:"Ration saved", ratMats:"Feed materials", ratMatsEmpty:"No feed materials yet.", matAdd:"Add ingredient", matFormNew:"New material", matFormEdit:"Edit material", matName:"Name", matProtein:"Protein %", matFat:"Fat %", matCarbs:"Carbs %", matFiber:"Fiber %", matAsh:"Ash / minerals %", matTDN:"TDN %", matSalt:"Salt %", matEnergy:"Energy (kcal/kg)", matPrice:"Price / kg", matDelQ:"Delete this material?", ratSavedList:"Saved rations", ratSavedEmpty:"No saved rations yet.", ratDelQ:"Delete this ration?", ratKgShort:"kg", ratValuesSoon:"Values are not in yet. Send the tables and they go in here.", tempR1:"Days 0-3: \u22121 \u00b0C a day", tempR2:"Days 3-7: \u22120.5 \u00b0C a day", tempR3:"Days 7-22: \u22120.5 \u00b0C every 2 days", tempR4:"Days 22-28: \u22120.5 \u00b0C a day", tempR5:"After day 28: 23.3 \u00b0C", necroLbl:"Necropsy", necroHint:"Adds {n} to the cash.", cashDefOther:"No category", cashDefHint:"Cash fills itself with this amount when you add a visit. Type more in the small box and it adds on top.", cashTotal:"Total", cashExtra:"Extra amount", resAdd:"Add resource", resEdit:"Edit resource", resName:"Name", resQty:"Quantity", resUnit:"Unit", resUnitPh:"e.g. bottle, jar, kg", resNotes:"Notes", resPhoto:"Photo", resEmpty:"No resources yet.", resDeleteQ:"Delete this resource?", resNameNeeded:"Type a name first.", ingAll:"Show all", ingLess:"Show less",
     save:"Save", del:"Delete", add:"Add",
     confirmDeleteVisit:"Delete this visit?", confirmDeletePatient:"Delete this client and all their visits?",
     confirmDeleteRes:"Delete this booking?", confirmDeleteDrug:"Delete this drug?",
@@ -1643,13 +1658,14 @@ var I18N={
     cardColorLabel:"لون الكروت", useMyColors:"استخدم ألواني",
     useMyColorsSub:"مقفول: البرنامج بيمشي على الثيم زي ما هو. مفتوح: كل الألوان تحت بتيجي من اللي إنت تختاره في الثيم ده.",
     colorNote:"اختار أي ألوان تعجبك. البرنامج بيبني باقي الألوان منها، فالصفحة والكروت بيطلعوا متطابقين دايماً.",
-    orderTitle:"ترتيب الأنواع", orderHint:"حرّك النوع فوق أو تحت. الترتيب ده بيتستخدم في كل البرنامج.",
+    ordTitle:"ترتيب", ordHint:"حرك العنصر فوق أو تحت، وكل شاشة بتحفظ ترتيبها لوحدها.", orderTitle:"ترتيب الأنواع", orderHint:"حرّك النوع فوق أو تحت. الترتيب ده بيتستخدم في كل البرنامج.",
     catName:"اسم القسم", newCat:"قسم جديد", editCat:"تعديل القسم", addCategory:"+ إضافة قسم",
     confirmDeleteCat:"تحذف القسم؟ الأدوية اللي فيه هتتحول لبدون نوع.",
     dPhoto:"صورة", noPhoto:"مفيش صورة", dDose:"الجرعة", dDoseHint:"مثال: ٢ سم مرتين في اليوم", dUsage:"طريقة الاستخدام", drugFormType:"النوع", formAny:"مش محدد", formLiquid:"سائل", formSolid:"أقراص", formPowder:"بودرة", powderAsk:"صافي ولا مخلوط؟", powderPure:"صافي", powderMixed:"مخلوط", contentLabel:"المحتوى", contentAdd:"ضيف محتوى تاني", contentPh:"المحتوى", takenAsk:"العبوة مليانة؟", takenFull:"مليانة", takenFrom:"اتاخد منها", takenLeft:"فاضل كام (سي سي)", takenHint:"اكتب اللي فاضل فعلاً.", restockAdd:"ضيف العبوة دي على المخزون", restockNow:"المتاح دلوقتي", restockHint:"لو ضفت نفس الدوا تاني بيتزود على اللي موجود، مش بيستبدله.", restockDone:"تم زيادة المخزون", cropTitle:"تظبيط الصورة", cropHint:"اسحب لتحريكها. اقرّب بإصبعين أو بالشريط.", cropUse:"استخدم الصورة", cropZoom:"تكبير", contAsk:"العبوة", ingLabel:"المكونات", ingPh:"مكون", tabMats:"الموارد", factorLbl:"الفاكتور", photoHint:"أفضل صورة: ٨٠٠ × ٨٠٠ مربع وخلفية بيضا.", xfTitle:"حقول إضافية", noteOn:"اظهرها في النوتس", noteDone:"تم", newCategory:"كاتيجوري جديدة", resType:"النوع", resTypeNewPh:"نوع جديد، مثال: دلو", resQtyPack:"بالحزمة", resQtyBag:"بالكيس", resQtyOwn:"أكتب الرقم بنفسي", resQtyHintPack:"محسوبة بالحزمة.", resQtyHintBag:"محسوبة بالكيس.", statusAutoHint:"بيتبع المخزون: خلص = ناقص، واحد أو أقل = كمية قليلة.", qtyWholePack:"حزمة كاملة", qtyTypeOwn:"أكتب الرقم بنفسي", qtyPackHint:"بيتعبى من مقاس الحزمة.", qtyPackNoSize:"حدد عدد الأقراص في الشريط والشرائط في العلبة الأول.", catsHead:"كاتيجوري", itemStraight:"حاجة على طول", noteStatAll:"الإجمالي", noteStatUnread:"غير مقروء", noteStatRead:"مقروء", noteClear:"شيلها من الليستة", notesTitle:"النوتس", notesEmpty:"مفيش حاجة عايز تشتريها دلوقتي.", noteDur:"المدة", ndForever:"دايم", ndDay:"يوم", ndWeek:"أسبوع", ndMonth:"شهر", ndDate:"تاريخ محدد", xfEdit:"تعديل", xfDone:"خلصت", xfAdd:"ضيف حقل", xfName:"اسم الحقل", xfText:"نص", xfNum:"رقم", xfLong:"نص طويل", xfEmpty:"مفيش حقول إضافية لسه.", reviewLbl:"الريفيو", rvGood:"كويس", rvBad:"وحش", rvOther:"حاجة تانية", rvNotePh:"أي كومنت", matCat:"الكاتيجوري", resSize:"المقاس", matCatName:"اسم الكاتيجوري", matCatNew:"كاتيجوري موارد جديدة", matCatEdit:"تعديل الكاتيجوري", matCatNone:"من غير كاتيجوري", matCatAsk:"تحب تضيفه جوه الكاتيجوري دي ولا تضيفه عادي؟", matAddAsk:"تحب تضيف كارد ولا صنف؟", matAddCard:"كارد (كاتيجوري جواه)", matAddItem:"صنف", matCatInside:"جوه {n}", matCatNormal:"ضيفه عادي", matCatDeleteQ:"أمسح الكاتيجوري دي؟ {n} عنصر هيفضلوا في القايمة من غير كاتيجوري.", noPay:"مفيش مبلغ اتدفع", fuDays:"بعد {n} أيام", fuPick:"تاريخ أحدده", cashDef:"الكاش الافتراضي لكل كاتيجوري", placeClinic:"العيادة", placeHome:"زيارة منزلية", setFees:"الأسعار", waterTitle:"المياه", waterSub:"{n} كيلو = 1 لتر كل 12 ساعة", waterBirds:"الطيور", waterPerBird:"W (كجم)", waterNeed:"اكتب العدد والوزن.", waterTotal:"إجمالي الوزن {v}", waterRule:"كل {n} كيلو لحم = 1 لتر كل 12 ساعة.", water12:"{l} لتر / 12 ساعة", water24:"{l} لتر / 24 ساعة", waterRuleLbl:"المياه: كيلو لكل لتر",
- d2Title:"الجرعة من الوزن", d2Sub:"مجم/كجم × كجم = مجم/يوم، ثم ÷ مجم/مل = مل/يوم", d2Conc:"C (مجم/مل)", d2Wt:"W (كجم)", d2Dose:"D (مجم/كجم)", d2Freq:"كل", d2Every24:"24 ساعة", d2Every12:"12 ساعة", d2Need:"اكتب التركيز والوزن والجرعة.", d2Eq1:"الجرعة اليومية (مجم) = الجرعة مجم/كجم × الوزن كجم", d2Eq2:"الجرعة اليومية (مل) = مجم ÷ التركيز مجم/مل", cvTitle:"تحويل وحدات", cvSub:"سم / مم / لتر / مل / كجم / جم",
+ d2Unverified:"غير متحقق — مش للاستخدام العلاجي", d2UnverifiedSub:"المدخلات والوحدات والفاصل الزمني هنا لسه محتاجين تأكيد من محمد.",
+ d2Title:"حاسبة التركيز %", d2Sub:"الجرعة = (العدد × الوزن ÷ التركيز) × 10", d2Conc:"التركيز %", d2Wt:"W (كجم)", d2Dose:"العدد", d2Freq:"كل", d2Every24:"24 ساعة", d2Every12:"12 ساعة", d2Need:"اكتب التركيز والوزن. العدد فاضي = 1.", d2Eq1:"الجرعة (مل) = (العدد × الوزن كجم ÷ التركيز %) × 10", d2Eq2:"العدد فاضي = 1 · الوزن بالجرام يتحوّل لكجم",
  spaceTitle:"المساحة", spaceSub:"{s} فرخ/م² صيف، {w} شتاء", spaceChicks:"عدد الفراخ", spaceSummer:"صيف {v} م²", spaceWinter:"شتاء {v} م²", spaceBetween:"بين {a} و {b} م²", spaceNeed:"اكتب عدد الفراخ.", spaceRuleS:"المساحة: فرخ لكل م² (صيف)",
- fmNew:"معادلة جديدة", fmEdit:"تعديل المعادلة", fmName:"الاسم", fmInputs:"المدخلات", fmAddVar:"مدخل", fmVarLabel:"الاسم", fmVarUnit:"الوحدة", fmExpr:"المعادلة", fmUnit:"وحدة الناتج", fmNote:"شرح (اختياري)", fmBadChar:"حرف غلط: {c}", fmUnknownVar:"\"{v}\" مش من المدخلات", fmBadExpr:"المعادلة مش صحيحة", fmBadVar:"كل مدخل بحرف واحد", fmNeedLabel:"اكتب اسم لكل مدخل", fmDupVar:"فيه مدخلين بنفس الحرف", fmNeedName:"اكتب الاسم", fmNeedExpr:"اكتب المعادلة", fmNeedVar:"ضيف مدخل واحد على الأقل", fmFill:"فاضل {n}", fmDeleteQ:"أمسح {n}؟", spaceRuleW:"المساحة: فرخ لكل م² (شتاء)", d2MgDay:"{v} مجم / يوم", d2MlDay:"{v} مل / يوم", d2Each24:"كل 24 ساعة: {v} مل", d2Each12:"كل 12 ساعة: {v} مل", lightTitle:"الإضاءة والحرارة حسب العمر", lightSub:"ساعات الإضاءة والحرارة المطلوبة لكل يوم.", lightDay:"العمر (بالأيام)", lightWeekIs:"الأسبوع {n}", lightUnit:"ساعة إضاءة", lightNeed:"اكتب العمر بالأسابيع.", lightR1:"أسابيع 1-7: 24 − 2 × (الأسبوع − 1)", lightR2:"أسابيع 7-17: 12 ساعة", lightR3:"أسابيع 18-21: تزيد ساعة كل أسبوع (13 → 16)", lightR4:"من أسبوع 21: 16 ساعة", tempLabel:"الحرارة", wtTitle:"الوزن حسب العمر", wtSub:"الوزن المتوقع للتسمين حسب العمر.", wtBroiler:"تسمين", wtNative:"بلدي", wtDay:"العمر (بالأيام)", wtGram:"جم", wtKg:"كجم", wtNeed:"اكتب العمر بالأيام.", wtNativeSoon:"أرقام البلدي لسه جاية.", wtNote:"أرقام تقريبية للاسترشاد فقط.", tabRations:"عليقة", ratpTitle:"ركّب العليقة", ratpSub:"اختار المواد اللي عندك والبروتين المطلوب، والبرنامج يوزّع الكيلو.", ratpStage:"النوع / المرحلة", ratpTarget:"البروتين المطلوب %", ratpRefInfo:"الطاقة {e} ك.كالوري/كجم \u00b7 قيمة مرجعية منشورة ({s}) مش من مذكراتك \u2014 النسبة قابلة للتعديل.", ratpMats:"المواد اللي عندك", ratpGo:"احسب التوزيع", ratpNeed:"اختار مادة واحدة على الأقل ليها نسبة بروتين.", ratpNeedTarget:"اكتب البروتين المطلوب.", ratpTooHigh:"المواد دي كلها عالية: أقل تركيبة بتطلع {m}% والمطلوب {t}%. محتاج مادة طاقة زي الذرة.", ratpInfeasible:"مش ممكن توصل لـ {t}% بالمواد دي. أقصى حاجة توصلها {m}% — محتاج مادة بروتينها أعلى (كسب صويا أو مسحوق سمك) أو تزوّد نسبتها.", ratpWarn:"{m}: {note}", ratpSave:"احفظ التركيبة", ratpOK:"تم — بروتين {t}%.", ratpStarter:"بادي", ratpGrower:"نامي", ratpFinisher:"ناهي", ratDuck:"بط", ratGoose:"وز", ratNoteCotton:"المذكرة: كسب القطن للدواجن 5–10% بس", ratNoteLinseed:"المذكرة: كسب الكتان للدواجن 5% بالكتير", ratNoteFish:"المذكرة: مسحوق السمك للدواجن 7–10% ويشيله في آخر التسمين", ratNoteBlood:"المذكرة: مسحوق الدم مش للكتاكيت الصغيرة، وللكبار 1–2%", ratNoteBran:"المذكرة: الردة 5–15% للبياض و5–8% للتسمين", ratNoteMeat:"المذكرة: مسحوق اللحم لحد 10–15%", ratTitle:"العليقة · 100 كجم", ratSub:"اختار المواد الخام والكيلو في الخلطة. البرنامج بيجمع البروتين والدهون والكارب والألياف والأملاح، والتكلفة.", ratType:"نوع العليقة", ratLayer:"بياض", ratPick:"اختار مادة", ratMat:"المادة", ratAddMat:"ضيف مادة", ratEmpty:"ضيف سطر واختار المادة.", ratNoMats:"ضيف المواد الخام الأول من القايمة تحت.", ratTotals:"الإجمالي في الخلطة", ratProtein:"بروتين", ratFat:"دهون", ratCarbs:"كارب", ratFiber:"ألياف", ratAsh:"رماد", ratTDN:"TDN", ratSalt:"أملاح", ratEnergyKcal:"ك كالوري/كجم", ratCostKg:"{v} {c} / كجم", ratMissing:"فيه مواد لسه من غير أرقام، فالإجمالي أقل من الحقيقة.", ratBags:"اقسمها بارتات", ratBagCount:"{n} بارت × {s} كجم", ratSave:"احفظ العليقة", ratNeedMat:"اختار مادة واكتب الكيلو.", ratSaveTitle:"حفظ العليقة", ratName:"اسم العليقة", ratSaved:"العليقة اتحفظت", ratMats:"المواد الخام", ratMatsEmpty:"مفيش مواد خام لسه.", matAdd:"ضيف مادة خام", matFormNew:"مادة جديدة", matFormEdit:"تعديل المادة", matName:"الاسم", matProtein:"بروتين %", matFat:"دهون %", matCarbs:"كارب %", matFiber:"ألياف %", matAsh:"رماد / أملاح %", matTDN:"TDN %", matSalt:"أملاح %", matEnergy:"طاقة (ك كالوري/كجم)", matPrice:"سعر الكيلو", matDelQ:"أمسح المادة دي؟", ratSavedList:"العليقات المحفوظة", ratSavedEmpty:"مفيش عليقات محفوظة.", ratDelQ:"أمسح العليقة دي؟", ratKgShort:"كجم", ratValuesSoon:"القيم لسه مش متسجلة. ابعت الجداول وأنا أحطها هنا.", tempR1:"أيام 0-3: −1 °C كل يوم", tempR2:"أيام 3-7: −0.5 °C كل يوم", tempR3:"أيام 7-22: −0.5 °C كل يومين", tempR4:"أيام 22-28: −0.5 °C كل يوم", tempR5:"بعد يوم 28: 23.3 °C", necroLbl:"تشريح", necroHint:"بيضيف {n} على الكاش.", cashDefOther:"من غير كاتيجوري", cashDefHint:"الكاش بيتعبى لوحده بالمبلغ ده لما تضيف زيارة. لو كتبت مبلغ في الخانة الصغيرة بيتجمع عليه.", cashTotal:"الإجمالي", cashExtra:"مبلغ زيادة", resAdd:"ضيف مورد", resEdit:"تعديل المورد", resName:"الاسم", resQty:"الكمية", resUnit:"الوحدة", resUnitPh:"مثال: ازازة، برطمان، كيلو", resNotes:"ملاحظات", resPhoto:"صورة", resEmpty:"مفيش موارد لسه.", resDeleteQ:"أمسح المورد ده؟", resNameNeeded:"اكتب الاسم الأول.", ingAll:"اعرض الكل", ingLess:"اعرض أقل",
+ fmNew:"معادلة جديدة", fmEdit:"تعديل المعادلة", fmName:"الاسم", fmInputs:"المدخلات", fmAddVar:"مدخل", fmVarLabel:"الاسم", fmVarUnit:"الوحدة", fmExpr:"المعادلة", fmUnit:"وحدة الناتج", fmNote:"شرح (اختياري)", fmBadChar:"حرف غلط: {c}", fmUnknownVar:"\"{v}\" مش من المدخلات", fmBadExpr:"المعادلة مش صحيحة", fmBadVar:"كل مدخل بحرف واحد", fmNeedLabel:"اكتب اسم لكل مدخل", fmDupVar:"فيه مدخلين بنفس الحرف", fmNeedName:"اكتب الاسم", fmNeedExpr:"اكتب المعادلة", fmNeedVar:"ضيف مدخل واحد على الأقل", fmFill:"فاضل {n}", fmDeleteQ:"أمسح {n}؟", spaceRuleW:"المساحة: فرخ لكل م² (شتاء)", d2MgDay:"{v} مجم / يوم", d2MlDay:"{v} مل", dRefTitle:"حاسبة الوزن المرجعي", dRefSub:"الجرعة = (العدد × الوزن) ÷ الوزن اللي الدوا مكتوب عليه", dRefWt:"وزن الحيوان (كجم)", dRefRef:"الوزن على العلبة (كجم)", dRefNeed:"اكتب وزن الحيوان والوزن اللي على العلبة.", dRefOut:"{v} مل", dRefEq:"الجرعة (مل) = (العدد × الوزن كجم) ÷ الوزن على العلبة", d2Each24:"كل 24 ساعة: {v} مل", d2Each12:"كل 12 ساعة: {v} مل", lightTitle:"الإضاءة والحرارة حسب العمر", lightSub:"ساعات الإضاءة والحرارة المطلوبة لكل يوم.", lightDay:"العمر (بالأيام)", lightWeekIs:"الأسبوع {n}", lightUnit:"ساعة إضاءة", lightNeed:"اكتب العمر بالأسابيع.", lightR1:"أسابيع 1-7: 24 − 2 × (الأسبوع − 1)", lightR2:"أسابيع 7-17: 12 ساعة", lightR3:"أسابيع 18-21: تزيد ساعة كل أسبوع (13 → 16)", lightR4:"من أسبوع 21: 16 ساعة", tempLabel:"الحرارة", wtTitle:"الوزن حسب العمر", wtSub:"الوزن المتوقع للتسمين حسب العمر.", wtBroiler:"تسمين", wtNative:"بلدي", wtDay:"العمر (بالأيام)", wtGram:"جم", wtKg:"كجم", wtNeed:"اكتب العمر بالأيام.", wtNativeSoon:"أرقام البلدي لسه جاية.", wtNote:"أرقام تقريبية للاسترشاد فقط.", tabRations:"عليقة", ratpTitle:"ركّب العليقة", ratpSub:"اختار المواد اللي عندك والبروتين المطلوب، والبرنامج يوزّع الكيلو.", ratpStage:"المرحلة", ratpType:"النوع", ratTurkey:"رومي", ratQuail:"سمان", ratpBreeder:"أمهات", ratpDuckStarter:"بادي 0–2 أسبوع", ratpDuckGrower:"نامي 2–7 أسابيع", ratpGooseStarter:"بادي 0–4 أسابيع", ratpGooseGrower:"نامي بعد 4 أسابيع", ratpTurkeyStarter:"بادي 0–4 أسابيع", ratpTurkeyGrower:"نامي 4–8 أسابيع", ratpTurkeyFinisher:"ناهي 8–12 أسبوع", ratpQuailStarter:"بادي/نامي", ratpQuailBreeder:"بياض", ratpTarget:"البروتين المطلوب %", ratpRefInfo:"الطاقة {e} ك.كالوري/كجم \u00b7 قيمة مرجعية منشورة ({s}) مش من مذكراتك \u2014 النسبة قابلة للتعديل.", ratpMats:"المواد اللي عندك", ratpGo:"احسب التوزيع", ratpNeed:"اختار مادة واحدة على الأقل ليها نسبة بروتين.", ratpNeedTarget:"اكتب البروتين المطلوب.", ratpTooHigh:"المواد دي كلها عالية: أقل تركيبة بتطلع {m}% والمطلوب {t}%. محتاج مادة طاقة زي الذرة.", ratpInfeasible:"مش ممكن توصل لـ {t}% بالمواد دي. أقصى حاجة توصلها {m}% — محتاج مادة بروتينها أعلى (كسب صويا أو مسحوق سمك) أو تزوّد نسبتها.", ratpWarn:"{m}: {note}", ratpSave:"احفظ التركيبة", ratpOK:"تم — بروتين {t}%.", ratpStarter:"بادي", ratpGrower:"نامي", ratpFinisher:"ناهي", ratDuck:"بط", ratGoose:"وز", ratNoteCotton:"المذكرة: كسب القطن للدواجن 5–10% بس", ratNoteLinseed:"المذكرة: كسب الكتان للدواجن 5% بالكتير", ratNoteFish:"المذكرة: مسحوق السمك للدواجن 7–10% ويشيله في آخر التسمين", ratNoteBlood:"المذكرة: مسحوق الدم مش للكتاكيت الصغيرة، وللكبار 1–2%", ratNoteBran:"المذكرة: الردة 5–15% للبياض و5–8% للتسمين", ratNoteMeat:"المذكرة: مسحوق اللحم لحد 10–15%", ratTitle:"العليقة · 100 كجم", ratSub:"اختار المواد الخام والكيلو في الخلطة. البرنامج بيجمع البروتين والدهون والكارب والألياف والأملاح، والتكلفة.", ratType:"نوع العليقة", ratLayer:"بياض", ratPick:"اختار مادة", ratMat:"المادة", ratAddMat:"ضيف مادة", ratEmpty:"ضيف سطر واختار المادة.", ratNoMats:"ضيف المواد الخام الأول من القايمة تحت.", ratTotals:"الإجمالي في الخلطة", ratProtein:"بروتين", ratFat:"دهون", ratCarbs:"كارب", ratFiber:"ألياف", ratAsh:"رماد", ratTDN:"TDN", ratSalt:"أملاح", ratEnergyKcal:"ك كالوري/كجم", ratCostKg:"{v} {c} / كجم", ratMissing:"فيه مواد لسه من غير أرقام، فالإجمالي أقل من الحقيقة.", ratBags:"اقسمها بارتات", ratBagCount:"{n} بارت × {s} كجم", ratSave:"احفظ العليقة", ratNeedMat:"اختار مادة واكتب الكيلو.", ratSaveTitle:"حفظ العليقة", ratName:"اسم العليقة", ratSaved:"العليقة اتحفظت", ratMats:"المواد الخام", ratMatsEmpty:"مفيش مواد خام لسه.", matAdd:"ضيف مادة خام", matFormNew:"مادة جديدة", matFormEdit:"تعديل المادة", matName:"الاسم", matProtein:"بروتين %", matFat:"دهون %", matCarbs:"كارب %", matFiber:"ألياف %", matAsh:"رماد / أملاح %", matTDN:"TDN %", matSalt:"أملاح %", matEnergy:"طاقة (ك كالوري/كجم)", matPrice:"سعر الكيلو", matDelQ:"أمسح المادة دي؟", ratSavedList:"العليقات المحفوظة", ratSavedEmpty:"مفيش عليقات محفوظة.", ratDelQ:"أمسح العليقة دي؟", ratKgShort:"كجم", ratValuesSoon:"القيم لسه مش متسجلة. ابعت الجداول وأنا أحطها هنا.", tempR1:"أيام 0-3: −1 °C كل يوم", tempR2:"أيام 3-7: −0.5 °C كل يوم", tempR3:"أيام 7-22: −0.5 °C كل يومين", tempR4:"أيام 22-28: −0.5 °C كل يوم", tempR5:"بعد يوم 28: 23.3 °C", necroLbl:"تشريح", necroHint:"بيضيف {n} على الكاش.", cashDefOther:"من غير كاتيجوري", cashDefHint:"الكاش بيتعبى لوحده بالمبلغ ده لما تضيف زيارة. لو كتبت مبلغ في الخانة الصغيرة بيتجمع عليه.", cashTotal:"الإجمالي", cashExtra:"مبلغ زيادة", resAdd:"ضيف مورد", resEdit:"تعديل المورد", resName:"الاسم", resQty:"الكمية", resUnit:"الوحدة", resUnitPh:"مثال: ازازة، برطمان، كيلو", resNotes:"ملاحظات", resPhoto:"صورة", resEmpty:"مفيش موارد لسه.", resDeleteQ:"أمسح المورد ده؟", resNameNeeded:"اكتب الاسم الأول.", ingAll:"اعرض الكل", ingLess:"اعرض أقل",
     save:"حفظ", del:"حذف", add:"إضافة",
     confirmDeleteVisit:"تحذف الزيارة دي؟", confirmDeletePatient:"تحذف العميل ده وكل زياراته؟",
     confirmDeleteRes:"تحذف الحجز ده؟", confirmDeleteDrug:"تحذف الدواء ده؟",
@@ -2558,8 +2574,8 @@ function shellPatients(){
   return '<div class="filterbar" id="filters">'+chips+'</div>'
     +'<div class="subbar"><input id="q" class="search" type="search" inputmode="search" placeholder="'+esc(t("search"))+'" value="'+esc(ui.search)+'">'
     +'<button class="chip-btn" type="button" id="sortBtn">'+esc(t(ui.sort==="old"?"sortOld":"sortNew"))+'</button>'
-    +'<button class="chip-btn sqbtn" type="button" id="colsBtn" data-cols="'+(cardCols()===1?"1":(cardCols()==="auto"?"auto":"2"))+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(cardCols()===1?"onePerRow":(cardCols()==="auto"?"autoLayout":"twoPerRow")))+'">'+(cardCols()===1?IC.cols1:(cardCols()==="auto"?IC.colsAuto:IC.cols2))+'</button></div>'
-    +'<div class="list '+(cardCols()===1?"grid1":"grid2")+(cardCols()==="auto"?" autogrid":"")+'" id="list"></div>';
+    +'<button class="chip-btn sqbtn" type="button" id="colsBtn" data-cols="'+(cardCols()===1?"1":(cardCols()==="auto"?"auto":"2"))+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(cardCols()===1?"onePerRow":(cardCols()==="auto"?"autoLayout":"twoPerRow")))+'">'+(cardCols()===1?IC.cols1:(cardCols()==="auto"?IC.colsAuto:IC.cols2))+'</button>'+ordBtnHtml("ordBtnCli","clients")+'</div>'
+    +'<div class="list '+(cardCols()===1?"grid1":"grid2")+(cardCols()==="auto"?" auto2":"")+'" id="list"></div>';
 }
 function shellProfile(){
   var p=patient(ui.patientId);
@@ -2588,6 +2604,7 @@ function shellProfile(){
     +statCard(t("visits"),String(vs.length))
     +statCard(t("lastVisit"),last?fmtDate(last):t("none"),"date")
     +'</div>'
+    +'<div class="authsub" id="cliSales" style="text-align:center;margin:-6px 0 12px;font-weight:750"></div>'
     +'<div id="visitList" style="padding-bottom:10px"></div>'
     +'<div class="addbar"><button class="btn primary" type="button" id="btnAddVisit">'+esc(t("addVisit"))+'</button></div>';
 }
@@ -2602,14 +2619,22 @@ function shellTotals(){
     +'<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px">'
     +statCard(t("total"),"","total")+statCard(t("paid"),"","")+statCard(t("notPaid"),"","")
     +'</div>'
-    +'<div class="sec-title">'+esc(t("repeatClients"))+'</div><div class="list" id="repeatList"></div>'
-    +'<div class="sec-title">'+esc(t("owesList"))+'</div><div class="list" id="owesList"></div>'
+    +'<div class="sec-title">'+esc(t("salesWord"))+'</div>'
+    +'<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px" id="salesStats">'
+    +'<div class="stat"><div class="val" id="saleCnt">0</div><div class="lbl">'+esc(t("invoicesWord"))+'</div></div>'
+    +'<div class="stat"><div class="val" id="saleTot">0</div><div class="lbl">'+esc(t("salesTotal"))+'</div></div>'
+    +'<div class="stat"><div class="val" id="saleItems">0</div><div class="lbl">'+esc(t("itemsWord"))+'</div></div>'
+    +'</div>'
+    +'<div class="catbar" style="margin:6px 0 0">'+colsBtnHtml("colsBtnTot","totCols",1)+'</div>'
+    +'<div class="sec-title">'+esc(t("repeatClients"))+'</div><div class="list '+colsCls("totCols",1)+'" id="repeatList"></div>'
+    +'<div class="sec-title">'+esc(t("owesList"))+'</div><div class="list '+colsCls("totCols",1)+'" id="owesList"></div>'
     +'<div class="periodall" id="periodAll"></div>'
     +'<div id="resetWrap" style="margin-top:14px"></div>';
 }
 function shellRes(){
   return '<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px" id="resStats"></div>'
-    +'<div class="list" id="matList" style="margin-top:14px"></div>';
+    +'<div class="catbar" style="margin:2px 0 8px">'+colsBtnHtml("colsBtnRes","resCols",1)+'</div>'
+    +'<div class="list '+colsCls("resCols",1)+'" id="matList" style="margin-top:6px"></div>';
 }
 function catById(id){ for(var i=0;i<state.categories.length;i++) if(String(state.categories[i].id)===String(id)) return state.categories[i]; return null; }
 function drugUses(d){
@@ -2862,13 +2887,14 @@ function shellVaccines(){
       +'<div class="modeseg" style="margin:0 0 12px">'+[["all",t("filterAll")],["short",t("filterShort")],["avail",t("filterAvail")]].map(function(p0){
           return '<button class="mbtn'+((ui.vacFilter||"all")===p0[0]?" on":"")+'" type="button" data-vfchip="'+p0[0]+'">'+esc(p0[1])+'</button>';
         }).join("")+'</div>'
+      +'<div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnVac2","vacCols",2)+ordBtnHtml("ordBtnVac","vaccines")+'</div>'
       +'<button class="btn addmore" type="button" id="vacAdd" style="margin:0 0 10px">'+esc(t("addVaccine"))+'</button>'
-      +'<div class="list" id="vacList"></div>';
+      +'<div class="list '+colsCls("vacCols",2)+'" id="vacList"></div>';
   }
   return '<div class="scanrow" style="margin:0 0 12px"><button class="btn primary" type="button" id="addVacTop">'+esc(t("addVaccine"))+'</button>'
     +'<button class="btn" type="button" id="addCatBtn">'+esc(t("addCategory"))+'</button></div>'
-    +'<div class="catbar"><button class="chip-btn" type="button" id="vacOrderBtn">&#8645; '+esc(t("orderTitle"))+'</button></div>'
-    +'<div class="list" id="vacCatList">'+vacCards()+'</div>';
+    +'<div class="catbar" style="gap:8px"><button class="chip-btn" type="button" id="vacOrderBtn">&#8645; '+esc(t("orderTitle"))+'</button>'+colsBtnHtml("colsBtnVac","vacCols",2)+'</div>'
+    +'<div class="list '+colsCls("vacCols",2)+'" id="vacCatList">'+vacCards()+'</div>';
 }
 function vacRowHtml(v){
   var vst=vacStatus(v), short=(vst==="Shortage"), low=(vst==="Low stock"), exp=vacExpired(v), dose=String(v.dose||"").trim();
@@ -2895,7 +2921,7 @@ function paintVaccines(){
   var vs=state.vaccines.filter(function(v){ return drugInUse(v,ui.vacCat); });
   if(ui.vacFilter==="short") vs=vs.filter(function(v){ return vacStatus(v)==="Shortage"; });
   else if(ui.vacFilter==="avail") vs=vs.filter(function(v){ return vacStatus(v)==="Available"; });
-  vs=vs.sort(sortFn());
+  vs=applyOrder("vaccines",vs.sort(sortFn()));
   var q=String(ui.vacSearch||"").trim().toLowerCase();
   if(q) vs=vs.filter(function(v){ return String(v.name||"").toLowerCase().indexOf(q)>=0 || String(v.code||"").toLowerCase().indexOf(q)>=0; });
   var el=document.getElementById("vacList"); if(!el) return;
@@ -3189,7 +3215,7 @@ function openTabRename(k){
 }
 function paintRes(){
   var list=document.getElementById("matList"); if(!list) return;
-  var rs=(state.resources||[]).slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+  var rs=applyOrder("resources",(state.resources||[]).slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); }));
   rs=rs.filter(function(r){ return String(r.catId||"")===String(ui.matCat||""); });
   list.innerHTML=rs.length?rs.map(function(r){
     var q=toNum(r.qty);
@@ -3409,7 +3435,7 @@ function shellDrugs(){
   var pgCur=pageOfKey(ui.drugTab);
   if(pgCur) return seg+shellPage(pgCur);
   if(vacs) return seg+shellVaccines();
-  if(protos) return seg+'<div class="list" id="protoList"></div>';
+  if(protos) return seg+'<div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnProto","protoCols",1)+ordBtnHtml("ordBtnProto","protocols")+'</div>'+'<div class="list '+colsCls("protoCols",1)+'" id="protoList"></div>';
   if(ui.drugTab==="mats"){
     var mcats=(state.matCats||[]);
     var curId=String(ui.matCat||"");
@@ -3420,7 +3446,8 @@ function shellDrugs(){
       +'<h2 class="cattitle" dir="auto">'+esc(curNode.name)+'</h2></div>'):'';
     return seg+head
       +'<button class="btn addmore" type="button" id="matAdd" style="margin:0 0 10px">'+esc(addTabLabel())+'</button>'
-      +'<div class="list" id="matList"></div>'
+      +'<div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnMat","matCols",1)+ordBtnHtml("ordBtnMat","resources")+'</div>'
+    +'<div class="list '+colsCls("matCols",1)+'" id="matList"></div>'
       +(kids.length?'<div class="sec-h" style="margin:18px 2px 8px">'+esc(t("catsHead"))+'</div><div class="list grid2" id="supList">'
         +kids.map(function(c){ return '<button class="item catcard supcard" type="button" data-matcat="'+esc(String(c.id))+'">'
           +'<div class="item-top"><span class="item-name" dir="auto">'+esc(c.name)+'</span></div></button>'; }).join("")
@@ -3435,13 +3462,15 @@ function shellDrugs(){
       +'<h2 class="cattitle">'+esc(title)+'</h2>'
       +(catById(cat)?'<button class="chip-btn" type="button" id="catEdit" style="margin-inline-start:auto">'+esc(t("edit"))+'</button>':'')
       +'</div>'
-      +'<div class="field" style="margin:0 0 10px"><input id="dq" type="search" autocomplete="off" placeholder="'+esc(t("dSearch"))+'" value="'+esc(ui.drugSearch||"")+'"></div>'
+      +'<div class="subbar"><input id="dq" class="search" type="search" autocomplete="off" placeholder="'+esc(t("dSearch"))+'" value="'+esc(ui.drugSearch||"")+'">'
+      +'<button class="chip-btn sqbtn" type="button" id="colsBtn2" data-cols="'+(drugCols()===1?"1":(drugCols()==="auto"?"auto":"2"))+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(drugCols()===1?"onePerRow":(drugCols()==="auto"?"autoLayout":"twoPerRow")))+'">'+(drugCols()===1?IC.cols1:(drugCols()==="auto"?IC.colsAuto:IC.cols2))+'</button>'+ordBtnHtml("ordBtnDrugs","drugs")+'</div>'
       +'<div class="modeseg" style="margin:0 0 12px">'
       +[["all",t("filterAll")],["short",t("shortage")],["avail",t("filterAvail")]].map(function(p){
           return '<button class="mbtn'+((ui.drugFilter||"all")===p[0]?" on":"")+'" type="button" data-dfchip="'+p[0]+'">'+esc(p[1])+'</button>';
         }).join("")+'</div>'
       +'<button class="btn addmore" type="button" id="catAdd" style="margin:0 0 10px">'+esc(t("addDrug"))+'</button>'
-      +'<div class="list" id="drugList"></div>';
+      +'<button class="btn" type="button" data-ai="dose" data-drugname="" data-dosetext="" style="margin:0 0 12px">'+esc(t("aiDoseBtn"))+'</button>'
+      +'<div class="list '+(drugCols()===1?"grid1":"grid2")+(drugCols()==="auto"?" auto2":"")+'" id="drugList"></div>';
   }
   var order=catOrderList(), counts={};
   for(var i=0;i<state.drugs.length;i++){ var us=drugUses(state.drugs[i]); for(var j=0;j<us.length;j++) counts[us[j]]=(counts[us[j]]||0)+1; }
@@ -3453,8 +3482,8 @@ function shellDrugs(){
   return seg
     +'<div class="scanrow" style="margin:0 0 12px"><button class="btn primary" type="button" id="addDrugTop">'+esc(t("addDrug"))+'</button>'
     +'<button class="btn" type="button" id="addCatBtn">'+esc(t("addCategory"))+'</button></div>'
-    +'<div class="catbar"><button class="chip-btn" type="button" id="catOrderBtn">&#8645; '+esc(t("orderTitle"))+'</button></div>'
-    +'<div class="list" id="catList">'+cards+'</div>';
+    +'<div class="catbar" style="gap:8px"><button class="chip-btn" type="button" id="catOrderBtn">&#8645; '+esc(t("orderTitle"))+'</button>'+colsBtnHtml("colsBtnCat","catCols",2)+'</div>'
+    +'<div class="list '+colsCls("catCols",2)+'" id="catList">'+cards+'</div>';
 }
 function lastSavedText(){
   var ms=toNum(state&&state.lastSaved);
@@ -3535,13 +3564,9 @@ function paint(){
   if(ui.view==="patients"){
     var list=document.getElementById("list");
     if(!list) return;
-    var ps=visiblePatients();
+    var ps=applyOrder("clients",visiblePatients());
     if(ps.length){
       list.innerHTML=ps.map(patientRow).join("");
-      if(cardCols()==="auto" && ps.length%2===1){
-        var mid=Math.floor(ps.length/2), cells=list.querySelectorAll('.pcell');
-        if(cells[mid]) cells[mid].classList.add('wide');
-      }
     }
     else if(!state.patients.length){
       list.innerHTML='<div class="emptybox"><div class="ic">'+IC.users+'</div>'
@@ -3560,6 +3585,11 @@ function paint(){
     if(!p||!vl) return;
     var vs=visitsOf(p.id).sort(sortFn());
     vl.innerHTML=vs.length?vs.map(visitCard).join(""):'<div class="empty">'+esc(t("emptyVisits"))+'</div>';
+    var cs=document.getElementById("cliSales");
+    if(cs){
+      var sf=salesForPatient(p.id,p.name);
+      cs.textContent=sf.count?(t("salesWord")+": "+money(sf.total)+" "+t("currency")+" · "+sf.count+" "+t("invoicesWord")):"";
+    }
     return;
   }
   if(ui.view==="totals"){
@@ -3580,6 +3610,21 @@ function paint(){
       stats[1].textContent=money(tt.paid)+" "+t("currency");
       stats[2].textContent=money(tt.unpaid)+" "+t("currency");
     }
+    (function(){
+      var sl=(state.log||[]).filter(function(g){ return inPeriod(g.date); });
+      var sTot=0,sItems=0,sCnt=0;
+      for(var si=0;si<sl.length;si++){
+        var g0=sl[si];
+        if(!g0.returned) sTot+=toNum(g0.total);
+        sCnt++;
+        var ls0=g0.lines||[];
+        for(var li=0;li<ls0.length;li++) sItems+=toNum(ls0[li].qty);
+      }
+      var e1=document.getElementById("saleCnt"), e2=document.getElementById("saleTot"), e3=document.getElementById("saleItems");
+      if(e1) e1.textContent=String(sCnt);
+      if(e2) e2.textContent=money(sTot)+" "+t("currency");
+      if(e3) e3.textContent=String(Math.round(sItems*100)/100);
+    })();
     var rep=document.getElementById("repeatList"), ows=document.getElementById("owesList");
     var byName={}, order=[], unpaidN=0, unpaidAmt=0;
     for(var i=0;i<vp.length;i++){
@@ -3638,7 +3683,7 @@ function paint(){
     if(ui.drugTab==="protocols"){
       var pl=document.getElementById("protoList");
       if(pl){
-        var ps=state.protocols.slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); });
+        var ps=applyOrder("protocols",state.protocols.slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); }));
         pl.innerHTML=ps.length?ps.map(function(pr){
           var names=(pr.drugs||[]).map(function(id){ var d=drugById(id); return d?d.drug:""; }).filter(function(n){ return !!n; });
           return '<button class="item" type="button" data-proto="'+pr.id+'">'
@@ -3655,7 +3700,7 @@ function paint(){
     var ds=state.drugs.filter(function(d){ return drugInUse(d,ui.drugCat); });
     if(ui.drugFilter==="short") ds=ds.filter(function(d){ var st=drugShownStatus(d); return st==="Shortage"||st==="Expired"; });
     else if(ui.drugFilter==="avail") ds=ds.filter(function(d){ var st=drugShownStatus(d); return st!=="Shortage"&&st!=="Expired"; });
-    ds=ds.sort(sortFn());
+    ds=applyOrder("drugs",ds.sort(sortFn()));
     var q=String(ui.drugSearch||"").trim().toLowerCase();
     if(q){ ds=ds.filter(function(d){ return String(d.drug||"").toLowerCase().indexOf(q)>=0 || String(d.code||"").toLowerCase().indexOf(q)>=0; }); }
     var dl=document.getElementById("drugList");
@@ -3666,14 +3711,13 @@ function paint(){
       return '<div class="item drugcard'+(dOpen?" open":"")+'" role="button" tabindex="0" style="'+cardStyle("drug",d.id)+'" data-drug="'+d.id+'">'
         +'<div class="dtop"><div class="dthumb"'+(d.photo?' data-dphoto="'+esc(String(d.id))+'" role="button" tabindex="0"':'')+'>'+(d.photo?'<img src="'+d.photo+'" alt="">':IC.pill)+'</div>'
         +'<div class="dmain"><div class="item-top"><span class="item-name">'+esc(d.drug)+(d.code?'<span class="dcode">'+esc(d.code)+'</span>':'')+'</span>'
-        +drugPill(d)
+        +drugPill(d)+'<span class="badge">'+esc(t("dStock"))+' '+esc(String(toNum(d.qty)))+'</span>'
         +(d.review?'<span class="badge type">'+esc(t(d.review==="good"?"rvGood":(d.review==="bad"?"rvBad":"rvOther")))+'</span>':'')
         +'</div>'
         +(dose?'<div class="dose"><span class="dlbl">'+esc(t("dDose"))+'</span><span dir="auto">'+esc(dose)+'</span></div>':'')
         +'<div class="dmore">'
         +(usage?'<div class="usage" dir="auto">'+esc(usage)+'</div>':'')
         +'<div class="item-meta"><span class="num">'+money(d.price)+' '+esc(curLabel(d.cur))+'</span><span class="sep">·</span>'
-        +'<span class="num">'+esc(t("dQty"))+' '+d.qty+'</span><span class="sep">·</span>'
         +'<span class="num">'+fmtDate(d.date)+'</span></div>'
         +'<div class="item-meta"><span class="num">'+drugExpLine(d)+'</span></div>'
         +'<div class="item-meta usesrow"><span class="num">'+esc(usesLabel(d))+'</span></div>'
@@ -3807,7 +3851,13 @@ function qtyFmt(n){ return String(Math.round(toNum(n)*100)/100); }
 function todayStr(){ var n=new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
 function lotDateStr(d){ var p=String(d||"").split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : String(d||""); }
 function lineUnits(l){ var u=toNum(l.units)||1; return toNum(l.qty)*(l.mode==="unit"?1:u); }
-function lineBoxes(l){ var u=toNum(l.units)||1; return l.mode==="unit"? toNum(l.qty)/u : toNum(l.qty); }
+function lineBoxes(l){
+  var it=l?((typeof saleById==="function")?saleById(l.itemId):null):null;
+  var key=unitKeyOfLabel(l&&l.unitLabel||"J");
+  var per=it?basePerUnit(it,key):1;
+  if(!(per>0)) per=1;
+  return Math.round(toNum(l&&l.qty)*per*100)/100;
+}
 function lotsSorted(rec){ return (rec&&Array.isArray(rec.lots)?rec.lots:[]).slice().sort(function(a,b){ return String(a.d).localeCompare(String(b.d)); }); }
 function lotsTotal(rec){ var ls=lotsSorted(rec), t=0; for(var i=0;i<ls.length;i++) t+=toNum(ls[i].q); return Math.round(t*100)/100; }
 function stockOf(rec){ return (rec&&Array.isArray(rec.lots)&&rec.lots.length)? lotsTotal(rec) : toNum(rec&&rec.qty); }
@@ -4036,12 +4086,13 @@ function openUnitSheet(cb,allowed,item){
   var keys=(Array.isArray(allowed)&&allowed.length)?allowed:UNIT_KEYS;
   keys=UNIT_KEYS.filter(function(k){ return keys.indexOf(k)>=0; });
   if(!keys.length) keys=UNIT_KEYS;
-  var html='<div class="unitpick">'+keys.map(function(k,i){
-      return '<button class="btn block'+(i===0?" on":"")+'" type="button" data-unit="'+k+'" title="'+esc(unitTitle(k))+'">'+esc(unitLabelOf(k))
+  var html='<div class="authsub" style="margin:0 0 8px">'+esc(t("unitPickHint"))+'</div><div class="unitpick">'+keys.map(function(k){
+      return '<button class="btn block" type="button" data-unit="'+k+'" title="'+esc(unitTitle(k))+'">'+esc(unitLabelOf(k))
         +'<span class="uleft">'+(item?esc(String(stockIn(item,k))+' '+t("leftWord")):'')+'</span></button>';
-    }).join("")+'<input id="unitPick" type="hidden" value="'+keys[0]+'"></div>';
+    }).join("")+'<input id="unitPick" type="hidden" value=""></div>';
   openSheetRaw(t("unitAsk"),html,t("add"),function(){
-    var v=String((document.getElementById("unitPick")||{}).value||"jar");
+    var v=String((document.getElementById("unitPick")||{}).value||"");
+    if(!v){ toast(t("unitNeed")); return; }
     var cb2=window.__unitCb; window.__unitCb=null;
     closeSheet();
     if(cb2) cb2(v);
@@ -4148,11 +4199,30 @@ function piecesPer(it){
   var dg=linkedDrug(it);
   return Math.max(1,toNum(dg&&dg.unitsPer)||own||1);
 }
+function drugBaseUnit(it){
+  var dg=linkedDrug(it)||it||{};
+  return (String(dg.form||"")==="liquid")?"ml":"unit";
+}
+function basePerUnit(it,uk){
+  var dg=linkedDrug(it)||it||{};
+  var per=piecesPer(it)||1, cc=toNum(dg.cc), liq=(String(dg.form||"")==="liquid");
+  if(uk==="unit"||uk==="tablet") return 1;
+  if(uk==="strip") return Math.max(1,toNum(dg.perStrip)||1);
+  if(uk==="box"||uk==="jar"||uk==="bottle") return liq?(cc>0?cc:1):Math.max(1,toNum(dg.perBox)||per);
+  return 1;
+}
+function stockBaseOf(it){
+  if(!it) return 0;
+  var dg=linkedDrug(it);
+  if(dg){ if(Array.isArray(dg.lots)&&dg.lots.length) return lotsTotal(dg); return toNum(dg.qty); }
+  if(Array.isArray(it.lots)&&it.lots.length) return lotsTotal(it);
+  return toNum(it.qty);
+}
 function stockIn(it,uk){
   if(!it) return 0;
-  var per=piecesPer(it), boxes=stockBoxes(it);
-  if(uk==="unit"||uk==="tablet") return Math.floor(boxes*per);
-  return Math.floor(boxes);
+  var base=stockBaseOf(it), per=basePerUnit(it,uk);
+  if(!(per>0)) per=1;
+  return Math.floor(Math.round(base/per*1000)/1000);
 }
 function unitKeyOfLabel(x){
   var u=String(x||"").toUpperCase();
@@ -4358,7 +4428,8 @@ function shellSales(){
       histItems.push({g:gg,i:hi});
     }
   })();
-  var hist=histItems.length? '<div class="list" id="histList">'+histItems.map(function(o){
+  histItems=applyOrder("invoices",histItems.map(function(o){ return {id:String(o.g.id||o.i),o:o}; })).map(function(w){ return w.o; });
+  var hist=histItems.length? '<div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnInv","invCols",1)+ordBtnHtml("ordBtnInv","invoices")+'</div><div class="list '+colsCls("invCols",1)+'" id="histList">'+histItems.map(function(o){
         var g=o.g, ix=o.i;
         var badge=g.returned?t("returned"):((g.returnedLines&&g.returnedLines.length)?t("partReturned"):"");
         return '<div class="item salehis"><div class="item-top"><span class="item-name">'+esc(fmtDate(g.date))+'</span><span class="badge">'+moneyC(g.total,billCur(g))+'</span></div>'
@@ -4473,13 +4544,35 @@ function receiptHtml(lines,total,date,opts){
     +'<div class="rtotal"><span>'+esc(t("total"))+'</span><span>'+moneyC(total,rc)+'</span></div>'
     +(anyOv?'<div class="rnote">'+esc(t("overrideNote"))+'</div>':'')+'</div>';
 }
+function patientByName(nm){
+  var k=String(nm||"").trim().toLowerCase(); if(!k) return null;
+  for(var i=0;i<state.patients.length;i++){ if(String(state.patients[i].name||"").trim().toLowerCase()===k) return state.patients[i]; }
+  return null;
+}
+function salesForPatient(pid,nm){
+  var out={count:0,total:0};
+  var k=String(nm||"").trim().toLowerCase();
+  var lg=state.log||[];
+  for(var i=0;i<lg.length;i++){
+    var g=lg[i];
+    var hit=(pid&&String(g.patientId||"")===String(pid))||(!!k&&String(g.owner||"").trim().toLowerCase()===k);
+    if(!hit) continue;
+    out.count++;
+    if(!g.returned) out.total+=toNum(g.total);
+  }
+  return out;
+}
 function askOwner(b,cb){
   if(authCfg().on && signedIn()){ cb(sessionUser()||authCfg().user); return; }
   if(String(b.owner||"").trim()){ cb(String(b.owner).trim()); return; }
-  openSheetRaw(t("ownerName"),'<div class="field"><label for="o_name">'+esc(t("owner"))+'</label><input id="o_name" type="text" value=""></div>',t("save"),function(){
+  var dlist='<datalist id="o_pats">'+(state.patients||[]).map(function(pp){ return '<option value="'+esc(String(pp.name||""))+'"></option>'; }).join("")+'</datalist>';
+  openSheetRaw(t("ownerName"),'<div class="field"><label for="o_name">'+esc(t("owner"))+'</label><input id="o_name" type="text" list="o_pats" autocomplete="off" value="">'+dlist+'</div>'
+    +'<div class="authsub">'+esc(t("ownerPickHint"))+'</div>',t("save"),function(){
     var v=String((document.getElementById("o_name")||{}).value||"").trim();
     if(!v){ toast(t("ownerRequired")); return; }
-    b.owner=v; save(); closeSheet(); cb(v);
+    b.owner=v;
+    var pp2=patientByName(v); b.patientId=pp2?String(pp2.id):"";
+    save(); closeSheet(); cb(v);
   });
 }
 function commitSale(doPrint,skipConfirm){
@@ -4494,13 +4587,15 @@ function commitSale(doPrint,skipConfirm){
       if(it){
         var bx0=lineBoxes(b.lines[i]);
         takeStock(it,bx0); syncDrugStatus(it);
-        var dg0=it.drugId?drugById(it.drugId):null;
+        var dg0=linkedDrug(it);
         if(dg0){ takeStock(dg0,bx0); syncDrugStatus(dg0); }
         var rs0=it.resId?resById(it.resId):null;
         if(rs0){ takeStock(rs0,bx0); if(!rs0.lots||!rs0.lots.length) rs0.qty=toNum(rs0.qty); }
       }
     }
-    state.log.unshift({id:uid(),date:new Date().toISOString(),total:total,subtotal:sub,discount:disc,
+    var _sp2=patientByName(owner);
+    var _spid=String(b.patientId||"")||(_sp2?String(_sp2.id):"");
+    state.log.unshift({id:uid(),date:new Date().toISOString(),patientId:_spid,total:total,subtotal:sub,discount:disc,
       discKind:b.disc.kind,discValue:toNum(b.disc.value),owner:owner,returned:false,returnedLines:[],lines:lines});
     if(state.log.length>300) state.log.length=300;
     state.bills=billsArr().filter(function(x){ return String(x.id)!==String(b.id); });
@@ -4553,7 +4648,7 @@ function openReturnSheet(ix){
       var it=saleById(line.itemId);
       if(!it){ for(var z=0;z<state.sales.length;z++){ if(String(state.sales[z].name||"")===String(line.name||"")){ it=state.sales[z]; break; } } }
       if(it){
-        var u2=toNum(line.units)||1; var bx=(line.mode==="unit")? toNum(line.qty)/u2 : toNum(line.qty);
+        var bx=lineBoxes(line);
         putStock(it,bx); syncDrugStatus(it);
         var dg1=it.drugId?drugById(it.drugId):null;
         if(dg1){ putStock(dg1,bx); syncDrugStatus(dg1); }
@@ -4856,23 +4951,15 @@ function paintTabs(){
     cb.innerHTML=IC.users+'<span class="clin">'+esc(String(cn))+'</span>';
     cb.setAttribute("aria-label",t("tabPatients")+" - "+t("hdrClientsSub",{n:cn}));
   }
-  var ab=document.getElementById("acctBtn");
-  if(ab){
-    var authOn=!!authCfg().on;
-    var uu=sessionUser(), acc=uu?accByName(uu):null;
-    var lbl=!authOn?t("acctNone"):(acc?(acc.role==="admin"?t("acctAdmin"):t("acctPersonal")):t("acctNone"));
-    var multi=authOn&&accountsArr().length>1;
-    ab.innerHTML='<span>'+esc(lbl)+'</span><span class="acctchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
-    ab.setAttribute("aria-label",lbl);
-    ab.setAttribute("data-multi",multi?"1":"0");
-  }
+  paintAcctChip();
 }
 function acctLabel(){
-  var authOn=!!authCfg().on;
   var uu=sessionUser(), acc=uu?accByName(uu):null;
-  return !authOn?t("acctNone"):(acc?(acc.role==="admin"?t("acctAdmin"):t("acctPersonal")):t("acctNone"));
+  if(!uu) return t("acctNone");
+  if(!acc) return uu;
+  return acc.role==="admin"?t("acctAdmin"):t("roleStaff");
 }
-function acctMulti(){ return !!(authCfg().on&&accountsArr().length>1); }
+function acctMulti(){ return accountsArr().length>1; }
 var hdrTipTimer=null, hdrTipShown=false;
 function showCliHint(){
   hdrTipShown=true;
@@ -4890,27 +4977,40 @@ document.addEventListener("pointerup",function(){
 document.addEventListener("pointercancel",function(){
   if(hdrTipTimer){ clearTimeout(hdrTipTimer); hdrTipTimer=null; }
 },{passive:true});
-function acctUser(){
-  var authOn=!!authCfg().on; if(!authOn) return "";
-  return String(sessionUser()||"");
+function acctUser(){ return String(sessionUser()||""); }
+function acctChipInner(){
+  var u=acctUser();
+  return '<span class="acctcol"><span class="acctrole">'+esc(acctLabel())+'</span>'
+    +(u?'<span class="acctuser">'+esc(u)+'</span>':'')+'</span>'
+    +'<span class="acctchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+}
+function paintAcctChip(){
+  var ab=document.getElementById("acctBtn");
+  if(!ab) return;
+  ab.innerHTML=acctChipInner();
+  ab.setAttribute("aria-label",acctLabel());
+  ab.setAttribute("data-multi",acctMulti()?"1":"0");
+}
+function paintCopyBlock(){
+  var f=document.getElementById("fields");
+  if(!f||!f.parentNode||document.getElementById("copyBlock")) return;
+  f.insertAdjacentHTML("afterend",copyrightHtml());
+}
+function paintSheetChip(){
+  var hx=document.getElementById("sheetHeadExtra"); if(!hx) return;
+  hx.innerHTML=acctChipHtml();
+  var abx=document.getElementById("acctBtn");
+  if(abx){ abx.setAttribute("data-multi",acctMulti()?"1":"0"); abx.setAttribute("aria-label",acctLabel()); }
 }
 function acctChipHtml(){
-  var u=acctUser();
-  return '<button id="acctBtn" class="acctbtn" type="button">'
-    +'<span class="acctcol"><span class="acctrole">'+esc(acctLabel())+'</span>'
-    +(u?'<span class="acctuser">'+esc(u)+'</span>':'')+'</span>'
-    +'<span class="acctchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>';
+  return '<button id="acctBtn" class="acctbtn" type="button" data-multi="'+(acctMulti()?"1":"0")+'" aria-label="'+esc(acctLabel())+'">'+acctChipInner()+'</button>';
 }
 function openAcctSwitch(){
-  var list=accountsArr(), h='<div class="setlist">', i, a, on;
-  for(i=0;i<list.length;i++){
-    a=list[i];
-    on=String(a.user||"").toLowerCase()===String(sessionUser()||"").toLowerCase();
+  var list=accountsArr(), h='<div class="setlist">';
+  for(var i=0;i<list.length;i++){
+    var a=list[i];
     h+='<button class="item setrow wide acctpickrow" type="button" data-acctpick="'+esc(String(a.user||""))+'">'
-      +'<span class="acctcol"><span class="acctrole">'+esc(a.role==="admin"?t("roleAdmin"):t("roleStaff"))+'</span>'
-      +'<span class="acctuser">'+esc(String(a.user||""))+'</span></span>'
-      +(on?'<span class="accttag on">'+esc(t("acctCurrent"))+'</span>':'')
-      +'</button>';
+      +'<span class="acctname" dir="ltr" style="flex:1;text-align:start">'+esc(String(a.user||""))+'</span></button>';
   }
   h+='</div>';
   openSheetRaw(t("acctSwitch"),h,t("close"),function(){ closeSheet(); },false);
@@ -5401,6 +5501,7 @@ function openSheetRaw(title,html,btnLabel,onConfirm,danger){
   sheet={fields:[],onSave:function(){ onConfirm(); }};
   document.getElementById("sheetTitle").textContent=title;
   var hx=document.getElementById("sheetHeadExtra"); if(hx) hx.innerHTML="";
+  var cb0=document.getElementById("copyBlock"); if(cb0&&cb0.parentNode) cb0.parentNode.removeChild(cb0);
   document.getElementById("fields").innerHTML=html;
   var del=document.getElementById("btnDelete");
   del.hidden=true; del.onclick=null;
@@ -5422,6 +5523,7 @@ function accListHtml(){
       +(first?'<span class="chip-btn" style="pointer-events:none;opacity:.85">'+esc(t("accFirstAdmin"))+'</span>'
         :(manage?'<button class="chip-btn" type="button" data-roleacc="'+esc(a.user)+'">'+esc(admin?t("roleAdmin"):t("roleStaff"))+'</button>'
           :'<span class="chip-btn" style="pointer-events:none;opacity:.7">'+esc(admin?t("roleAdmin"):t("roleStaff"))+'</span>'))
+      +(String(a.user).toLowerCase()!==String(me||"").toLowerCase()?'<button class="chip-btn" type="button" data-switchacc="'+esc(a.user)+'">'+esc(t("acctSwitchShort"))+'</button>':'')
       +((String(a.user).toLowerCase()===String(me||"").toLowerCase()||canResetDirect())
         ?'<button class="chip-btn" type="button" data-passacc="'+esc(a.user)+'">'+esc(t("setPassword"))+'</button>'
         :'<button class="chip-btn" type="button" data-resetacc="'+esc(a.user)+'">'+esc(t("rstForgot"))+'</button>')
@@ -5599,13 +5701,8 @@ function openSettings(sec){
   h+='</div>';
   ui.nextKind="set";
   openSheetRaw(t("settingsTitle"),h,t("close"),function(){ closeSheet(); },false);
-  var hxs=document.getElementById("sheetHeadExtra");
-  if(hxs){ hxs.innerHTML=acctChipHtml(); var abx=document.getElementById("acctBtn"); if(abx){ abx.setAttribute("data-multi",acctMulti()?"1":"0"); abx.setAttribute("aria-label",acctLabel()); } }
-  (function(){
-    var f=document.getElementById("fields");
-    if(!f||!f.parentNode||document.getElementById("copyBlock")) return;
-    f.insertAdjacentHTML("afterend",copyrightHtml());
-  })();
+  paintSheetChip();
+  paintCopyBlock();
 }
 function setSecHtml(k){
   if(k==="clinic"){
@@ -5666,7 +5763,7 @@ function setSecHtml(k){
     return '<div class="authbox"><div class="authrow"><div><div class="authlabel">'+esc(t("requireSignIn"))+'</div>'
       +'<div class="authsub">'+esc(t("requireSignInSub"))+'</div></div>'
       +'<label class="switch"><input type="checkbox" id="s_authOn"'+(authCfg().on?" checked":"")+'><span></span></label></div></div>'
-      +accListHtml()+swSectionHtml()+gdriveSectionHtml();
+      +accListHtml()+gdriveSectionHtml();
   }
   if(k==="contact") return contactSectionHtml();
   if(k==="backup") return backupSectionHtml();
@@ -5678,6 +5775,8 @@ function openSetSec(k){
   ui.nextKind="set";
   openSheetRaw(setRowTitle(ui.setSec), setSecHtml(ui.setSec), setSecSaveable(ui.setSec)?t("save"):t("close"),
     function(){ saveSetSec(ui.setSec); }, false);
+  paintSheetChip();
+  paintCopyBlock();
   if(ui.setSec==="move"){ var di2=document.getElementById("dataInfo"); if(di2) di2.innerHTML=dataInfoHtml(); }
   if(ui.setSec==="appear"){ applyLang(); applyTheme(); }
 }
@@ -5761,10 +5860,12 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
+var APP_BUILD="2026-12-10 02:10 · v7c42";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
-    +'<div class="copyline">'+esc(t("copyrightLine"))+'</div></div>';
+    +'<div class="copyline">'+esc(t("copyrightLine"))+'</div>'
+    +'<div class="copyline" id="buildLine" dir="ltr" style="opacity:.7;font-size:11px;letter-spacing:.02em">Build '+esc(APP_BUILD)+'</div></div>';
 }
 function compressLogo(img){
   var target=110000, sizes=[320,256,192,160,128,96,72,48], quals=[0.82,0.7,0.6,0.5], best="";
@@ -6083,7 +6184,7 @@ function drugPhotoPreview(){
 }
 function compressPhoto(img,maxSide,target){
   var sizes=[maxSide,Math.round(maxSide*0.8),Math.round(maxSide*0.64),Math.round(maxSide*0.5),96,64];
-  var quals=[0.8,0.7,0.6,0.5], best="";
+  var quals=[0.9,0.85,0.8,0.7], best="";
   for(var q=0;q<quals.length;q++){
     for(var i=0;i<sizes.length;i++){
       var scale=Math.min(1,sizes[i]/Math.max(img.width,img.height));
@@ -6139,6 +6240,15 @@ function drawCrop(){
   g.fillStyle="#000"; g.fillRect(0,0,512,512);
   g.drawImage(cropImg,256-w/2+cropX,256-h/2+cropY,w,h);
 }
+function cropExport(size){
+  if(!cropImg) return "";
+  size=size||1024;
+  var k=size/512, s=cropBase*cropScale*k, w=cropImg.width*s, h=cropImg.height*s;
+  var cv=document.createElement("canvas"); cv.width=size; cv.height=size;
+  var g=cv.getContext("2d"); g.fillStyle="#000"; g.fillRect(0,0,size,size);
+  g.drawImage(cropImg,size/2-w/2+cropX*k,size/2-h/2+cropY*k,w,h);
+  return cv.toDataURL("image/jpeg",0.85);
+}
 function syncZoomSlider(){ var z=document.getElementById("cropZoom"); if(z) z.value=String(Math.round(cropScale*100)); }
 function bindCrop(){
   var cv=document.getElementById("cropCv"); if(!cv) return;
@@ -6177,8 +6287,14 @@ function openCropSheet(src){
   document.body.appendChild(o);
   o.querySelector("#cropCancel").addEventListener("click",function(){ o.remove(); });
   o.querySelector("#cropUse").addEventListener("click",function(){
-    var cv=document.getElementById("cropCv");
-    if(cv){ drugPhotoTmp=cv.toDataURL("image/jpeg",0.9); drugPhotoPreview(); }
+    var out="";
+    try{ out=cropExport(1024); }catch(e){ out=""; }
+    if(!out){ var cv0=document.getElementById("cropCv"); if(cv0) out=cv0.toDataURL("image/jpeg",0.85); }
+    if(out&&out.length>420000){
+      try{ var alt=cropExport(1024); if(alt){ var cv1=document.createElement("canvas"); cv1.width=1024; cv1.height=1024; } }catch(e2){}
+      try{ var cv2=document.getElementById("cropCv"); if(cv2){ var t1=cv2.toDataURL("image/jpeg",0.72); if(t1.length<out.length) out=t1; } }catch(e3){}
+    }
+    drugPhotoTmp=out; drugPhotoPreview();
     o.remove();
   });
   cropImg=new Image();
@@ -6194,7 +6310,7 @@ function loadDrugPhoto(file){
   fr.onload=function(){
     var img=new Image();
     img.onload=function(){
-      var data=compressPhoto(img,220,20000);
+      var data=compressPhoto(img,1280,420000);
       if(!data){ toast(t("logoFailed")); return; }
       openCropSheet(data);
     };
@@ -7128,18 +7244,21 @@ function wire(){
       go("patients"); return;
     }
     if((c=closest("#acctBtn"))!==null&&c){
-      var chev=closest(".acctchev");
-      if(chev&&c.getAttribute("data-multi")==="1"&&authCfg().on&&accountsArr().length>1){ openAcctSwitch(); return; }
+      var chev2=closest(".acctchev");
+      if(chev2&&accountsArr().length>0){ openAcctSwitch(); return; }
       openSettings("account"); return;
     }
     if((c=closest("[data-acctpick]"))!==null&&c){
-      var pu=String(c.getAttribute("data-acctpick")||"");
+      var pu2=String(c.getAttribute("data-acctpick")||"");
       closeSheet();
-      if(pu&&String(pu).toLowerCase()!==String(sessionUser()||"").toLowerCase()){
-        sessionClear();
-        showGate();
-        setTimeout(function(){ var gu=document.getElementById("g_user"); if(gu) gu.value=pu; var gp=document.getElementById("g_pass"); if(gp){ gp.value=""; try{ gp.focus(); }catch(e){} } },60);
+      if(pu2&&String(pu2).toLowerCase()!==String(sessionUser()||"").toLowerCase()){
+        setTimeout(function(){ swPrompt(pu2); },80);
       }
+      return;
+    }
+    if((c=closest("[data-switchacc]"))!==null&&c){
+      var pu=String(c.getAttribute("data-switchacc")||"");
+      if(pu&&String(pu).toLowerCase()!==String(sessionUser()||"").toLowerCase()) swPrompt(pu);
       return;
     }
     if((c=closest("#toTotals"))!==null&&c){ go("totals"); return; }
@@ -7317,6 +7436,10 @@ function wire(){
       return;
     }
     if((c=closest("#colsBtn"))!==null&&c){ state.settings.cardCols=nextCardCols(); save(); renderView(); return; }
+    if((c=closest("#colsBtn2"))!==null&&c){ state.settings.drugCols=nextDrugCols(); save(); renderView(); return; }
+    if((c=closest("[data-colskey]"))!==null&&c){ var ck=String(c.getAttribute("data-colskey")||""), cdv=toNum(c.getAttribute("data-colsdef"))||1; if(ck){ state.settings[ck]=nextColsOf(ck,cdv); save(); renderView(); } return; }
+    if((c=closest("[data-ordkey]"))!==null&&c){ openOrderForKey(String(c.getAttribute("data-ordkey")||"")); return; }
+    if((c=closest("[data-omv]"))!==null&&c){ moveOrd(String(c.getAttribute("data-okey")||""),String(c.getAttribute("data-oid")||""),String(c.getAttribute("data-omv")||"")); return; }
     if((c=closest("#sortBtn"))!==null&&c){ ui.sort=ui.sort==="old"?"new":"old"; state.settings.sort=ui.sort; save(); renderView(); return; }
     if((c=closest("#fab"))!==null&&c){
       if(ui.view==="patients") openPatientForm(null);
@@ -7812,6 +7935,60 @@ function cardRowHtml(kind,key,label,canEdit){
 }
 function cardCols(){ var v=state&&state.settings?state.settings.cardCols:2; return v===1?1:(String(v)==="auto"?"auto":2); }
 function nextCardCols(){ var v=cardCols(); return v===2?"auto":(v==="auto"?1:2); }
+function drugCols(){ var v=(state&&state.settings)?state.settings.drugCols:1; return v===2?2:(String(v)==="auto"?"auto":1); }
+function nextDrugCols(){ var v=drugCols(); return v===1?2:(v===2?"auto":1); }
+function colsOf(key,def){ var v=(state&&state.settings)?state.settings[key]:null; if(v===null||v===undefined||v==="") return def; if(String(v)==="auto") return "auto"; return toNum(v)===1?1:2; }
+function nextColsOf(key,def){ var v=colsOf(key,def); return v===1?2:(v===2?"auto":1); }
+function colsBtnHtml(id,key,def){ var v=colsOf(key,def); return '<button class="chip-btn sqbtn" type="button" id="'+id+'" data-colskey="'+key+'" data-colsdef="'+def+'" data-cols="'+v+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(v===1?"onePerRow":(v==="auto"?"autoLayout":"twoPerRow")))+'">'+(v===1?IC.cols1:(v==="auto"?IC.colsAuto:IC.cols2))+'</button>'; }
+function colsCls(key,def){ var v=colsOf(key,def); return v===1?"grid1":(v==="auto"?"grid2 auto2":"grid2"); }
+function ordBtnHtml(id,key){ return '<button class="chip-btn sqbtn" type="button" id="'+id+'" data-ordkey="'+key+'" aria-label="'+esc(t("ordTitle"))+'" title="'+esc(t("ordTitle"))+'">&#8645;</button>'; }
+function ordArr(key){ if(!state.orders||typeof state.orders!=="object") state.orders={}; if(!Array.isArray(state.orders[key])) state.orders[key]=[]; return state.orders[key]; }
+function applyOrder(key,arr){
+  var o=(state&&state.orders)?state.orders[key]:null;
+  if(!Array.isArray(o)||!o.length) return arr;
+  var pos={};
+  for(var i=0;i<o.length;i++) pos[String(o[i])]=i;
+  return arr.slice().sort(function(a,b){
+    var ia=pos[String(a&&a.id)], ib=pos[String(b&&b.id)];
+    if(ia===undefined&&ib===undefined) return 0;
+    if(ia===undefined) return 1;
+    if(ib===undefined) return -1;
+    return ia-ib;
+  });
+}
+function orderItemsFor(key){
+  if(key==="clients") return (state.patients||[]).map(function(x){ return {id:x.id,name:x.name}; });
+  if(key==="drugs") return (state.drugs||[]).map(function(x){ return {id:x.id,name:x.drug}; });
+  if(key==="vaccines") return (state.vaccines||[]).map(function(x){ return {id:x.id,name:x.name}; });
+  if(key==="protocols") return (state.protocols||[]).map(function(x){ return {id:x.id,name:x.name}; });
+  if(key==="invoices") return (state.log||[]).map(function(x,i){ return {id:String(x.id||i),name:fmtDate(x.date)+" \u00b7 "+money(x.total)+" "+t("currency")}; });
+  if(key==="resources") return (state.resources||[]).map(function(x){ return {id:x.id,name:x.name}; });
+  if(key==="rations") return (state.rations||[]).map(function(x){ return {id:x.id,name:String(x.name||t("ratSavedList"))}; });
+  return [];
+}
+function openOrderForKey(key){
+  var items=applyOrder(key,orderItemsFor(key));
+  if(!items.length){ toast(t("orderTitle")); return; }
+  state.orders=state.orders||{}; state.orders[key]=items.map(function(x){ return String(x.id); });
+  save();
+  var html='<div class="authsub" style="margin:0 0 10px">'+esc(t("ordHint"))+'</div><div class="orderlist">'
+    +items.map(function(x,i){
+        return '<div class="orow"><span class="oname" dir="auto">'+esc(x.name||"")+'</span>'
+          +'<button class="obtn" type="button" data-omv="up" data-okey="'+esc(key)+'" data-oid="'+esc(String(x.id))+'"'+(i===0?' disabled':'')+' aria-label="up">&#9650;</button>'
+          +'<button class="obtn" type="button" data-omv="down" data-okey="'+esc(key)+'" data-oid="'+esc(String(x.id))+'"'+(i===items.length-1?' disabled':'')+' aria-label="down">&#9660;</button></div>';
+      }).join("")+'</div>';
+  openSheetRaw(t("ordTitle"),html,t("done"),function(){ closeSheet(); renderView(); },false);
+}
+function moveOrd(key,id,dir){
+  var a=ordArr(key), i=-1;
+  for(var k=0;k<a.length;k++) if(String(a[k])===String(id)){ i=k; break; }
+  if(i<0) return;
+  var j=(dir==="up")?i-1:i+1;
+  if(j<0||j>=a.length) return;
+  var t0=a[i]; a[i]=a[j]; a[j]=t0; save();
+  var rows=document.querySelectorAll("#sheet .orow");
+  if(rows.length===a.length&&rows[i]&&rows[j]){ rows[j].parentNode.insertBefore(rows[i],rows[j]); refreshOrderBtns(); }
+}
 var START_VIEWS=["patients","res","sales","drugs","totals","backup"];
 function startView(){ var v=state&&state.settings?String(state.settings.startView||"sales"):"sales"; return START_VIEWS.indexOf(v)>=0?v:"sales"; }
 function cardsSectionHtml(){
@@ -7824,7 +8001,6 @@ function cardsSectionHtml(){
     +'<div class="authsub" style="margin:18px 0 4px;font-weight:800">'+esc(t("cCardsTitle"))+'</div>'
     +'<div class="authsub" style="margin:0 0 4px">'+esc(t("cCardsSub"))+'</div>';
   h+='<div class="cgrouphead">'+esc(t("cSpeciesCards"))+'</div>'+areaRowHtml("cats");
-  catOrderList().forEach(function(k){ h+=cardRowHtml("cat",k,catLabel(k),true); });
   h+='<div class="cgrouphead">'+esc(t("cDrugCards"))+'</div>'+areaRowHtml("drugs");
   h+='<div class="cgrouphead">'+esc(t("cVacCards"))+'</div>'+areaRowHtml("vacs");
   return h+'</div>';
@@ -7910,8 +8086,8 @@ function resetAllColors(){
   en.cLow="Warning: text on this colour is hard to read"; ar.cLow="تحذير: النص على هذا اللون صعب القراءة";
   en.cCardsTitle="Cards - one at a time";
   ar.cCardsTitle="البطاقات - واحدة واحدة";
-  en.cCardsSub="Every card has its own colour. Change one and the rest stay as they are.";
-  ar.cCardsSub="كل بطاقة ليها لونها لوحدها. غيّر واحدة والباقي يفضل زي ما هو.";
+  en.cCardsSub="One colour for all the species cards. Change it and every species card follows.";
+  ar.cCardsSub="لون واحد لكل كروت الأنواع. غيّره وكل الكروت تتبعه.";
   en.cSpeciesCards="Species cards";
   ar.cSpeciesCards="بطاقات الأنواع";
   en.cDrugCards="Drug cards";
@@ -8215,44 +8391,40 @@ function wtCalc(){
   out.innerHTML='<b>'+esc(aiNum(a))+' \u2013 '+esc(aiNum(b))+'</b> '+esc(t("wtGram"));
   if(sub) sub.textContent='\u2248 '+aiNum(Math.round(a/10)/100)+' \u2013 '+aiNum(Math.round(b/10)/100)+' '+t("wtKg");
 }
-var CVU=["cm","mm","L","ml","kg","g"];
-function convGroup(u){ return (u==="cm"||u==="mm")?"len":((u==="L"||u==="ml")?"vol":"mass"); }
-function convFactor(u){ return u==="cm"?0.01:(u==="mm"?0.001:(u==="ml"?0.001:(u==="g"?0.001:1))); }
-function convPair(u){ var g=convGroup(u); return g==="len"?["cm","mm"]:(g==="vol"?["L","ml"]:["kg","g"]); }
-function convTrim(n){
-  if(!isFinite(n)) return "\u2014";
-  var r=Math.round(n*10000)/10000;
-  var s2=String(r);
-  if(s2.indexOf("e")>=0) s2=r.toFixed(6);
-  return s2;
-}
-function convCalc(){
-  var out=document.getElementById("cvOut"), f=document.getElementById("cvFrom"), t=document.getElementById("cvTo");
-  if(!out||!f||!t) return;
-  if(convGroup(f.value)!==convGroup(t.value)){ var pr=convPair(f.value); t.value=(pr[0]===f.value)?pr[1]:pr[0]; }
-  var raw=String((document.getElementById("cvVal")||{}).value||"").trim();
-  if(raw===""){ out.textContent=""; return; }
-  var v=toNum(raw);
-  var r=v*convFactor(f.value)/convFactor(t.value);
-  out.textContent=convTrim(r)+" "+t.value;
-}
 document.addEventListener("change",function(e){
   var t2=e.target; if(!t2||!t2.id) return;
-  if(t2.id==="cvFrom"||t2.id==="cvTo") convCalc();
   if(t2.id==="wKgU") waterCalc();
   if(t2.id==="dWtU") dose2Calc();
+  if(t2.id==="dRWtU"||t2.id==="dRRefU") doseRefCalc();
 });
 function dose2Calc(){
   var out=document.getElementById("dose2Out"); if(!out) return;
-  var c=toNum((document.getElementById("dConc")||{}).value);
-  var wRaw=toNum((document.getElementById("dWt")||{}).value);
-  var w=((document.getElementById("dWtU")||{}).value==="g")?wRaw/1000:wRaw;
-  var d=toNum((document.getElementById("dDose")||{}).value);
-  if(!(c>0)||!(w>0)||!(d>0)){ out.innerHTML='<div class="authsub">'+esc(t("d2Need"))+'</div>'; return; }
-  var mg=d*w, ml=mg/c;
+  var cRaw=String((document.getElementById("dConc")||{}).value||"").trim();
+  var wRaw=String((document.getElementById("dWt")||{}).value||"").trim();
+  var nRaw=String((document.getElementById("dCount")||{}).value||"").trim();
+  var c=toNum(cRaw), wIn=toNum(wRaw);
+  var w=((document.getElementById("dWtU")||{}).value==="g")?wIn/1000:wIn;
+  var n=(nRaw==="")?1:toNum(nRaw);
+  if(!(c>0)||!(w>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("d2Need"))+'</div>'; return; }
+  var ml=Math.round((n*w/c)*10*100)/100;
   var on=document.querySelector('[data-freq].on'), per=(on&&on.getAttribute("data-freq")==="12")?2:1;
   var each=ml/per;
-  out.innerHTML='<div class="doseout">'+esc(t("d2MgDay",{v:aiNum(mg)})+" \u00b7 "+t("d2MlDay",{v:aiNum(ml)})+" \u00b7 "+t(per===2?"d2Each12":"d2Each24",{v:aiNum(each)}))+'</div>';
+  out.innerHTML='<div class="doseout" style="color:var(--unpaid-ink);font-weight:850">'+esc(t("d2Unverified"))+'</div>'
+    +'<div class="doseout">'+esc(t("d2MlDay",{v:aiNum(ml)})+" \u00b7 "+t(per===2?"d2Each12":"d2Each24",{v:aiNum(each)}))+'</div>'
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+aiNum(n)+" \u00d7 "+aiNum(w)+" kg \u00f7 "+aiNum(c)+"%) \u00d7 10 = "+aiNum(ml)+" ml")+'</bdi></div>';
+}
+function doseRefCalc(){
+  var out=document.getElementById("dRefOut"); if(!out) return;
+  var wIn=toNum((document.getElementById("dRWt")||{}).value);
+  var w=((document.getElementById("dRWtU")||{}).value==="g")?wIn/1000:wIn;
+  var rIn=toNum((document.getElementById("dRRef")||{}).value);
+  var r=((document.getElementById("dRRefU")||{}).value==="g")?rIn/1000:rIn;
+  var nRaw=String((document.getElementById("dRCount")||{}).value||"").trim();
+  var n=(nRaw==="")?1:toNum(nRaw);
+  if(!(w>0)||!(r>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("dRefNeed"))+'</div>'; return; }
+  var ml=Math.round((n*w/r)*100)/100;
+  out.innerHTML='<div class="doseout">'+esc(t("dRefOut",{v:aiNum(ml)}))+'</div>'
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+aiNum(n)+" \u00d7 "+aiNum(w)+" kg) \u00f7 "+aiNum(r)+" kg = "+aiNum(ml)+" ml")+'</bdi></div>';
 }
 document.addEventListener("click",function(e){
   var b=e.target&&e.target.closest?e.target.closest("[data-freq]"):null; if(!b) return;
@@ -8583,22 +8755,23 @@ function aiSheetHtml(p,drugName){
     +'<div class="wsub" id="waterSub2"></div></div>';
   h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("d2Title"))+'</div>'
     +'<div class="authsub">'+esc(t("d2Sub"))+'</div></div>'
+    +'<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--unpaid-bg);color:var(--unpaid-ink);font-size:12px;font-weight:850;line-height:1.45">'+esc(t("d2Unverified"))+'<br><span style="font-weight:650">'+esc(t("d2UnverifiedSub"))+'</span></div>'
     +'<div class="cpair"><div class="field"><label for="dConc">'+esc(t("d2Conc"))+'</label><input id="dConc" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div>'
     +'<div class="field"><label for="dWt">'+esc(t("d2Wt"))+'</label><div class="inw"><input id="dWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
-    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dDose">'+esc(t("d2Dose"))+'</label><input id="dDose" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dCount">'+esc(t("d2Dose"))+'</label><input id="dCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
     +'<div class="field"><label>'+esc(t("d2Freq"))+'</label><div class="mrow">'
     +'<button type="button" class="mbtn on" data-freq="24">'+esc(t("d2Every24"))+'</button>'
     +'<button type="button" class="mbtn" data-freq="12">'+esc(t("d2Every12"))+'</button></div></div></div>'
     +'<div class="ai-out" id="dose2Out"></div>'
     +'<div class="doseeq">'+esc(t("d2Eq1"))+'<br>'+esc(t("d2Eq2"))+'</div></div>';
-  h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("cvTitle"))+'</div>'
-    +'<div class="authsub">'+esc(t("cvSub"))+'</div></div>'
-    +'<div class="convrow"><input id="cvVal" type="text" inputmode="decimal" data-num="dec" placeholder="0">'
-    +'<select id="cvFrom" aria-label="from">'+CVU.map(function(u){ return '<option value="'+u+'">'+u+'</option>'; }).join("")+'</select>'
-    +'<span style="color:var(--muted)">\u2192</span>'
-    +'<select id="cvTo" aria-label="to">'+CVU.map(function(u){ return '<option value="'+u+'"'+(u==="mm"?" selected":"")+'>'+u+'</option>'; }).join("")+'</select>'
-    +'<span class="convres" id="cvOut"></span></div></div>';
-  h+=formulasHtml();
+  h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("dRefTitle"))+'</div>'
+    +'<div class="authsub">'+esc(t("dRefSub"))+'</div></div>'
+    +'<div class="cpair" style="margin-top:10px"><div class="field"><label for="dRCount">'+esc(t("d2Dose"))+'</label><input id="dRCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
+    +'<div class="field"><label for="dRWt">'+esc(t("dRefWt"))+'</label><div class="inw"><input id="dRWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dRWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dRRef">'+esc(t("dRefRef"))+'</label><div class="inw"><input id="dRRef" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dRRefU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="ai-out" id="dRefOut"></div>'
+    +'<div class="doseeq">'+esc(t("dRefEq"))+'</div></div>';
+    h+=formulasHtml();
   var _sp=null; try{ _sp=(ui.patientId&&patient(ui.patientId))?patient(ui.patientId):null; }catch(e){ _sp=null; }
   if(_sp&&isPoultryCat(_sp.type)){
     h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("spaceTitle"))+'</div>'
@@ -8647,8 +8820,8 @@ document.addEventListener("input",function(ev){
   var id=ev.target&&ev.target.id;
   if(id==="aiW"||id==="aiD"||id==="aiC") aiDoseCalc();
   if(id==="wCount"||id==="wKg") waterCalc();
-  if(id==="dConc"||id==="dWt"||id==="dDose") dose2Calc();
-  if(id==="cvVal") convCalc();
+  if(id==="dConc"||id==="dWt"||id==="dCount") dose2Calc();
+  if(id==="dRWt"||id==="dRRef"||id==="dRCount") doseRefCalc();
   if(id==="spN") spaceCalc();
   if(id==="ltD") lightCalc();
   if(id==="wtD") wtCalc();
@@ -9381,6 +9554,10 @@ function ratTypeLabel(k){
   var v=String(k||"");
   if(v==="layer") return t("ratLayer");
   if(v==="native") return t("wtNative");
+  if(v==="duck") return t("ratDuck");
+  if(v==="goose") return t("ratGoose");
+  if(v==="turkey") return t("ratTurkey");
+  if(v==="quail") return t("ratQuail");
   return t("wtBroiler");
 }
 function ratDec(n){ return aiNum(Math.round(toNum(n)*10)/10); }
@@ -9445,11 +9622,144 @@ function ratCardHtml(){
     +'<div class="wsub" id="ratBagSub"></div>'
     +'<button class="btn primary block" type="button" data-rat="save" style="margin-top:12px">'+esc(t("ratSave"))+'</button></div>';
 }
+
+/* ---- ration page: water / temperature / light calculators (standalone section) ---- */
+var RCALC={mode:"water"}, RAT_CALC_PAINTED="";
+(function(){ var en=I18N.en, ar=I18N.ar;
+  en.ratCalcTitle="Water, temperature & light";
+  en.ratCalcWater="Water"; en.ratCalcTemp="Temperature"; en.ratCalcLight="Light";
+  en.ratCalcL12="L / 12 h";
+  en.ratCalcNeedDay="Type the age in days.";
+  en.ratCalcTempSub="Target temperature for the age you type.";
+  en.dStock="In stock";
+  en.dQtyFull="Stock quantity";
+  en.salesWord="Sales"; en.invoicesWord="Invoices"; en.salesTotal="Sales total"; en.itemsWord="Items sold";
+  en.ownerPickHint="Start typing the client name - the list suggests your clients, and the sale is filed under that client.";
+  en.unitPickHint="Tap the unit you are selling, then Add.";
+  en.unitNeed="Pick a unit first.";
+  en.unitAsk="Which unit are you selling?";
+  ar.ratCalcTitle="المية والحرارة والإضاءة";
+  ar.ratCalcWater="المية"; ar.ratCalcTemp="الحرارة"; ar.ratCalcLight="الإضاءة";
+  ar.ratCalcL12="لتر / 12 ساعة";
+  ar.ratCalcNeedDay="اكتب العمر بالأيام.";
+  ar.ratEqFixed28="ثابت بعد اليوم 28";
+  ar.ratEqWeeks717="ثابت من الأسبوع 7 لـ 17";
+  ar.ratEqFromWeek21="ثابت من الأسبوع 21";
+  en.ratEqFixed28="fixed after day 28";
+  en.ratEqWeeks717="fixed from week 7 to 17";
+  en.ratEqFromWeek21="fixed from week 21";
+  ar.ratCalcTempSub="الحرارة المطلوبة للعمر اللي تكتبه.";
+  ar.dStock="المخزون";
+  ar.dQtyFull="الكمية في المخزون";
+  ar.salesWord="المبيعات"; ar.invoicesWord="فواتير"; ar.salesTotal="إجمالي المبيعات"; ar.itemsWord="أصناف مباعة";
+  ar.ownerPickHint="اكتب أول حروف اسم العميل — اللستة بتقترح عملاءك، والفاتورة بتتسجل على العميل ده.";
+  ar.unitPickHint="دوس على الوحدة اللي هتبيعها وبعدها زرار إضافة.";
+  ar.unitNeed="اختار الوحدة الأول.";
+  ar.unitAsk="هتبيع بأي وحدة؟";
+})();
+function ratCalcLabel(k){ return t(k==="water"?"ratCalcWater":(k==="temp"?"ratCalcTemp":"ratCalcLight")); }
+function ratCalcHtml(){
+  var chips="";
+  ["water","temp","light"].forEach(function(k){
+    chips+='<button class="mbtn'+(RCALC.mode===k?" on":"")+'" type="button" data-rcalc="'+k+'">'+esc(ratCalcLabel(k))+'</button>';
+  });
+  return '<div class="sec-title">'+esc(t("ratCalcTitle"))+'</div>'
+    +'<div class="ai-card compact" id="ratCalcCard"><div class="mrow" style="margin:0 0 10px">'+chips+'</div>'
+    +'<div id="ratCalcBody"></div></div>';
+}
+function ratCalcBody(){
+  var m=RCALC.mode;
+  if(m==="water"){
+    return '<div class="authsub">'+esc(t("waterSub",{n:aiNum(waterKg())}))+'</div>'
+      +'<div class="cpair3"><div class="field"><label for="rcN">'+esc(t("waterBirds"))+'</label><input id="rcN" type="text" inputmode="numeric" data-num="int" placeholder="0"></div>'
+      +'<div class="field"><label for="rcKg">'+esc(t("waterPerBird"))+'</label><div class="inw"><input id="rcKg" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="rcKgU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div>'
+      +'<div class="wres" id="rcOut"></div></div>'
+      +'<div class="wsub" id="rcSub"></div>';
+  }
+  if(m==="temp"){
+    return '<div class="authsub">'+esc(t("ratCalcTempSub"))+'</div>'
+      +'<div class="cpair3"><div class="field"><label for="rcD">'+esc(t("lightDay"))+'</label><input id="rcD" type="text" inputmode="numeric" data-num="int" placeholder="0"></div>'
+      +'<div class="wres" id="rcTOut"></div></div>'
+      +'<div class="wsub" id="rcTSub"></div>';
+  }
+  return '<div class="authsub">'+esc(t("lightSub"))+'</div>'
+    +'<div class="cpair3"><div class="field"><label for="rcLD">'+esc(t("lightDay"))+'</label><input id="rcLD" type="text" inputmode="numeric" data-num="int" placeholder="0"></div>'
+    +'<div class="wres" id="rcLOut"></div></div>'
+    +'<div class="wsub" id="rcLSub"></div>';
+}
+function ratTempEq(d){
+  d=Math.max(0,toNum(d));
+  var v=tempAt(d).toFixed(1);
+  if(d<=3) return '35 \u2212 '+aiNum(d)+' = '+v;
+  if(d<=7) return '32 \u2212 0.5 \u00d7 ('+aiNum(d)+' \u2212 3) = '+v;
+  if(d<=22) return '30 \u2212 0.25 \u00d7 ('+aiNum(d)+' \u2212 7) = '+v;
+  if(d<=28) return '26.25 \u2212 0.5 \u00d7 ('+aiNum(d)+' \u2212 22) = '+v;
+  return '23.25 \u00b7 ' + t("ratEqFixed28");
+}
+function ratLightEq(d){
+  var w=lightWeekOfDay(d), h=lightHours(w);
+  if(w<=7) return '24 \u2212 2 \u00d7 ('+w+' \u2212 1) = '+aiNum(h);
+  if(w<18) return '12 \u00b7 ' + t("ratEqWeeks717");
+  if(w<=21) return '12 + ('+w+' \u2212 17) = '+aiNum(h);
+  return '16 \u00b7 ' + t("ratEqFromWeek21");
+}
+function ratCalcRun(){
+  var m=RCALC.mode;
+  if(m==="water"){
+    var out=document.getElementById("rcOut"), sub=document.getElementById("rcSub"); if(!out) return;
+    var n=toNum((document.getElementById("rcN")||{}).value);
+    var wRaw=toNum((document.getElementById("rcKg")||{}).value);
+    var w=((document.getElementById("rcKgU")||{}).value==="g")?wRaw/1000:wRaw;
+    if(!(n>0)||!(w>0)){ out.textContent=""; if(sub) sub.textContent=t("waterNeed"); return; }
+    var tot=n*w, l=tot/waterKg();
+    out.innerHTML='<b>'+esc(aiNum(l))+'</b> '+esc(t("ratCalcL12"));
+    if(sub) sub.textContent=t("water24",{l:aiNum(l*2)})+' \u00b7 '+t("waterTotal",{v:aiNum(tot)+" kg"});
+    return;
+  }
+  if(m==="temp"){
+    var to=document.getElementById("rcTOut"), ts=document.getElementById("rcTSub"); if(!to) return;
+    var raw=String((document.getElementById("rcD")||{}).value||"").trim();
+    var d=toNum(numClean(raw,"int"));
+    if(raw===""||!(d>=0)){ to.textContent=""; if(ts) ts.textContent=t("ratCalcNeedDay"); return; }
+    to.innerHTML='<b>'+esc(tempAt(d).toFixed(1))+'</b> <span dir="ltr" style="unicode-bidi:isolate">\u00b0C</span>';
+    if(ts) ts.innerHTML='<span dir="ltr" style="font-weight:800;unicode-bidi:isolate">'+esc(ratTempEq(d))+'</span><br>'+esc(t(tempRuleKey(d)));
+    return;
+  }
+  var lo=document.getElementById("rcLOut"), ls=document.getElementById("rcLSub"); if(!lo) return;
+  var raw2=String((document.getElementById("rcLD")||{}).value||"").trim();
+  var d2=toNum(numClean(raw2,"int"));
+  if(raw2===""||!(d2>=0)){ lo.textContent=""; if(ls) ls.textContent=t("ratCalcNeedDay"); return; }
+  var w2=lightWeekOfDay(d2);
+  lo.innerHTML='<b>'+esc(aiNum(lightHours(w2)))+'</b> '+esc(t("lightUnit"));
+  if(ls) ls.innerHTML='<span dir="ltr" style="font-weight:800;unicode-bidi:isolate">'+esc(ratLightEq(d2))+'</span><br>'+esc(t(lightRuleKey(w2)))+' \u00b7 '+esc(t("lightWeekIs",{n:String(w2)}));
+}
+function paintRatCalc(){
+  var box=document.getElementById("ratCalcBody"); if(!box) return;
+  if(RAT_CALC_PAINTED!==RCALC.mode||!box.firstChild){ box.innerHTML=ratCalcBody(); RAT_CALC_PAINTED=RCALC.mode; ratCalcRun(); }
+  var card=document.getElementById("ratCalcCard"); if(!card) return;
+  var bs=card.querySelectorAll("[data-rcalc]");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-rcalc")===RCALC.mode);
+}
+document.addEventListener("input",function(e){
+  var id=e.target&&e.target.id;
+  if(id==="rcN"||id==="rcKg"||id==="rcD"||id==="rcLD") ratCalcRun();
+});
+document.addEventListener("change",function(e){
+  var id=e.target&&e.target.id; if(id==="rcKgU") ratCalcRun();
+});
+document.addEventListener("click",function(e){
+  var el=e.target;
+  while(el&&el!==document){
+    if(el.getAttribute&&el.getAttribute("data-rcalc")){ var m=el.getAttribute("data-rcalc"); if(m!==RCALC.mode){ RCALC.mode=m; paintRatCalc(); } return; }
+    el=el.parentNode;
+  }
+});
+
 function shellRations(){
-  return ratpCardHtml()+ratCardHtml()
+  return ratCalcHtml()+ratpCardHtml()+ratCardHtml()
     +'<div class="sec-title">'+esc(t("ratMats"))+'</div><div class="bhint" id="ratMatHint" hidden></div><div class="list" id="ratMatList"></div>'
     +'<button class="btn block" type="button" data-rat="newmat" style="margin-top:10px">'+esc(t("matAdd"))+'</button>'
-    +'<div class="sec-title">'+esc(t("ratSavedList"))+'</div><div class="list" id="ratSaved"></div>';
+    +'<div class="sec-title">'+esc(t("ratSavedList"))+'</div><div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnRat","ratCols",1)+ordBtnHtml("ordBtnRat","rations")+'</div><div class="list '+colsCls("ratCols",1)+'" id="ratSaved"></div>';
 }
 function paintRatRows(){
   var box=document.getElementById("ratRows"); if(!box) return;
@@ -9499,7 +9809,7 @@ function paintRatMats(){
 }
 function paintRatSaved(){
   var box=document.getElementById("ratSaved"); if(!box) return;
-  var rs=(state.rations||[]).slice().sort(function(a,b){ return toNum(b.createdAt)-toNum(a.createdAt); });
+  var rs=applyOrder("rations",(state.rations||[]).slice().sort(function(a,b){ return toNum(b.createdAt)-toNum(a.createdAt); }));
   if(!rs.length){ box.innerHTML='<div class="empty">'+esc(t("ratSavedEmpty"))+'</div>'; return; }
   box.innerHTML=rs.map(function(r){
     var o=ratTotals(r.rows||[]), meta=[];
@@ -9513,7 +9823,7 @@ function paintRatSaved(){
       +'<div class="item-meta" dir="auto"><span>'+esc(meta.join(" \u00b7 "))+'</span></div></button>';
   }).join("");
 }
-function paintRations(){ paintRatRows(); paintRatMats(); paintRatSaved(); paintRatp(); }
+function paintRations(){ paintRatCalc(); paintRatRows(); paintRatMats(); paintRatSaved(); paintRatp(); }
 function ratSaveOpen(){
   var rows=(RAT.rows||[]).filter(function(r){ return matById(r.mid)&&toNum(r.kg)>0; });
   if(!rows.length){ toast(t("ratNeedMat")); return; }
@@ -9627,11 +9937,19 @@ document.addEventListener("change",function(e){
 
 
 /* ============================ ration composer ============================ */
-var RATP={stage:"starter",target:"23",sel:{},res:null,note:""};
-var RATP_STAGES=[["starter","ratpStarter","23","3,200","NRC 1994"],["grower","ratpGrower","21","3,200","NRC 1994"],
-  ["finisher","ratpFinisher","18","3,200","NRC 1994"],["layer","ratLayer","17","2,900","PAN 2005 / NRC"],
-  ["native","wtNative","16","2,600\u20132,800","ICAR-DPR"],["duck","ratDuck","16","3,000","NRC 1994"],
-  ["goose","ratGoose","15","3,000","NRC 1994"]];
+var RATP={type:"chicken",stage:"starter",target:"23",sel:{},res:null,note:""};
+var RATP_TYPES=[["chicken","wtBroiler"],["duck","ratDuck"],["goose","ratGoose"],["turkey","ratTurkey"],
+  ["quail","ratQuail"],["layer","ratLayer"],["native","wtNative"]];
+var RATP_STAGES={
+  chicken:[["starter","ratpStarter","23","3,200","NRC 1994"],["grower","ratpGrower","21","3,200","NRC 1994"],["finisher","ratpFinisher","18","3,200","NRC 1994"]],
+  duck:[["starter","ratpDuckStarter","22","2,900","NRC 1994"],["grower","ratpDuckGrower","16","3,000","NRC 1994"],["breeder","ratpBreeder","15","2,900","NRC 1994"]],
+  goose:[["starter","ratpGooseStarter","20","2,900","NRC 1994"],["grower","ratpGooseGrower","15","3,000","NRC 1994"],["breeder","ratpBreeder","15","2,900","NRC 1994"]],
+  turkey:[["starter","ratpTurkeyStarter","28","2,800","NRC 1994"],["grower","ratpTurkeyGrower","26","2,900","NRC 1994"],["finisher","ratpTurkeyFinisher","22","3,000","NRC 1994"],["breeder","ratpBreeder","14","2,900","NRC 1994"]],
+  quail:[["starter","ratpQuailStarter","24","2,900","NRC 1994"],["breeder","ratpQuailBreeder","20","2,900","NRC 1994"]],
+  layer:[["layer","ratLayer","17","2,900","PAN 2005 / NRC"]],
+  native:[["native","wtNative","16","2,600\u20132,800","ICAR-DPR"]]
+};
+function ratpStagesOf(k){ return RATP_STAGES[String(k||"")]||RATP_STAGES.chicken; }
 var MAT_RULES=[[/قطن|cotton/i,"ratNoteCotton",10],[/كتان|linseed|flax/i,"ratNoteLinseed",5],
   [/سمك|fish/i,"ratNoteFish",10],[/دم\b|blood/i,"ratNoteBlood",2],[/ردة|نخالة|bran/i,"ratNoteBran",8],
   [/لحم|meat/i,"ratNoteMeat",15]];
@@ -9640,25 +9958,29 @@ function matRule(name){
   for(var i=0;i<MAT_RULES.length;i++) if(MAT_RULES[i][0].test(v)) return {note:MAT_RULES[i][1],max:MAT_RULES[i][2]};
   return null;
 }
-function ratpStageInfo(k){
-  for(var i=0;i<RATP_STAGES.length;i++) if(RATP_STAGES[i][0]===k) return {me:RATP_STAGES[i][3]||"",src:RATP_STAGES[i][4]||""};
-  return {me:"",src:""};
+function ratpStageInfo(){
+  var a=ratpStagesOf(RATP.type);
+  for(var i=0;i<a.length;i++) if(a[i][0]===RATP.stage) return {me:a[i][3]||"",src:a[i][4]||"",def:a[i][2]||"",label:a[i][1]||"ratpStarter"};
+  return {me:"",src:"",def:"",label:"ratpStarter"};
 }
 function ratpRefLine(){
-  var inf=ratpStageInfo(RATP.stage);
+  var inf=ratpStageInfo();
   if(!inf.me) return "";
   return t("ratpRefInfo",{e:inf.me,s:inf.src});
 }
-function ratpStageLabel(k){
-  for(var i=0;i<RATP_STAGES.length;i++) if(RATP_STAGES[i][0]===k) return t(RATP_STAGES[i][1]);
-  return t("ratpStarter");
-}
+function ratpStageLabel(){ return t(ratpStageInfo().label); }
 function ratpCardHtml(){
   var h='<div class="ratcard" style="margin-bottom:14px"><div class="authlabel">'+esc(t("ratpTitle"))+'</div>'
     +'<div class="authsub">'+esc(t("ratpSub"))+'</div>'
-    +'<div class="ratsub">'+esc(t("ratpStage"))+'</div><div class="ratpick" id="ratpStage">';
-  for(var i=0;i<RATP_STAGES.length;i++){
-    var st=RATP_STAGES[i];
+    +'<div class="ratsub">'+esc(t("ratpType"))+'</div><div class="ratpick" id="ratpType">';
+  for(var i=0;i<RATP_TYPES.length;i++){
+    var tp=RATP_TYPES[i];
+    h+='<button type="button" class="mbtn'+(RATP.type===tp[0]?" on":"")+'" data-ratp="type" data-t="'+tp[0]+'">'+esc(t(tp[1]))+'</button>';
+  }
+  h+='</div><div class="ratsub">'+esc(t("ratpStage"))+'</div><div class="ratpick" id="ratpStage">';
+  var stages=ratpStagesOf(RATP.type);
+  for(var i2=0;i2<stages.length;i2++){
+    var st=stages[i2];
     h+='<button type="button" class="mbtn'+(RATP.stage===st[0]?" on":"")+'" data-ratp="stage" data-s="'+st[0]+'">'+esc(t(st[1]))+'</button>';
   }
   h+='</div><div class="ratsub">'+esc(t("ratpTarget"))+'</div>'
@@ -9773,9 +10095,18 @@ document.addEventListener("click",function(e){
   var b=tg.closest("[data-ratp]");
   if(!b) return;
   var act=String(b.getAttribute("data-ratp")||"");
+  if(act==="type"){
+    RATP.type=String(b.getAttribute("data-t")||"chicken");
+    var firstT=ratpStagesOf(RATP.type)[0];
+    RATP.stage=firstT[0]; RATP.target=firstT[2];
+    var cardT=b.closest(".ratcard");
+    if(cardT){ cardT.outerHTML=ratpCardHtml(); paintRatp(); }
+    return;
+  }
   if(act==="stage"){
     RATP.stage=String(b.getAttribute("data-s")||"starter");
-    for(var i=0;i<RATP_STAGES.length;i++) if(RATP_STAGES[i][0]===RATP.stage) RATP.target=RATP_STAGES[i][2];
+    var stg=ratpStagesOf(RATP.type);
+    for(var i=0;i<stg.length;i++) if(stg[i][0]===RATP.stage) RATP.target=stg[i][2];
     var card=b.closest(".ratcard");
     if(card){ card.outerHTML=ratpCardHtml(); paintRatp(); }
     return;
@@ -9789,14 +10120,14 @@ document.addEventListener("click",function(e){
   if(act==="go"){ RATP.res=ratpSolve(); paintRatp(); return; }
   if(act==="save"){
     var r=RATP.res; if(!r||!r.ok) return;
-    var def=ratpStageLabel(RATP.stage)+" \u00b7 "+todayISO();
+    var def=ratpStageLabel()+" \u00b7 "+todayISO();
     var snap=[];
     for(var k=0;k<r.rows.length;k++){
       var m=r.rows[k].m, kgv=r.rows[k].kg;
       if(!(kgv>0)) continue;
       snap.push({name:String(m.name||""),kg:numClean(kgv,"dec"),protein:numClean(m.protein,"dec"),fiber:numClean(m.fiber,"dec"),fat:numClean(m.fat,"dec"),carbs:numClean(m.carbs,"dec"),ash:numClean(m.ash,"dec"),tdn:numClean(m.tdn,"dec"),price:numClean(m.price,"dec")});
     }
-    state.rations.push({id:uid(),name:def,type:(RATP.stage==="layer"?"layer":(RATP.stage==="native"?"native":"broiler")),bagKg:toNum(RAT.bags),date:todayISO(),rows:snap,createdAt:Date.now()});
+    state.rations.push({id:uid(),name:def,type:(RATP.type==="chicken"?"broiler":RATP.type),bagKg:toNum(RAT.bags),date:todayISO(),rows:snap,createdAt:Date.now()});
     save(); renderView(); toast(t("ratSaved"));
     return;
   }
@@ -9846,22 +10177,23 @@ function chatSheetHtml(p,drugName){
     +'<div class="wsub" id="waterSub2"></div></div>';
   h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("d2Title"))+'</div>'
     +'<div class="authsub">'+esc(t("d2Sub"))+'</div></div>'
+    +'<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--unpaid-bg);color:var(--unpaid-ink);font-size:12px;font-weight:850;line-height:1.45">'+esc(t("d2Unverified"))+'<br><span style="font-weight:650">'+esc(t("d2UnverifiedSub"))+'</span></div>'
     +'<div class="cpair"><div class="field"><label for="dConc">'+esc(t("d2Conc"))+'</label><input id="dConc" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div>'
     +'<div class="field"><label for="dWt">'+esc(t("d2Wt"))+'</label><div class="inw"><input id="dWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
-    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dDose">'+esc(t("d2Dose"))+'</label><input id="dDose" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dCount">'+esc(t("d2Dose"))+'</label><input id="dCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
     +'<div class="field"><label>'+esc(t("d2Freq"))+'</label><div class="mrow">'
     +'<button type="button" class="mbtn on" data-freq="24">'+esc(t("d2Every24"))+'</button>'
     +'<button type="button" class="mbtn" data-freq="12">'+esc(t("d2Every12"))+'</button></div></div></div>'
     +'<div class="ai-out" id="dose2Out"></div>'
     +'<div class="doseeq">'+esc(t("d2Eq1"))+'<br>'+esc(t("d2Eq2"))+'</div></div>';
-  h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("cvTitle"))+'</div>'
-    +'<div class="authsub">'+esc(t("cvSub"))+'</div></div>'
-    +'<div class="convrow"><input id="cvVal" type="text" inputmode="decimal" data-num="dec" placeholder="0">'
-    +'<select id="cvFrom" aria-label="from">'+CVU.map(function(u){ return '<option value="'+u+'">'+u+'</option>'; }).join("")+'</select>'
-    +'<span style="color:var(--muted)">\u2192</span>'
-    +'<select id="cvTo" aria-label="to">'+CVU.map(function(u){ return '<option value="'+u+'"'+(u==="mm"?" selected":"")+'>'+u+'</option>'; }).join("")+'</select>'
-    +'<span class="convres" id="cvOut"></span></div></div>';
-  h+=formulasHtml();
+  h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("dRefTitle"))+'</div>'
+    +'<div class="authsub">'+esc(t("dRefSub"))+'</div></div>'
+    +'<div class="cpair" style="margin-top:10px"><div class="field"><label for="dRCount">'+esc(t("d2Dose"))+'</label><input id="dRCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
+    +'<div class="field"><label for="dRWt">'+esc(t("dRefWt"))+'</label><div class="inw"><input id="dRWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dRWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="dRRef">'+esc(t("dRefRef"))+'</label><div class="inw"><input id="dRRef" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="dRRefU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="ai-out" id="dRefOut"></div>'
+    +'<div class="doseeq">'+esc(t("dRefEq"))+'</div></div>';
+    h+=formulasHtml();
   var _sp=null; try{ _sp=(ui.patientId&&patient(ui.patientId))?patient(ui.patientId):null; }catch(e){ _sp=null; }
   if(_sp&&isPoultryCat(_sp.type)){
     h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("spaceTitle"))+'</div>'
@@ -10322,8 +10654,6 @@ document.addEventListener("click",function(ev){
   ar.gNoLib="جوجل مش اتحمّل. اتأكد من النت وافتح الصفحة تاني.";
   ar.gNotSet="الجوجل لسه مش متظبط.";
 })();
-var _gdSectionPrev=aiSectionHtml;
-aiSectionHtml=function(){ return _gdSectionPrev()+gdriveSectionHtml(); };
 (function(){
   var sc=document.getElementById("gsi-client");
   if(sc&&sc.addEventListener) sc.addEventListener("load",function(){
@@ -10487,19 +10817,6 @@ openSettings=function(){
    accounts asks for the password of the account being entered, so
    nobody lands in another person's session without it.
    ============================================================= */
-function swSectionHtml(){
-  var list=accountsArr(), cur=String(sessionUser()||"");
-  var h='<div class="acchead">'+esc(t("swHead"))+'</div><div class="acclist">';
-  for(var i=0;i<list.length;i++){
-    var a=list[i], me=(String(a.user).toLowerCase()===cur.toLowerCase());
-    h+='<div class="accrow accitem"><span class="accname">'+esc(a.user)+'</span>'
-      +(me?'<span class="chip-btn" style="pointer-events:none;opacity:.7">'+esc(t("swNow"))+'</span>'
-          :'<button class="chip-btn" type="button" data-sw="'+esc(a.user)+'">'+esc(t("swBtn"))+'</button>')
-      +'</div>';
-  }
-  h+='</div><div class="authsub">'+esc(t("swHint"))+'</div>';
-  return h;
-}
 function swPrompt(u){
   var a=accByName(u);
   if(!a) return;
@@ -10514,6 +10831,7 @@ function swPrompt(u){
       closeSheet();
       applyBrand();
       renderView();
+      paintAcctChip();
       toast(t("swDone",{u:a.user}));
     });
 }
@@ -10526,11 +10844,7 @@ document.addEventListener("click",function(ev){
 });
 (function(){
   var en=I18N.en, ar=I18N.ar;
-  en.swHead="Switch account"; en.swBtn="Switch"; en.swNow="Signed in";
-  en.swHint="Switching asks for the password of the account you are entering.";
   en.swTitle="Switch to {u}"; en.swSub="Enter this account's password."; en.swGo="Sign in"; en.swDone="Now using {u}";
-  ar.swHead="تغيير الحساب"; ar.swBtn="تغيير"; ar.swNow="الحساب الحالي";
-  ar.swHint="التبديل بيطلب كلمة سر الحساب اللي داخل عليه.";
   ar.swTitle="الدخول بحساب {u}"; ar.swSub="اكتب كلمة سر الحساب ده."; ar.swGo="دخول"; ar.swDone="بقيت على حساب {u}";
 })();
 /* ==================== ACCOUNT SWITCH - END ==================== */
@@ -10559,7 +10873,7 @@ function notesRows(){
 function notesHtml(){
   var rows=notesRows();
   if(!rows.length) return '<p class="muted" style="margin:0">'+esc(t("notesEmpty"))+'</p>';
-  return '<div class="noteslist">'+rows.map(function(r){
+  return '<div class="noteslist '+colsCls("noteCols",1)+'">'+rows.map(function(r){
     var kk=r.kind+':'+r.id;
     return '<div class="noterow'+(r.done?" done":"")+'" role="button" tabindex="0" data-noteopen="'+esc(kk)+'">'
       +'<div class="item-top"><span class="item-name" dir="auto">'+esc(r.name)+'</span>'
@@ -10584,7 +10898,7 @@ function notesCardHtml(){ var rows=notesRows(), n=rows.length, un=rows.filter(fu
     +'<div class="nstat"><b>'+n+'</b><span>'+esc(t("noteStatAll"))+'</span></div>'
     +'<div class="nstat"><b>'+un+'</b><span>'+esc(t("noteStatUnread"))+'</span></div>'
     +'<div class="nstat"><b>'+(n-un)+'</b><span>'+esc(t("noteStatRead"))+'</span></div>'
-    +'</div>'+notesHtml(); }
+    +'</div>'+'<div class="catbar" style="margin:8px 0 6px">'+colsBtnHtml("colsBtnNote","noteCols",1)+'</div>'+notesHtml(); }
 function openNotes(){ openSheetRaw(t("notesTitle"),notesHtml(),t("close"),function(){ closeSheet(); },false); }
 function autoNotes(){ try{ if(!isLocked()&&notesRows().length) openNotes(); }catch(e){} }
 /* ==================== NOTES - END ==================== */
@@ -10776,7 +11090,7 @@ IC.cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
   en.pmPinLock="Photo is pinned - unpin it first to move or group it";
   en.pmMatchPick="Compare a photo with the saved ones"; en.pmMatchCam="Take a photo"; en.pmMatchGal="Pick from the device";
   en.pmMatchCount="{n} of {m} photos"; en.pmMatchOpen="Open"; en.pmMatchBest="Best match"; en.pmMatchTry="Try a clearer photo or another angle";
-  en.acctAdmin="Admin"; en.acctPersonal="Personal"; en.acctNone="No account"; en.acctSwitch="Switch account"; en.acctCurrent="Current";
+  en.acctAdmin="Admin"; en.acctPersonal="Personal"; en.acctNone="No account"; en.acctSwitch="Switch account"; en.acctSwitchShort="Switch"; en.acctCurrent="Current";
   en.pmUnpinShort="Unpin";
   en.pmMore="More"; en.pmDownShort="Download"; en.pmReplaceShort="Replace"; en.pmDownDone="Downloaded {n} photo(s)"; en.pmReplaceOne="Replace works on one photo - select one"; en.pmReplaceTitle="Replace photo"; en.pmRepPick="Pick the new photo"; en.pmReplaced="Photo replaced";
   en.pmGroupShort="Group"; en.pmPinShort="Pin"; en.pmOutShort="Out"; en.pmDelShort="Delete";
@@ -10797,7 +11111,7 @@ IC.cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
   ar.pmPinLock="الصورة مثبتة — شيل التثبيت الأول عشان تتحرك أو تدخل جروب";
   ar.pmMatchPick="قارن صورة بالصور المحفوظة"; ar.pmMatchCam="صوّر بالكاميرا"; ar.pmMatchGal="من صور الجهاز";
   ar.pmMatchCount="{n} من {m} صورة"; ar.pmMatchOpen="افتح"; ar.pmMatchBest="أقرب تطابق"; ar.pmMatchTry="جرّب صورة أوضح أو زاوية تانية";
-  ar.acctAdmin="أدمن"; ar.acctPersonal="شخصي"; ar.acctNone="بدون حساب"; ar.acctSwitch="تبديل الحساب"; ar.acctCurrent="الحالي";
+  ar.acctAdmin="أدمن"; ar.acctPersonal="شخصي"; ar.acctNone="بدون حساب"; ar.acctSwitch="تبديل الحساب"; ar.acctSwitchShort="تبديل"; ar.acctCurrent="الحالي";
   ar.pmUnpinShort="إلغاء";
   ar.pmMore="المزيد"; ar.pmDownShort="تنزيل"; ar.pmReplaceShort="استبدال"; ar.pmDownDone="اتنزّلت {n} صورة"; ar.pmReplaceOne="الاستبدال لصورة واحدة — اختار صورة واحدة"; ar.pmReplaceTitle="استبدال الصورة"; ar.pmRepPick="اختار الصورة الجديدة"; ar.pmReplaced="الصورة اتغيّرت";
   ar.pmGroupShort="تجميع"; ar.pmPinShort="تثبيت"; ar.pmOutShort="إخراج"; ar.pmDelShort="مسح";
