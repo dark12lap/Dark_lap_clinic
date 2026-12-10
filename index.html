@@ -94,7 +94,7 @@ body{
   -webkit-text-size-adjust:100%;
   -webkit-tap-highlight-color:transparent;
   overscroll-behavior-y:contain;
-  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
 }
 body.noTabs{padding-bottom:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -263,6 +263,7 @@ html[dir="rtl"] .sec-title{letter-spacing:0}
 .subbar{display:flex;gap:8px;margin-bottom:12px;min-width:0}
 .chip-btn.sqbtn{width:42px;min-width:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .sqbtn svg{width:18px;height:18px}
+.ordsm .chip-btn.sqbtn{width:38px;min-width:38px}
 .search{
   flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 15px;border-radius:var(--radius-sm);
   border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:16px;
@@ -274,7 +275,7 @@ html[data-theme="dark"] .search{background:var(--surface-2)}
 .item{
   display:block;width:100%;text-align:start;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;
   background:var(--paper);color:var(--paper-ink);
-  border:0;border-radius:var(--radius);padding:14px 15px;min-height:66px;
+  border:0;border-radius:calc(var(--radius) + var(--card-rd,0px));padding:calc(14px + var(--card-sy,0px)) calc(15px + var(--card-sx,0px));min-height:calc(66px + var(--card-h,0px));
   box-shadow:var(--shadow);
 }
 .item:active{filter:brightness(.97)}
@@ -344,7 +345,7 @@ html[data-theme="dark"] .search{background:var(--surface-2)}
 .periodall{margin:14px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 
 /* ---------- drug cards ---------- */
-.drugcard{padding:12px;position:relative}
+.drugcard{padding:calc(12px + var(--card-sy,0px)) calc(12px + var(--card-sx,0px));position:relative}
 .dtop{display:flex;gap:12px;align-items:flex-start}
 .dthumb{width:58px;height:58px;flex:0 0 58px;border-radius:12px;overflow:hidden;background:rgba(127,131,134,.16);
   display:flex;align-items:center;justify-content:center;color:var(--paper-muted)}
@@ -408,7 +409,7 @@ html[data-theme="dark"] .phead .call{background:var(--surface-2)}
 .clinicname{text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 16px;letter-spacing:.02em}
 .stats{display:grid;grid-template-columns:1.15fr 1fr .85fr 1.2fr;gap:8px;margin-bottom:16px}
 .stat{
-  background:var(--stat-bg);border:1px solid var(--stat-line);border-radius:var(--radius-sm);
+  background:var(--stat-bg);border:1px solid var(--stat-line);border-radius:calc(var(--radius-sm) + var(--card-rd,0px));
   padding:11px 4px;text-align:center;min-width:0;overflow:hidden;
 }
 .stat .lbl{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -455,6 +456,7 @@ html[data-theme="light"] .stat.owes .val{color:var(--unpaid-ink)}
   padding-bottom:env(safe-area-inset-bottom);
 }
 .tabbar[hidden]{display:none}
+.list{padding-bottom:14px}
 .tab{
   flex:1 1 0;background:none;border:0;padding:8px 2px 7px;
   display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -484,11 +486,23 @@ html[data-theme="dark"] .tab[aria-selected="true"]{color:var(--accent-text)}
   position:relative;width:100%;max-width:640px;margin:0 auto;max-height:92vh;overflow-y:auto;
   background:var(--surface);border-radius:22px 22px 0 0;
   box-shadow:0 -1px 0 rgba(255,255,255,.10);
-  padding:14px 14px calc(26px + env(safe-area-inset-bottom));
-  animation:up .18s ease-out;
+  padding:14px 14px 0;
+  animation:up .18s ease-out both;
 }
+.sheet-panel.ccpick{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.sheet.mini{align-items:center;justify-content:center;padding:18px}
+.sheet.mini .sheet-panel{background:var(--surface);border:0;box-shadow:none;border-radius:16px;padding:4px 8px;max-width:250px;max-height:82vh;animation:none}
+.sheet.mini .sheet-xwrap,.sheet.mini .sheet-head,.sheet.mini .cfmnote{display:none}
+.sheet.mini #fields{gap:0}
+.sheet.mini .alist{width:100%;border:0;background:transparent;border-radius:0;overflow:visible}
+.sheet.mini .alist .arow{justify-content:center;padding:14px 10px;font-size:16px}
+.sheet.mini .alist .arow+.arow{border-top:0}
+.sheet.mini .alist .arow:active{background:rgba(127,127,127,.14);border-radius:12px}
+.sheet-foot[hidden]{display:none}
 @keyframes up{from{transform:translateY(26px);opacity:.5}to{transform:none;opacity:1}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sheet-head{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -14px 12px;padding:12px 14px 8px;padding-inline-end:56px;background:transparent;border-radius:0}
+.sheet-xwrap{position:sticky;top:0;z-index:7;height:0;display:flex;justify-content:flex-end;pointer-events:none}
+.sheet-xwrap .icon-btn{pointer-events:auto;margin:0;margin-inline-end:14px;background:var(--surface);box-shadow:none}
 .sheet-head h2{font-size:18px;margin:0}
 .form{display:grid;gap:12px}
 .field{display:grid;gap:6px}
@@ -514,6 +528,107 @@ html[data-theme="dark"] .photoview{background:rgba(12,14,16,.76)}
 .pving ul{margin:0;padding-inline-start:20px}
 .pving li{margin:3px 0}
 .pvx{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.10);background:rgba(255,255,255,.94);color:#1b1c1e;font-size:26px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* peek sheet (card tap) */
+.peekname{font-size:17px;font-weight:800;line-height:1.35;margin:2px 0 10px;overflow-wrap:anywhere}
+.peekrow{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.peekrow:first-child{border-top:0;padding-top:2px}
+.peekk{flex:0 0 auto;min-width:70px;color:var(--muted);font-weight:600}
+.peekv{flex:1 1 auto;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.peekact{margin-top:16px}
+.peekact .btn{width:100%}
+.cmenu{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.16)}
+.cmenubox{position:fixed;min-width:186px;padding:4px 6px;border-radius:16px;background:rgba(24,26,30,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:0;z-index:9999;animation:cMenuIn .16s cubic-bezier(.2,.9,.25,1)}
+@keyframes cMenuIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.cmenub{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;padding:11px 14px;border-radius:11px;font-size:14px;font-weight:700;text-align:start;white-space:nowrap;font-family:inherit}
+.cmenub:active{background:rgba(255,255,255,.16)}
+.cmenub+.cmenub{border-top:1px solid rgba(255,255,255,.13);border-radius:0}
+.cmenub:first-child{border-radius:12px 12px 0 0}
+.cmenub:last-child{border-radius:0 0 12px 12px}
+.cmenub.danger{color:#ff9b9b}
+.cmenub.cmback{font-weight:800;color:#cfd6e2;justify-content:flex-start;padding:8px 14px;font-size:13px;gap:8px}
+.cmenub.cmback .ar{font-size:17px;line-height:1;display:inline-block}
+html[dir="rtl"] .cmenub.cmback .ar{transform:scaleX(-1)}
+/* ---- settings: trash + invoices rows ---- */
+.trow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trow:last-of-type{border-bottom:0}
+.tmain{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.tchip{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);line-height:1.55}
+.tname{min-width:0;font-size:13.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tside{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.tdays{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.tmeta{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.tamt{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.trow.tap{cursor:pointer}
+.trow.tap:active{opacity:.55}
+.invback .ar{display:inline-block;line-height:1}
+.sbar{position:relative;display:flex;flex:1 1 100%;min-width:0}
+.sbar .search{flex:1 1 100%}
+.sgo{position:absolute;top:0;bottom:0;inset-inline-end:0;width:42px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.sgo svg{width:18px;height:18px}
+.sgo:active{opacity:.55}
+.swrow{position:relative;border-radius:calc(var(--radius) + var(--card-rd,0px));overflow:hidden;background:var(--unpaid-bg)}
+.swdel{position:absolute;top:0;bottom:0;width:74px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--unpaid-ink);padding:0;cursor:pointer}
+.swdel svg{width:22px;height:22px}
+.swdel.l{left:0}
+.swdel.r{right:0}
+.swrow .item{position:relative;z-index:2;transition:transform .16s ease-out;touch-action:pan-y}
+.swrow.open-l .item{transform:translateX(74px);transition:none}
+.swrow.open-r .item{transform:translateX(-74px);transition:none}
+html[dir="rtl"] .swdel.r{display:none}
+html[dir="ltr"] .swdel.l{display:none}
+.invlist{align-items:stretch;grid-auto-rows:1fr}
+.invlist .swrow{height:100%}
+.invlist .swrow .item{height:100%;display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.invlist .item-top{flex-wrap:nowrap;align-items:center;gap:8px;min-width:0}
+.invlist .item-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal}
+.invlist .item-top .badge{flex:0 0 auto;white-space:nowrap}
+.invlist .item-meta{display:block;margin-top:4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="rtl"] .invback .ar{transform:scaleX(-1)}
+.cmenub.cmback .bw{font-weight:750;letter-spacing:.2px;opacity:.92}
+.fsec{margin:0 0 12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fsech{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--surface-2);border:0;padding:12px 14px;font:inherit;font-weight:800;font-size:14px;color:var(--ink);text-align:start;cursor:pointer}
+.fsechv{flex:0 0 auto;font-size:11px;color:var(--muted);transition:transform .16s ease}
+.fsecb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;padding:10px 14px 14px}
+.fsecb>.field{grid-column:1/-1;min-width:0}
+.fsecb>.field.fshort{grid-column:auto}
+.fsecb.c3{grid-template-columns:1fr 1.3fr .8fr}
+.fsecb.eq3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
+.fsecb.eq3>*{grid-column:1/-1}
+.fsecb.eq3>.field.fshort{grid-column:auto;min-width:0}
+.fsecb.eq3>.field.fshort{display:flex;flex-direction:column}
+.fsecb.eq3>.field.fshort>label{font-size:11.5px;line-height:1.25;white-space:normal;overflow-wrap:break-word;margin-bottom:5px}
+.fsecb.eq3>.field.fshort>input{margin-top:auto}
+.fsecb.eq3>.field.fshort input{width:100%;min-width:0;font-size:12.5px;padding-inline:7px;text-align:center}
+.fsecb.eq3 input[type=date]::-webkit-calendar-picker-indicator{display:none}
+.fsecb.eq3>.field.eqhint{margin-top:-2px}
+.fsecb>.field.eqhint{margin-top:-2px}
+.fsecb>.bcbox{grid-column:1/-1}
+.fsecb.c3>.field.fshort input,.fsecb.c3>.field.fshort select{font-size:13px;padding-inline:8px}
+.fsecb.c3>.field.fshort select{padding-inline-end:22px}
+#newUseWrap[hidden]{display:none!important}
+#newUseWrap{flex-wrap:nowrap;align-items:center;gap:6px;margin-top:4px!important}
+#newUseName{flex:1 1 90px;min-width:0;height:32px;min-height:0;padding:4px 9px;font-size:12.5px}
+#newUseWrap .btn{flex:0 0 auto;height:32px;min-height:0;padding:0 10px;font-size:12.5px;width:auto}
+.usechips .chip-btn{max-width:100%;white-space:normal}
+.fsecb.c3>.field.fshort>.authsub{display:none}
+.fsec.closed .fsecb{display:none}
+.fsec.closed .fsechv{transform:rotate(-90deg)}
+.fsec .field:first-child{margin-top:0}
+.dselbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.dselbar b{font-size:13px;font-weight:800;white-space:nowrap}
+.dselbar .btn{padding:8px 12px;font-size:13px;width:auto}
+.dselgrp{grid-column:1/-1;display:grid;gap:10px;border:1.5px dashed var(--accent);border-radius:16px;padding:8px;margin:0 0 2px}
+.dselgrph{grid-column:1/-1;font-size:12px;font-weight:800;color:var(--accent);margin:0 0 2px}
+.drugcard.sel{box-shadow:0 0 0 2px var(--accent) inset}
+.drugcard.sel::after{content:"\2713";position:absolute;top:8px;inset-inline-start:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2}
+#drugList.dselmode .drugcard.sel::after{content:none}
+#drugList.dselmode .dthumb{visibility:hidden}
+.dcalcbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pinmark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;color:var(--accent);opacity:.95}
+.pinmark svg{width:15px;height:15px}
+.dselbox{position:absolute;top:0;inset-inline-start:0;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;z-index:2}
+.dselbox.on{background:var(--accent);border-color:var(--accent)}
+.dselbox.on::before{content:"\2713"}
 
 .cropview{position:fixed;inset:0;z-index:9998;background:rgba(246,246,247,.88);display:flex;align-items:center;justify-content:center;padding:18px}
 html[data-theme="dark"] .cropview{background:rgba(12,14,16,.88)}
@@ -599,7 +714,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-text,var(
 }
 html[data-theme="dark"] .seg span{background:var(--surface-2)}
 .seg input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.sheet-foot{display:flex;gap:10px;margin-top:8px}
+.sheet-foot{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;margin:8px -14px 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:transparent;border-top:0}
 .btn{
   flex:1 1 auto;min-height:54px;padding:0 18px;border-radius:15px;
   border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
@@ -648,7 +763,7 @@ html[data-theme="dark"] .btn{background:var(--surface-2)}
 .pcell.open .pstat{display:flex}
 .pamt{font-size:12.5px;font-weight:750;color:var(--paper-ink)}
 .pill.ghost{visibility:hidden}
-.pcell{padding:12px 12px 12px;min-height:0}
+.pcell{padding:12px 12px 12px;min-height:0;--card-sy:0px;--card-sx:0px;--card-h:0px;--card-rd:0px}
 .pcell .item-top{align-items:flex-start;gap:6px}
 .pcell .item-name{
   font-size:15px;line-height:1.25;min-width:0;flex:1 1 auto;
@@ -686,6 +801,12 @@ html[data-theme="dark"] .btn{background:var(--surface-2)}
 .bctext{direction:ltr;font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--muted)}
 .bcbox{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);text-align:center}
 .bclabel{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.bcmini{margin-top:10px;padding:8px 10px;border-radius:12px}
+.bcmini .bclabel{font-size:11px;margin-bottom:5px}
+.bcmini .bcwrap{padding:3px 4px;border-radius:5px;display:inline-block}
+.bcmini .bctext{margin-top:5px;font-size:11.5px}
+.bcmini .bhint{font-size:10.5px;margin-top:3px}
+.bcmini .btn{width:100%;margin-top:6px;min-height:0;padding:7px 10px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap}
 .bhint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .lblprev{margin-top:14px;padding:8px;background:#fff;border-radius:10px;border:1px solid var(--line);max-height:46vh;overflow:auto}
 .lblgrid{display:flex;flex-wrap:wrap;gap:3mm;align-content:flex-start}
@@ -726,6 +847,23 @@ html[data-theme="dark"] .sheet-panel{background:var(--a-sheets,#131313)}
 .obtn.vis{width:auto;padding:0 10px;font-size:12px;font-weight:750}
 .orow.off{opacity:.55}
 .catmenu{display:grid;gap:8px}
+/* iOS-style action rows inside sheets - same look as the long-press card menu */
+.alist{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.alist .arow{display:flex;align-items:center;gap:10px;width:100%;margin:0;background:none;border:0;border-radius:0;padding:14px 15px;font:inherit;font-size:15px;font-weight:650;color:var(--ink);text-align:start;cursor:pointer;-webkit-appearance:none}
+.alist .arow+.arow{border-top:1px solid var(--line)}
+.alist .arow:active{background:rgba(0,0,0,.06)}
+.alist .arow.danger{color:#c0392b;font-weight:750}
+.alist .arow.aback{justify-content:center;color:var(--muted);font-weight:800;padding:10px 15px}
+.alist .arow.aback .ar{font-size:18px;line-height:1;display:inline-block}
+html[data-theme="dark"] .alist .arow.danger{color:#ff8a80}
+/* inline card menu - rows open inside the card itself */
+.crows{display:flex;flex-direction:column;margin:10px 0 0;border-top:1px solid var(--line)}
+.crow{display:block;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:inherit;font-size:14.5px;font-weight:650;color:var(--ink);text-align:start;cursor:pointer;-webkit-appearance:none}
+.crow:first-child{border-top:0}
+.crow:active{background:rgba(0,0,0,.06)}
+.crow.danger{color:#c0392b;font-weight:750}
+html[data-theme="dark"] .crow.danger{color:#ff8a80}
+.cmopen [data-pcardadd],.cmopen>.bhint{display:none}
 .usechip.add{font-weight:800;font-size:18px;padding:0 14px}
 .catbar{display:flex;justify-content:flex-end;margin:0 0 10px}
 .fchip.addchip,.fchip.orderchip{min-width:38px;padding:8px 10px;font-weight:800}
@@ -776,7 +914,7 @@ html[data-theme="dark"] .sheet-panel{background:var(--a-sheets,#131313)}
 .compact .inw select{flex:0 0 46px;width:46px;min-height:38px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;text-align:center;text-align-last:center}
 .compact .wres{font-size:13px;font-weight:800;white-space:nowrap;padding-bottom:11px;font-variant-numeric:tabular-nums}
 .compact .wsub{font-size:11.5px;color:var(--muted);margin-top:4px;min-height:15px;line-height:1.4}
-.ratcard{background:var(--paper);color:var(--paper-ink);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+.ratcard{background:var(--paper);color:var(--paper-ink);border-radius:calc(var(--radius) + var(--card-rd,0px));padding:calc(14px + var(--card-sy,0px)) calc(15px + var(--card-sx,0px));box-shadow:var(--shadow)}
 .ratcard .authlabel{font-size:16px;font-weight:800}
 .ratsub{margin:14px 0 6px;font-size:11.5px;font-weight:850;color:var(--paper-muted);letter-spacing:.02em}
 .ratrow{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -850,7 +988,12 @@ html[data-theme="dark"] .sheet-panel{background:var(--a-sheets,#131313)}
 .ccchips{display:flex;flex-wrap:wrap;gap:8px}
 .ccchip{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .ccchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.ccrow2{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ccrow3{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:8px}
+.ccrow3 .ccchips{flex:1 1 auto;min-width:0}
+.ccrow3 .cccell{flex:0 0 128px;display:flex;flex-direction:column;gap:2px;margin-inline-start:auto}
+.ccrow3 .cccap{font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.ccrow3 .ccsub{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.2;margin-bottom:3px}
+.ccrow3 .cccell input{width:100%;min-width:0;height:42px;min-height:42px;text-align:center;font-size:15px;font-weight:700}
 .ccrow2 input{flex:0 0 120px}
 .ccrow2 .authsub{margin:0}
 .dcode{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:7px;
@@ -931,7 +1074,10 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 .uchip{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-weight:800;font-size:15px}
 .uchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .uchip:disabled,.uchip.off{opacity:.32;cursor:not-allowed}
+.uchip.locked{opacity:.35;cursor:not-allowed;pointer-events:none}
 .vaccard{position:relative}
+.dstrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.drugcard:not(.open) .dstrow{display:none}
 .drugcard .dmore{display:none}
 .drugcard.open .dmore{display:block}
 .drugcard .dtop{position:relative}
@@ -950,7 +1096,7 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 .dangercard .dchev svg{width:17px;height:17px}
 .picknote{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--accent-text,var(--accent))}
 .uchip{position:relative}
-.uchip .usub{position:absolute;top:2px;inset-inline-end:4px;font-size:8px;font-weight:700;line-height:1;opacity:.65;letter-spacing:0}
+.uchip .usub{position:absolute;top:3px;inset-inline-end:4px;font-size:9px;font-weight:900;line-height:1;opacity:1;letter-spacing:0}
 .erow .ecode{width:100%;max-width:100%;min-width:0;border:0;background:transparent;border-radius:0;padding:2px 0;box-shadow:none;color:var(--accent-text);font:inherit;font-weight:800;font-size:11.5px;letter-spacing:.02em;text-align:start}
 .erow .ecode:focus{outline:none}
 .ecode{width:100%;min-width:0;border:0;background:transparent;color:var(--accent-text);font:inherit;font-weight:800;font-size:11px;letter-spacing:.02em;padding:2px 0}
@@ -991,7 +1137,9 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 #drugList.grid2{grid-template-columns:1fr 1fr}
 #vacList.grid1,#vacCatList.grid1,#catList.grid1{grid-template-columns:1fr}
 #vacList.grid2,#vacCatList.grid2,#catList.grid2{grid-template-columns:1fr 1fr}
-.list.grid2.auto2>*:nth-child(3n){grid-column:1/-1}
+#catList,#vacCatList{grid-auto-rows:auto;grid-auto-flow:dense}
+#catList>.item.cmopen,#vacCatList>.item.cmopen,#supList>.item.cmopen{grid-column:1/-1;align-self:start}
+.grid2>.spanrow{grid-column:1/-1}
 .list.grid2>.item{min-width:0}
 .noteslist.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .noteslist.grid2 .noterow{min-width:0}
@@ -1014,6 +1162,8 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 .billbtns .btn[disabled]{opacity:.45}
 .qtyrow{display:flex;align-items:center;gap:8px;margin-top:9px}
 .modeseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:9px;padding:3px;gap:2px}
+.field .modeseg{display:flex;width:100%;flex-wrap:nowrap;overflow:hidden}
+.field .modeseg .mbtn{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px 10px;font-size:12px}
 .mbtn{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;line-height:1.2}
 .mbtn.on{background:var(--accent);color:var(--accent-ink)}
 .qbtn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(6,14,20,.16);background:transparent;font-size:18px;font-weight:700;line-height:1;color:var(--paper-ink)}
@@ -1051,11 +1201,14 @@ html[data-theme="dark"] .pgroup input,html[data-theme="dark"] .pgroup select{bac
 .pgroup{margin:0 0 14px}
 .pgroup:last-child{margin-bottom:4px}
 .pgh{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 7px;line-height:1.3}
-.pfrow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.pfrow2{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:start}
+.pgroup .inrow{position:relative;display:block;width:100%}
+.pgroup .inrow input{width:100%;flex:1 1 auto;height:46px;min-height:46px;padding-inline:14px 64px;border-radius:15px;font-size:17px;font-weight:700;text-align:start}
+.pgroup .inrow .curtag{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:10px;border:0;background:transparent;padding:0;font-size:13px;font-weight:800;color:var(--muted)}
 .pfrow2 .field{margin:0;min-width:0}
 .pfrow2 .field>label{display:block;margin:0 0 7px;line-height:1.25}
 .card.dangercard{margin-top:26px;box-shadow:inset 0 0 0 1px rgba(192,57,43,.30)}
-.pgroup .inrow input{flex:0 0 auto;width:92px;height:46px;min-height:46px;padding:0 10px;border-radius:15px;font-size:17px;font-weight:700;text-align:center}
+
 .phelp{font-size:11.5px;color:var(--muted);line-height:1.45;padding-top:2px;min-width:0;overflow-wrap:break-word}
 .bkline{font-size:12.5px;color:var(--ink);background:var(--surface-2);border-radius:10px;padding:9px 12px;margin:2px 0 10px;line-height:1.5}
 .bknote{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
@@ -1124,9 +1277,14 @@ html[dir="rtl"] .switch input:checked + span::after{transform:translateX(-22px)}
 .lotrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:12.5px}
 .lotrow .lotd{font-weight:700;font-variant-numeric:tabular-nums}
 .lotrow .lotq{color:var(--muted)}
-.lotadd{display:flex;gap:6px;margin-top:8px;align-items:center}
-.lotadd input{flex:1;min-width:0;padding:8px 8px;font-size:12.5px}
-.lotadd input#lot_q{max-width:72px;flex:0 0 auto}
+.lotadd{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:6px;margin-top:8px;align-items:center}
+.lotadd input{flex:1 1 0;min-width:0;width:auto;font-size:13px;padding-inline:8px}
+.lotadd input#lot_d{flex:1 1 116px;font-size:12.5px}
+.lotadd input#lot_q{flex:1 1 84px}
+.lotadd input[type=date]::-webkit-calendar-picker-indicator{display:none}
+.lotadd .chip-btn{flex:0 0 auto;width:auto;white-space:nowrap}
+.lotadd input{min-width:0;width:100%;padding:8px 8px;font-size:12.5px}
+.lotadd input#lot_q{text-align:center}
 .usesrow{margin-top:5px}
 .usesrow .num{font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--paper-muted)}
 
@@ -1367,10 +1525,10 @@ html.has-sheets .sheet-panel{--ink:var(--a-sheets-ink);--muted:var(--a-sheets-mu
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-bg" data-close="1"></div>
   <div class="sheet-panel">
+    <div class="sheet-xwrap"><button class="icon-btn" type="button" data-close="1" aria-label="Close">&#10005;</button></div>
     <div class="sheet-head">
       <h2 id="sheetTitle"></h2>
       <span id="sheetHeadExtra"></span>
-      <button class="icon-btn" type="button" data-close="1" aria-label="Close">&#10005;</button>
     </div>
     <form id="form" class="form" autocomplete="off" novalidate>
       <div id="fields" style="display:grid;gap:12px"></div>
@@ -1404,6 +1562,8 @@ var IC={
   auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg>',
   tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 5v14M7.5 5v14M11 5v14M14.5 5v14M18 5v14M21 5v14"/></svg>',
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10 9 4z"/><path d="M12 13.5V21"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 21 21"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l.9 12.1A2 2 0 0 0 9.4 21h5.2a2 2 0 0 0 2-1.9L17.5 7"/><path d="M10 11v6M14 11v6"/></svg>',
   bird:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7.5a3 3 0 1 0-4.5 2.6c-2.6 1-4 3.3-4 6.4 2.6 0 4.5-1 5.5-2.6"/><path d="M11.5 10.1 8 12"/><path d="M19 6.5l1.5-.5"/></svg>'
 };
 
@@ -1425,7 +1585,7 @@ var I18N={
     accountsTitle:"Accounts", addAccount:"Add account", roleAdmin:"Admin", roleStaff:"Sales only",
     setPassword:"Set password", accountExists:"That name is already used",
     lastAdmin:"There must be at least one admin", confirmRemoveAcc:"Remove this account?",
-    unitSize:"Unit size (cc)", pricePerCc:"Price per cc", ccOther:"Other size", ccPriceTitle:"Price per cc", ccPriceHint:"Type the cc price. Leave it empty to go back to the price divided by the size.",
+    unitSize:"Unit size (cc)", pricePerCc:"Price per cc", ccOther:"Other size", ccWholeCap:"whole container", ccPriceTitle:"Price per cc", ccPriceHint:"Type the cc price. Leave it empty to go back to the price divided by the size.",
     jarWord:"Jar", unitWord:"Unit", printBarcode:"Print barcode", saveDrugFirst:"Save the drug first, then print its barcode.",
     usesLabel:"Uses", longPressHint:"Long-press a card to delete it.", deleteDrugQ:"Delete this drug?",
     deleteCat:"Delete this category", deleteCatQ:"Delete this category? The drugs stay and keep their other uses.", ccDelQ:"Delete this category? Its clients stay and move to No category.",
@@ -1572,7 +1732,7 @@ var I18N={
     accountsTitle:"الحسابات", addAccount:"إضافة حساب", roleAdmin:"مدير", roleStaff:"المبيعات فقط",
     setPassword:"تعيين كلمة السر", accountExists:"الاسم ده مستخدم بالفعل",
     lastAdmin:"لازم يفضل مدير واحد على الأقل", confirmRemoveAcc:"حذف الحساب ده؟",
-    unitSize:"حجم العلبة (سي سي)", pricePerCc:"سعر السي سي", ccOther:"مقاس تاني", ccPriceTitle:"سعر السي سي", ccPriceHint:"اكتب سعر السي سي. سيبه فاضي لو عايز ترجع للسعر مقسوم على الحجم.",
+    unitSize:"حجم العلبة (سي سي)", pricePerCc:"سعر السي سي", ccOther:"مقاس تاني", ccWholeCap:"سعة العبوة كاملة", ccPriceTitle:"سعر السي سي", ccPriceHint:"اكتب سعر السي سي. سيبه فاضي لو عايز ترجع للسعر مقسوم على الحجم.",
     jarWord:"علبة", unitWord:"وحدة", printBarcode:"طباعة الباركود", saveDrugFirst:"احفظ الدواء الأول وبعدين اطبع الباركود.",
     usesLabel:"الاستخدامات", longPressHint:"اضغط مطوّل على أي كارت تحذفه.", deleteDrugQ:"حذف الدواء ده؟",
     deleteCat:"حذف التصنيف", deleteCatQ:"حذف التصنيف ده؟ الأدوية تفضل وبتتحفظ باستخداماتها التانية.", ccDelQ:"تحذف الفئة؟ العملاء بتوعها هيفضلوا ويتحولوا لبدون فئة.",
@@ -1841,6 +2001,7 @@ var ui={view:"sales",patientId:null,filter:"all",search:"",drugFilter:"all",drug
 ui.frames=[]; ui.cur=null; ui.noPush=false; ui.nextKind=null; ui.setSec="";
 ui.returnView=null; ui.returnPid=null; ui.returnScroll=0;
 var storageOK=true, savedAt=null, sheet=null, lastPayload=null, bootDone=false;
+var BOOT_RAW=null;
 
 /* ============================ helpers ============================ */
 var EXTRA={
@@ -1858,6 +2019,10 @@ var EXTRA={
     codeTaken:"الكود ده مستخدم بالفعل", secBill:"الفاتورة", secAdd:"ضيف أصناف", secHistory:"آخر الفواتير"}
 };
 for(var lgx in EXTRA){ if(!I18N[lgx]) I18N[lgx]={}; for(var kx in EXTRA[lgx]) I18N[lgx][kx]=EXTRA[lgx][kx]; }
+
+I18N.en.fsecBasics="Basics"; I18N.en.fsecForm="Photo & form"; I18N.en.fsecDose="Dose & usage"; I18N.en.fsecStock="Contents & stock"; I18N.en.fsecDates="Dates & review";I18N.ar.fsecBasics="\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0627\u062a"; I18N.ar.fsecForm="\u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u0627\u0644\u0634\u0643\u0644"; I18N.ar.fsecDose="\u0627\u0644\u062c\u0631\u0639\u0629 \u0648\u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645"; I18N.ar.fsecStock="\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a \u0648\u0627\u0644\u0645\u062e\u0632\u0648\u0646"; I18N.ar.fsecDates="\u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629";I18N.en.repairRunning="Checking..."; I18N.en.repairLastRun="Last check: {t}"; I18N.en.repairPartial="The check could not finish ({n} step). Try again.";I18N.ar.repairRunning="\u0628\u064a\u0641\u062d\u0635..."; I18N.ar.repairLastRun="\u0622\u062e\u0631 \u0641\u062d\u0635: {t}"; I18N.ar.repairPartial="\u0627\u0644\u0641\u062d\u0635 \u0645\u062d\u0635\u0644\u0634 \u0643\u0627\u0645\u0644 ({n} \u062e\u0637\u0648\u0629). \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.";I18N.en.dselStart="Select"; I18N.en.dselCancel="Cancel"; I18N.en.dselSave="Save as protocol"; I18N.en.dselCount="selected"; I18N.en.selMulti="Select multiple"; I18N.en.selHint="Long-press a selected card for actions"; I18N.en.dselDelQ="Delete {n} drugs?"; I18N.en.trashTitle="Trash"; I18N.en.trashEmpty="The trash is empty."; I18N.en.trashHint="Deleted items clear on their own after {n} days."; I18N.en.trashDays="{n} days left"; I18N.en.trashEmptyBtn="Empty the trash"; I18N.en.trashEmptyQ="Empty the trash? This cannot be undone."; I18N.en.trashEmptied="Trash emptied"; I18N.en.trashRestore="Restore"; I18N.en.trashRestored="Back in the list"; I18N.en.trashKdrug="Drug"; I18N.en.trashKvac="Vaccine"; I18N.en.trashKproto="Protocol"; I18N.en.trashKpatient="Client"; I18N.en.trashKvisit="Visit"; I18N.en.trashKbook="Booking"; I18N.en.trashKsale="Invoice"; I18N.en.trashKres="Resource"; I18N.en.trashKmat="Material"; I18N.en.trashKration="Ration"; I18N.en.trashKphoto="Photo"; I18N.en.trashKnote="Note"; I18N.en.invTitle="Invoices"; I18N.en.invEmpty="No saved invoices yet."; I18N.en.invHint="{n} saved, newest first."; I18N.en.retStock="Return to stock"; I18N.en.line1="item"; I18N.en.cardShapeTitle="Card size"; I18N.en.cardShapeHint="Applies to every card in the app. Roundness has a top limit, never a full circle."; I18N.en.cardSizeLbl="Card height"; I18N.en.cardRoundLbl="Corner roundness"; I18N.en.cardSmaller="Smaller"; I18N.en.cardBigger="Bigger"; I18N.en.cardLessRound="Less round"; I18N.en.cardMoreRound="Rounder"; I18N.en.cardStepOf="{n} of {m}"; I18N.en.cardReset="Reset to the default look"; I18N.en.cardResetDone="Back to the original look"; I18N.en.confirmDeleteInv="Delete this invoice? It goes to the trash."; I18N.en.cardPreviewName="Sample card"; I18N.en.cardPreviewMeta="Size and roundness change here as you tap"; I18N.en.grpTitle="New group"; I18N.en.grpNameLbl="Protocol name"; I18N.en.grpDefault="Protocol"; I18N.en.grpSaved="Protocol saved";I18N.ar.dselStart="\u062a\u062d\u062f\u064a\u062f"; I18N.ar.dselCancel="\u0625\u0644\u063a\u0627\u0621"; I18N.ar.dselSave="\u062d\u0641\u0638 \u0643\u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644"; I18N.ar.dselCount="\u0645\u062d\u062f\u062f"; I18N.ar.selMulti="\u0627\u062e\u062a\u064a\u0627\u0631 \u0645\u062a\u0639\u062f\u062f"; I18N.ar.selHint="\u0627\u0636\u063a\u0637 \u0645\u0637\u0648\u0644 \u0639\u0644\u0649 \u0643\u0627\u0631\u062a \u0645\u062d\u062f\u062f \u0644\u0644\u0623\u0641\u0639\u0627\u0644"; I18N.ar.dselDelQ="\u062a\u062d\u0630\u0641 {n} \u0623\u062f\u0648\u064a\u0629\u061f"; I18N.ar.trashTitle="\u0633\u0644\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0627\u062a"; I18N.ar.trashEmpty="\u0627\u0644\u0633\u0644\u0629 \u0641\u0627\u0636\u064a\u0629."; I18N.ar.trashHint="\u0627\u0644\u0645\u062d\u0630\u0648\u0641 \u0628\u064a\u062a\u0634\u0627\u0644 \u0644\u0648\u062d\u062f\u0647 \u0628\u0639\u062f {n} \u064a\u0648\u0645."; I18N.ar.trashDays="\u0628\u0627\u0642\u064a {n} \u064a\u0648\u0645"; I18N.ar.trashEmptyBtn="\u062a\u0641\u0631\u064a\u063a \u0627\u0644\u0633\u0644\u0629"; I18N.ar.trashEmptyQ="\u062a\u0641\u0631\u063a \u0627\u0644\u0633\u0644\u0629\u061f \u0645\u0634 \u0647\u064a\u0646\u0641\u0639 \u062a\u0631\u062c\u0639."; I18N.ar.trashEmptied="\u0627\u0644\u0633\u0644\u0629 \u0627\u062a\u0641\u0631\u063a\u062a"; I18N.ar.trashRestore="\u0627\u0633\u062a\u0631\u062c\u0627\u0639"; I18N.ar.trashRestored="\u0631\u062c\u0639 \u0644\u0644\u0642\u0627\u0626\u0645\u0629"; I18N.ar.trashKdrug="\u062f\u0648\u0627"; I18N.ar.trashKvac="\u062a\u062d\u0635\u064a\u0646"; I18N.ar.trashKproto="\u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644"; I18N.ar.trashKpatient="\u0639\u0645\u064a\u0644"; I18N.ar.trashKvisit="\u0632\u064a\u0627\u0631\u0629"; I18N.ar.trashKbook="\u062d\u062c\u0632"; I18N.ar.trashKsale="\u0641\u0627\u062a\u0648\u0631\u0629"; I18N.ar.trashKres="\u0645\u0648\u0631\u062f"; I18N.ar.trashKmat="\u0645\u0627\u062f\u0629 \u062e\u0627\u0645"; I18N.ar.trashKration="\u0639\u0644\u064a\u0642\u0629"; I18N.ar.trashKphoto="\u0635\u0648\u0631\u0629"; I18N.ar.trashKnote="\u0645\u0644\u0627\u062d\u0638\u0629"; I18N.ar.invTitle="\u0641\u0648\u0627\u062a\u064a\u0631"; I18N.ar.invEmpty="\u0645\u0641\u064a\u0634 \u0641\u0648\u0627\u062a\u064a\u0631 \u0645\u062d\u0641\u0648\u0638\u0629 \u0644\u0633\u0647."; I18N.ar.invHint="{n} \u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u062d\u0641\u0648\u0638\u0629 \u2014 \u0627\u0644\u0623\u062d\u062f\u062b \u0627\u0644\u0623\u0648\u0644."; I18N.ar.retStock="\u0627\u0633\u062a\u0631\u062c\u0627\u0639 \u0644\u0644\u0645\u062e\u0632\u0646"; I18N.ar.line1="\u0635\u0646\u0641"; I18N.ar.cardShapeTitle="\u062d\u062c\u0645 \u0627\u0644\u0643\u0627\u0631\u062a"; I18N.ar.cardShapeHint="\u0628\u062a\u062a\u0637\u0628\u0642 \u0639\u0644\u0649 \u0643\u0644 \u0627\u0644\u0643\u0631\u0648\u062a \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642. \u0627\u0644\u0627\u0633\u062a\u062f\u0627\u0631\u0629 \u0644\u064a\u0647\u0627 \u062d\u062f \u0623\u0642\u0635\u0649\u060c \u0645\u0634 \u062f\u0627\u064a\u0631\u064a\u0629 \u0643\u0627\u0645\u0644\u0629."; I18N.ar.cardSizeLbl="\u0637\u0648\u0644 \u0627\u0644\u0643\u0627\u0631\u062a"; I18N.ar.cardRoundLbl="\u0627\u0633\u062a\u062f\u0627\u0631\u0629 \u0627\u0644\u0623\u0637\u0631\u0627\u0641"; I18N.ar.cardSmaller="\u0623\u0635\u063a\u0631"; I18N.ar.cardBigger="\u0623\u0643\u0628\u0631"; I18N.ar.cardLessRound="\u0623\u0642\u0644 \u0627\u0633\u062a\u062f\u0627\u0631\u0629"; I18N.ar.cardMoreRound="\u0623\u0643\u062a\u0631 \u0627\u0633\u062a\u062f\u0627\u0631\u0629"; I18N.ar.cardStepOf="{n} \u0645\u0646 {m}"; I18N.ar.cardReset="\u0631\u062c\u0651\u0639 \u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a"; I18N.ar.cardResetDone="\u0631\u062c\u0639 \u0627\u0644\u0634\u0643\u0644 \u0627\u0644\u0623\u0635\u0644\u064a"; I18N.ar.confirmDeleteInv="\u062a\u062d\u0630\u0641 \u0627\u0644\u0641\u0627\u062a\u0648\u0631\u0629 \u062f\u064a\u061f \u0628\u062a\u0631\u0648\u062d \u0644\u0633\u0644\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0627\u062a."; I18N.ar.cardPreviewName="\u0643\u0627\u0631\u062a \u062a\u062c\u0631\u064a\u0628\u064a"; I18N.ar.cardPreviewMeta="\u0627\u0644\u062d\u062c\u0645 \u0648\u0627\u0644\u0627\u0633\u062a\u062f\u0627\u0631\u0629 \u0628\u064a\u062a\u063a\u064a\u0631\u0648\u0627 \u0647\u0646\u0627 \u0645\u0639 \u0643\u0644 \u0636\u063a\u0637\u0629"; I18N.ar.grpTitle="\u062c\u0631\u0648\u0628 \u062c\u062f\u064a\u062f"; I18N.ar.grpNameLbl="\u0627\u0633\u0645 \u0627\u0644\u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644"; I18N.ar.grpDefault="\u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644"; I18N.ar.grpSaved="\u0627\u062a\u0639\u0645\u0644 \u0628\u0631\u0648\u062a\u0648\u0643\u0648\u0644";I18N.en.cmQty="Qty"; I18N.ar.cmQty="\u0627\u0644\u0643\u0645\u064a\u0629"; I18N.en.cmMore="More"; I18N.ar.cmMore="\u0627\u0644\u0645\u0632\u064a\u062f"; I18N.en.cmPin="Pin"; I18N.en.cmUnpin="Unpin"; I18N.ar.cmPin="\u062a\u062b\u0628\u064a\u062a"; I18N.ar.cmUnpin="\u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u062a\u062b\u0628\u064a\u062a"; I18N.en.peekTitle="Details"; I18N.en.peekDate="Date"; I18N.en.peekDeposit="Deposit"; I18N.en.peekCode="Code"; I18N.en.peekNotes="Notes"; I18N.en.peekFile="File";
+I18N.en.d2DoseLbl="Drug dose (label)"; I18N.en.d2SubDose="Dose = (drug dose \u00d7 count \u00d7 weight \u00f7 concentration) \u00d7 10"; I18N.en.d2EqDose="Dose (ml) = (drug dose \u00d7 count \u00d7 weight kg \u00f7 concentration %) \u00d7 10"; I18N.en.d2EqDoseSub="Blank dose or count = 1 \u00b7 weight in g is converted to kg";I18N.en.d2Dose24="Dose: {v} ml \u00b7 every 24 h"; I18N.en.d2Dose12="Dose: {v} ml \u00b7 every 12 h"; I18N.en.d2Day24="Total per 24 h: {v} ml";  I18N.ar.d2DoseLbl="\u062f\u0648\u0632 \u0627\u0644\u062f\u0648\u0627 (\u0639\u0644\u0649 \u0627\u0644\u0639\u0644\u0628\u0629)"; I18N.ar.d2SubDose="\u0627\u0644\u062c\u0631\u0639\u0629 = (\u062f\u0648\u0632 \u0627\u0644\u062f\u0648\u0627 \u00d7 \u0627\u0644\u0639\u062f\u062f \u00d7 \u0627\u0644\u0648\u0632\u0646 \u00f7 \u0627\u0644\u062a\u0631\u0643\u064a\u0632) \u00d7 10"; I18N.ar.d2EqDose="\u0627\u0644\u062c\u0631\u0639\u0629 (\u0645\u0644) = (\u062f\u0648\u0632 \u0627\u0644\u062f\u0648\u0627 \u00d7 \u0627\u0644\u0639\u062f\u062f \u00d7 \u0627\u0644\u0648\u0632\u0646 \u0643\u062c\u0645 \u00f7 \u0627\u0644\u062a\u0631\u0643\u064a\u0632 %) \u00d7 10"; I18N.ar.d2EqDoseSub="\u0627\u0644\u062f\u0648\u0632 \u0623\u0648 \u0627\u0644\u0639\u062f\u062f \u0641\u0627\u0636\u064a = 1 \u00b7 \u0627\u0644\u0648\u0632\u0646 \u0628\u0627\u0644\u062c\u0631\u0627\u0645 \u064a\u062a\u062d\u0648\u0651\u0644 \u0644\u0643\u062c\u0645";I18N.ar.d2Dose24="\u0627\u0644\u062c\u0631\u0639\u0629: {v} \u0645\u0644 \u00b7 \u0643\u0644 24 \u0633\u0627\u0639\u0629"; I18N.ar.d2Dose12="\u0627\u0644\u062c\u0631\u0639\u0629: {v} \u0645\u0644 \u00b7 \u0643\u0644 12 \u0633\u0627\u0639\u0629"; I18N.ar.d2Day24="\u0625\u062c\u0645\u0627\u0644\u064a 24 \u0633\u0627\u0639\u0629: {v} \u0645\u0644"; 
+I18N.ar.peekTitle="\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a"; I18N.ar.peekDate="\u0627\u0644\u062a\u0627\u0631\u064a\u062e"; I18N.ar.peekDeposit="\u0627\u0644\u0639\u0631\u0628\u0648\u0646"; I18N.ar.peekCode="\u0627\u0644\u0643\u0648\u062f"; I18N.ar.peekNotes="\u0645\u0644\u0627\u062d\u0638\u0627\u062a"; I18N.ar.peekFile="\u0627\u0644\u0645\u0644\u0641";
 function t(k,v){
   var d=I18N[ui.lang]||I18N.en, s=(d&&d[k]!==undefined)?d[k]:I18N.en[k];
   if(s===undefined) return k;
@@ -1934,6 +2099,7 @@ function byDateAsc(a,b){
 }
 
 /* ============================ storage ============================ */
+var COLS_KEYS=["cardCols","drugCols","resCols","vacCols","protoCols","noteCols","catCols","invCols","matCols","ratCols","totCols"];
 function normalize(raw){
   var out={patients:[],visits:[],reservations:[],drugs:[],vaccines:[],protocols:[],resources:[],factors:[],materials:[],rations:[],vacForms:["vial","ampoule"],matTypes:["bottle","drinker","feeder"],drugFields:[],noteDone:{},noteHide:{},categories:[],sales:[],bills:[],active:"",bill:[],log:[],codeBook:{d:{},v:{}},signOpts:{diarrhea:SIGN_DEF.slice()},settings:{lang:"en",theme:"auto",sort:"new"}};
   out.pm={photos:[],blobs:{}};
@@ -1950,6 +2116,9 @@ function normalize(raw){
     for(var pb in raw.pm.blobs){ if(Object.prototype.hasOwnProperty.call(raw.pm.blobs,pb)&&raw.pm.blobs[pb]) out.pm.blobs[String(pb)]=String(raw.pm.blobs[pb]); }
   }
   if(!raw||typeof raw!=="object") return out;
+  if(Array.isArray(raw.trash)) out.trash=raw.trash.filter(function(x){ return x&&x.rec&&x.rec.id; }).map(function(x){
+    return {id:String(x.id||x.rec.id),at:toNum(x.at)||Date.now(),kind:String(x.kind||"drug"),label:String(x.label||""),ctx:(x.ctx&&typeof x.ctx==="object")?x.ctx:null,rec:x.rec};
+  });
   if(raw.signOpts&&typeof raw.signOpts==="object"){
     for(var sk in raw.signOpts){ if(Object.prototype.hasOwnProperty.call(raw.signOpts,sk)&&Array.isArray(raw.signOpts[sk])){
       out.signOpts[sk]=raw.signOpts[sk].map(String).filter(function(x){ return x!==""; });
@@ -1978,8 +2147,9 @@ function normalize(raw){
       signs:(p.signs&&typeof p.signs==="object")?p.signs:{},createdAt:p.createdAt||Date.now()};
   });
   if(Array.isArray(raw.visits)) out.visits=raw.visits.map(function(v){
-    return {id:v.id||uid(),patientId:v.patientId||"",cash:toNum(v.cash),date:(v.date||"").slice(0,10),
+    return {id:v.id||uid(),patientId:v.patientId||"",patientGone:!!v.patientGone,cash:toNum(v.cash),date:(v.date||"").slice(0,10),
       statu:v.statu||"NP",druge:v.druge||"",disease:v.disease||"",lab:v.lab||"",follow:v.follow||"",
+      signs:(v.signs&&typeof v.signs==="object")?v.signs:{},
       place:(v.place==="home"?"home":"clinic"),necro:!!v.necro,createdAt:v.createdAt||Date.now()};
   });
   if(Array.isArray(raw.reservations)) out.reservations=raw.reservations.map(function(r){
@@ -2097,7 +2267,7 @@ function normalize(raw){
   if(Array.isArray(raw.bills)){
     out.bills=raw.bills.map(function(b){
       var lines=(Array.isArray(b.lines)?b.lines:[]).map(normLine).filter(function(l){ return l.qty>0 && !!l.name; });
-      return {id:b.id||uid(),name:String(b.name||""),lines:lines,owner:String(b.owner||""),createdAt:b.createdAt||Date.now(),
+      return {id:b.id||uid(),name:String(b.name||""),lines:lines,owner:String(b.owner||""),patientId:String(b.patientId||""),patientGone:!!b.patientGone,createdAt:b.createdAt||Date.now(),
         disc:{kind:(b.disc&&b.disc.kind==="pct")?"pct":"amount",value:toNum(b.disc&&b.disc.value)}};
     });
     var _used={};
@@ -2113,8 +2283,8 @@ function normalize(raw){
     return {itemId:String(l.itemId||""),name:String(l.name||""),price:priceRound(l.price),units:(toNum(l.units)>0?toNum(l.units):1),mode:(l.mode==="unit"?"unit":"box"),qty:toNum(l.qty),cur:String(l.cur||"")};
   }).filter(function(l){ return l.qty>0 && !!l.name; });
   if(Array.isArray(raw.log)) out.log=raw.log.map(function(g){
-    return {id:g.id||uid(),date:String(g.date||""),total:toNum(g.total),
-      lines:Array.isArray(g.lines)?g.lines.map(function(l){ return {name:String(l.name||""),qty:toNum(l.qty),units:(toNum(l.units)>0?toNum(l.units):1),mode:(l.mode==="unit"?"unit":"box"),price:priceRound(l.price),cur:String(l.cur||"")}; }):[],
+    return {id:g.id||uid(),date:String(g.date||""),total:toNum(g.total),patientId:String(g.patientId||""),patientGone:!!g.patientGone,
+      lines:Array.isArray(g.lines)?g.lines.map(function(l){ return {itemId:String(l.itemId||""),name:String(l.name||""),qty:toNum(l.qty),units:(toNum(l.units)>0?toNum(l.units):1),mode:(l.mode==="unit"?"unit":"box"),price:priceRound(l.price),cur:String(l.cur||""),unitLabel:String(l.unitLabel||""),code:String(l.code||""),gone:!!l.gone}; }):[],
       subtotal:toNum(g.subtotal),discount:toNum(g.discount),discKind:(g.discKind==="pct"?"pct":"amount"),discValue:toNum(g.discValue),
       owner:String(g.owner||""),returned:!!g.returned,returnedLines:Array.isArray(g.returnedLines)?g.returnedLines.map(Number):[],hideRecent:!!g.hideRecent};
   });
@@ -2198,7 +2368,11 @@ function normalize(raw){
         lastDrive:(b.lastDrive==="ok"||b.lastDrive==="failed"||b.lastDrive==="skipped")?b.lastDrive:"",
         pendingDrive:!!b.pendingDrive}; })(),
     cardFix1:!!s.cardFix1,
+    invColsAll:(function(){ var v=s.invColsAll; return (v===2||String(v)==="auto")?v:1; })(),
+    autoCheck:(s.autoCheck!==false),
     cardCols:(s.cardCols===1?1:(String(s.cardCols)==="auto"?"auto":2)),
+    cardSize:(s.cardSize==null||s.cardSize==="")?2:Math.max(0,Math.min(6,toNum(s.cardSize))),
+    cardRound:(s.cardRound==null||s.cardRound==="")?2:Math.max(0,Math.min(4,toNum(s.cardRound))),
     startView:(function(){ var v=String(s.startView||"sales"); return ["patients","res","sales","drugs","totals","backup"].indexOf(v)>=0?v:"sales"; })(),
     clinicName:(typeof s.clinicName==="string")?s.clinicName:"",
     cashDef:(function(){ var c=(s.cashDef&&typeof s.cashDef==="object")?s.cashDef:{}; var o={};
@@ -2237,6 +2411,13 @@ function normalize(raw){
           role:(a&&a.role==="admin")?"admin":"staff"};
       }).filter(function(a){ return !!a.user; }):[]}
   };
+  out.pins=(function(){
+    var src=(raw.pins&&typeof raw.pins==="object")?raw.pins:{}, outP={};
+    ["drug","vac","mat","res","client"].forEach(function(k){
+      outP[k]=Array.isArray(src[k])?src[k].map(String).filter(function(x){ return !!x; }):[];
+    });
+    return outP;
+  })();
   (function(){
     var byCode={}, byName={};
     out.drugs.forEach(function(d){
@@ -2276,6 +2457,25 @@ function normalize(raw){
       });
     }
   })();
+  (function(){
+    /* per-screen layout (1 / 2 / auto) and custom item order must survive a reload,
+       the same way the other settings do: they are plain settings keys plus state.orders. */
+    for(var ci3=0;ci3<COLS_KEYS.length;ci3++){
+      var ck2=COLS_KEYS[ci3], cv2=(s&&s[ck2]!==undefined&&s[ck2]!==null)?s[ck2]:null;
+      if(String(cv2)==="auto") out.settings[ck2]="auto";
+      else if(toNum(cv2)===1) out.settings[ck2]=1;
+      else if(toNum(cv2)===2) out.settings[ck2]=2;
+      else delete out.settings[ck2];
+    }
+    out.orders={};
+    var ro=(raw&&raw.orders&&typeof raw.orders==="object")?raw.orders:null;
+    if(ro){
+      for(var ok2 in ro){
+        if(!Object.prototype.hasOwnProperty.call(ro,ok2)) continue;
+        if(Array.isArray(ro[ok2])) out.orders[String(ok2)]=ro[ok2].map(String).slice(0,500);
+      }
+    }
+  })();
   return out;
 }
 var loadFailed=false;
@@ -2283,6 +2483,7 @@ function load(){
   var raw=null;
   try{
     raw=localStorage.getItem(KEY);
+    if(BOOT_RAW===null&&raw) BOOT_RAW=raw;
     if(!raw){ state=normalize(SEED); save(); return; }
     state=normalize(JSON.parse(raw));
     if(!toNum(state.lastSaved)) state.lastSaved=Date.now();
@@ -2321,6 +2522,435 @@ function paintWarn(){
   if(n){ w.textContent=t("trWarn",{n:n}); w.hidden=false; w.onclick=function(){ openTrSheet(); }; return; }
   w.hidden=true; w.onclick=null;
 }
+/* ==================== SELF-CHECK & REPAIR - BEGIN ====================
+   Looks for the simple mechanical problems in the stored data. The ones
+   with an obvious right answer are fixed on the spot; the ones that need
+   the owner to decide are listed and fixed one by one. A copy of the data
+   is taken first, in its own storage key, so every repair can be undone.
+   ===================================================================== */
+var SNAP_KEY="clinic.v1.snapshots";
+var SW_CACHE_NAME="clinic-v80";
+var REP_FIXED=[], REP_PENDING=[], REP_SCANNED=false;
+
+function autoCheckOn(){ return !(state&&state.settings&&state.settings.autoCheck===false); }
+
+function snapList(){
+  try{ var j=JSON.parse(localStorage.getItem(SNAP_KEY)||"[]"); return Array.isArray(j)?j:[]; }catch(e){ return []; }
+}
+
+function takeSnapshot(){
+  var payload=null;
+  try{ payload=localStorage.getItem(KEY); }catch(e){ return false; }
+  if(!payload) return false;
+  var list=snapList();
+  if(list[0]&&list[0].payload===payload) return true;
+  list.unshift({at:Date.now(),payload:payload});
+  var tries=[list.slice(0,2),list.slice(0,1)];
+  for(var i=0;i<tries.length;i++){
+    try{ localStorage.setItem(SNAP_KEY,JSON.stringify(tries[i])); return true; }catch(e){}
+  }
+  try{
+    var j=JSON.parse(payload);
+    if(j&&j.pm) j.pm.blobs={};
+    localStorage.setItem(SNAP_KEY,JSON.stringify([{at:Date.now(),partial:true,payload:JSON.stringify(j)}]));
+    return true;
+  }catch(e){}
+  return false;
+}
+
+function repNameOf(r){
+  if(!r||typeof r!=="object") return "";
+  return String(r.name||r.drug||r.user||r.owner||r.title||r.id||"").slice(0,40);
+}
+
+/* --- storage keys: anything stored as JSON that no longer reads --- */
+function repStorage(fixed){
+  var restored=false, dropped=0;
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){
+      var okKey=false;
+      try{ var jj=JSON.parse(raw); okKey=!!jj&&typeof jj==="object"; }catch(e){ okKey=false; }
+      if(!okKey){
+        var list=snapList();
+        for(var i=0;i<list.length;i++){
+          try{
+            var pj=JSON.parse(list[i].payload);
+            if(pj&&typeof pj==="object"){ localStorage.setItem(KEY,list[i].payload); restored=true; break; }
+          }catch(e2){}
+        }
+        if(!restored){ try{ localStorage.setItem(KEY,JSON.stringify(SEED)); restored=true; }catch(e3){} }
+      }
+    }
+    for(var i2=localStorage.length-1;i2>=0;i2--){
+      var k2=null;
+      try{ k2=localStorage.key(i2); }catch(e4){ k2=null; }
+      if(!k2||k2===KEY||k2===SNAP_KEY||k2===KEY+".rescue") continue;
+      if(k2.indexOf("clinic")<0) continue;
+      var v2=null;
+      try{ v2=localStorage.getItem(k2); }catch(e5){ v2=null; }
+      if(!v2) continue;
+      var c0=v2.charAt(0);
+      if(c0!=="{"&&c0!=="[") continue;
+      try{ JSON.parse(v2); }catch(e6){ try{ localStorage.removeItem(k2); dropped++; }catch(e7){} }
+    }
+  }catch(e){}
+  if(restored) fixed.push(t("repKeyRestored"));
+  if(dropped) fixed.push(t("repKeysDropped",{n:dropped}));
+  return restored;
+}
+
+/* --- records: missing ids, exact duplicates, and maybe-duplicates --- */
+function repIds(fixed,pend){
+  var cols=[["patients",state.patients],["visits",state.visits],["reservations",state.reservations],
+            ["drugs",state.drugs],["vaccines",state.vaccines],["protocols",state.protocols],
+            ["resources",state.resources],["materials",state.materials],["rations",state.rations],
+            ["categories",state.categories],["formulas",state.formulas],["log",state.log],
+            ["bills",state.bills],["factors",state.factors],["sales",state.sales]];
+  var missing=0, dups=0;
+  for(var ci=0;ci<cols.length;ci++){
+    var arr=cols[ci][1];
+    if(!Array.isArray(arr)||!arr.length) continue;
+    var seen={}, keep=[];
+    for(var i=0;i<arr.length;i++){
+      var rec=arr[i];
+      if(!rec||typeof rec!=="object"){ dups++; continue; }
+      var id=String(rec.id==null?"":rec.id).trim();
+      if(!id){ rec.id=uid(); missing++; id=String(rec.id); }
+      if(seen[id]){
+        if(JSON.stringify(seen[id])===JSON.stringify(rec)){ dups++; continue; }
+        (function(r2,nm){
+          pend.push({label:t("repDupAsk",{name:nm}),fix:function(){ r2.id=uid(); return true; }});
+        })(rec,repNameOf(rec)||id);
+        rec.id=uid(); missing++; id=String(rec.id);
+      }
+      seen[id]=rec; keep.push(rec);
+    }
+    if(keep.length!==arr.length){ arr.length=0; for(var k=0;k<keep.length;k++) arr.push(keep[k]); }
+  }
+  if(missing) fixed.push(t("repIds",{n:missing}));
+  if(dups) fixed.push(t("repDup",{n:dups}));
+}
+
+/* --- links to records that are gone: the owner decides --- */
+function repRefs(fixed,pend){
+  var saleIds={}, patIds={};
+  (state.sales||[]).forEach(function(s){ if(s&&s.id!=null) saleIds[String(s.id)]=1; });
+  (state.patients||[]).forEach(function(p){ if(p&&p.id!=null) patIds[String(p.id)]=1; });
+  (state.log||[]).forEach(function(g){
+    if(!g||!Array.isArray(g.lines)) return;
+    var bad=0;
+    for(var i=0;i<g.lines.length;i++){
+      var l=g.lines[i];
+      if(!l||l.gone) continue;
+      var iid=String(l.itemId==null?"":l.itemId);
+      if(iid&&!saleIds[iid]) bad++;
+    }
+    if(!bad) return;
+    (function(gg,cnt){
+      pend.push({label:t("repOrphanAsk",{name:(gg.owner||fmtDate(gg.date)),n:cnt}),fix:function(){
+        (gg.lines||[]).forEach(function(l){
+          var iid=String(l&&l.itemId==null?"":(l&&l.itemId));
+          if(l&&iid&&!saleIds[iid]) l.gone=true;
+        });
+        return true;
+      }});
+    })(g,bad);
+  });
+  (state.visits||[]).forEach(function(v){
+    if(!v||v.patientGone) return;
+    var pid=String(v.patientId==null?"":v.patientId);
+    if(!pid||patIds[pid]) return;
+    (function(vv){
+      pend.push({label:t("repVisitAsk",{name:fmtDate(vv.date)}),fix:function(){ vv.patientGone=true; return true; }});
+    })(v);
+  });
+  (state.bills||[]).forEach(function(b){
+    if(!b||b.patientGone) return;
+    var pid=String(b.patientId==null?"":b.patientId);
+    if(!pid||patIds[pid]) return;
+    (function(bb){
+      pend.push({label:t("repVisitAsk",{name:String(bb.name||"")}),fix:function(){ bb.patientGone=true; return true; }});
+    })(b);
+  });
+}
+
+/* --- totals: NaN or negative are obvious, a plain mismatch is not --- */
+function repTotals(fixed,pend){
+  var n=0;
+  (state.log||[]).forEach(function(g){
+    if(!g||typeof g!=="object") return;
+    var sub=billSubtotal(g);
+    var v=toNum(g.discValue), amt=0;
+    if(v>0) amt=(String(g.discKind)==="pct")? sub*Math.min(v,100)/100 : Math.min(v,sub);
+    amt=(amt>0)?halfUp(amt):0;
+    var tot=sub-amt; tot=(tot>0)?halfUp(tot):0;
+    var badN=function(x){ var q=parseFloat(x); return !isFinite(q)||q<0; };
+    if(badN(g.total)||badN(g.subtotal)||badN(g.discount)){
+      g.subtotal=sub; g.discount=amt; g.total=tot; n++;
+      return;
+    }
+    if(g.returned) return;
+    if(Math.abs(toNum(g.total)-tot)<=0.01&&Math.abs(toNum(g.subtotal)-sub)<=0.01) return;
+    if(sub>0){
+      g.subtotal=sub; g.discount=amt; g.total=tot; n++;
+      return;
+    }
+    (function(gg){
+      pend.push({label:t("repTotalAsk",{name:(gg.owner||fmtDate(gg.date))}),fix:function(){
+        var s2=billSubtotal(gg);
+        gg.subtotal=s2; gg.discount=0; gg.total=(s2>0)?halfUp(s2):0;
+        return true;
+      }});
+    })(g);
+  });
+  (state.visits||[]).forEach(function(v){
+    if(!v||typeof v!=="object") return;
+    var q=parseFloat(v.cash);
+    if(!isFinite(q)||q<0){ v.cash=isFinite(q)?Math.max(0,q):0; n++; }
+  });
+  if(n) fixed.push(t("repTotals",{n:n}));
+}
+
+/* --- records missing the little bit that makes them readable --- */
+function repNames(fixed,pend){
+  (state.patients||[]).forEach(function(p){
+    if(!p||typeof p!=="object") return;
+    if(String(p.name||"").trim()) return;
+    (function(pp){
+      pend.push({label:t("repNameAsk",{name:(pp.phone||pp.id||"")}),fix:function(){
+        pp.name=String(pp.phone||"").trim()||t("repNoName");
+        return true;
+      }});
+    })(p);
+  });
+}
+
+/* --- settings that are missing or hold a value the app cannot use --- */
+function repSettings(fixed){
+  var s=state.settings;
+  if(!s||typeof s!=="object"){ state.settings={}; s=state.settings; }
+  var raw=null;
+  try{
+    var src=(BOOT_RAW!==null)?BOOT_RAW:(localStorage.getItem(KEY)||"{}");
+    var j=JSON.parse(src||"{}");
+    raw=(j&&typeof j==="object"&&j.settings&&typeof j.settings==="object")?j.settings:null;
+  }catch(e){ raw=null; }
+  var n=0;
+  var have=!!raw, any=have&&Object.keys(raw).length>0;
+  var bad=function(k,ok){ if(!have) return false; var v=raw[k]; if(v===undefined||v===null||v==="") return any; return !ok(v); };
+  if(bad("lang",function(v){ return v==="ar"||v==="en"; })) n++;
+  if(bad("theme",function(v){ return ["light","dark","auto"].indexOf(String(v))>=0; })) n++;
+  if(bad("receiptW",function(v){ return String(v)==="58"||String(v)==="80"; })) n++;
+  if(bad("clinicName",function(v){ return typeof v==="string"; })) n++;
+  if(bad("sort",function(v){ return v==="old"||v==="new"; })) n++;
+  if(bad("period",function(v){ return ["month","lastMonth","year","all"].indexOf(String(v))>=0; })) n++;
+  if(bad("startView",function(v){ return ["patients","res","sales","drugs","totals","backup"].indexOf(String(v))>=0; })) n++;
+  if(bad("autoCheck",function(v){ return typeof v==="boolean"; })) n++;
+  for(var i=0;i<COLS_KEYS.length;i++){
+    var ck=COLS_KEYS[i], cv0=have?raw[ck]:undefined;
+    if(cv0!==undefined&&cv0!==null&&cv0!==""&&String(cv0)!=="auto"&&toNum(cv0)!==1&&toNum(cv0)!==2) n++;
+    if(s[ck]!==undefined&&String(s[ck])!=="auto"&&toNum(s[ck])!==1&&toNum(s[ck])!==2) delete s[ck];
+  }
+  if(n) fixed.push(t("repSettings",{n:n}));
+}
+
+/* --- custom order that still lists deleted items --- */
+function repOrders(fixed){
+  var o=state.orders, n=0;
+  if(!o||typeof o!=="object") return;
+  for(var k in o){
+    if(!Object.prototype.hasOwnProperty.call(o,k)) continue;
+    if(!Array.isArray(o[k])){ delete o[k]; n++; continue; }
+    var valid={};
+    try{ orderItemsFor(k).forEach(function(x){ valid[String(x.id)]=1; }); }catch(e){ valid={}; }
+    var before=o[k].length, keep=[];
+    for(var i=0;i<o[k].length;i++){
+      var id=String(o[k][i]);
+      if(!valid[id]||keep.indexOf(id)>=0) continue;
+      keep.push(id);
+    }
+    n+=before-keep.length;
+    if(keep.length) o[k]=keep; else delete o[k];
+  }
+  if(n) fixed.push(t("repOrders",{n:n}));
+}
+
+/* --- housekeeping: old snapshots --- */
+function repSnaps(){
+  var list=snapList(), now=Date.now(), keep=[];
+  for(var i=0;i<list.length;i++){
+    var it=list[i];
+    if(!it||!it.payload) continue;
+    if(now-toNum(it.at)>30*864e5) continue;
+    keep.push(it);
+    if(keep.length>=2) break;
+  }
+  if(keep.length!==list.length){ try{ localStorage.setItem(SNAP_KEY,JSON.stringify(keep)); }catch(e){} }
+}
+
+/* --- housekeeping: service-worker caches from older builds --- */
+function repCaches(done){
+  if(!(window.caches&&caches.keys)){ done(0); return; }
+  try{
+    caches.keys().then(function(keys){
+      var old=[];
+      for(var i=0;i<keys.length;i++){
+        var k=String(keys[i]);
+        if(k!==SW_CACHE_NAME&&/^clinic-/.test(k)) old.push(k);
+      }
+      if(!old.length) return 0;
+      return Promise.all(old.map(function(k){ return caches.delete(k); })).then(function(){ return old.length; });
+    }).then(function(n){ done(toNum(n)); },function(){ done(0); });
+  }catch(e){ done(0); }
+}
+
+/* the scan: auto issues are fixed on the spot, the rest wait for the owner */
+var REP_ERR=[], REP_LAST=0;
+function repScan(done){
+  var fixed=[], pend=[];
+  REP_SCANNED=true; REP_ERR=[];
+  var step=function(nm,fn){ try{ fn(); }catch(e){ REP_ERR.push(nm); } };
+  try{
+    takeSnapshot();
+    var needLoad=false;
+    step("storage",function(){ if(repStorage(fixed)) needLoad=true; });
+    if(needLoad){ try{ load(); }catch(e){ REP_ERR.push("reload"); } }
+    step("ids",function(){ repIds(fixed,pend); });
+    step("refs",function(){ repRefs(fixed,pend); });
+    step("totals",function(){ repTotals(fixed,pend); });
+    step("names",function(){ repNames(fixed,pend); });
+    step("settings",function(){ repSettings(fixed); });
+    step("orders",function(){ repOrders(fixed); });
+    step("snaps",function(){ repSnaps(); });
+    if(fixed.length){
+      try{ save(); }catch(e){}
+      try{ var nowRaw=localStorage.getItem(KEY); if(nowRaw) BOOT_RAW=nowRaw; }catch(e){}
+    }
+  }catch(e){ REP_ERR.push("scan"); }
+  REP_LAST=Date.now();
+  REP_FIXED=fixed; REP_PENDING=pend;
+  if(done) done({fixed:fixed,pending:pend});
+  repCaches(function(n){
+    if(!n) return;
+    REP_FIXED.push(t("repCache",{n:n}));
+    try{ if(ui.setSec==="repair"&&!document.getElementById("sheet").hidden) openSetSec("repair"); }catch(e){}
+  });
+}
+
+function repFixOne(i){
+  var it=REP_PENDING[i];
+  if(!it) return;
+  var ok=false;
+  try{ ok=!!it.fix(); }catch(e){ ok=false; }
+  if(ok){
+    REP_PENDING.splice(i,1);
+    REP_FIXED.push(it.label);
+    try{ save(); }catch(e){}
+    try{ var nowRaw=localStorage.getItem(KEY); if(nowRaw) BOOT_RAW=nowRaw; }catch(e){}
+  }
+  openSetSec("repair");
+}
+
+function repFixAll(){
+  var list=REP_PENDING.slice(), moved=0;
+  for(var i=0;i<list.length;i++){
+    var ok=false;
+    try{ ok=!!list[i].fix(); }catch(e){ ok=false; }
+    if(ok){ REP_FIXED.push(list[i].label); moved++; }
+  }
+  REP_PENDING=REP_PENDING.filter(function(x){ return list.indexOf(x)<0; });
+  if(moved){ try{ save(); }catch(e){} try{ var nowRaw=localStorage.getItem(KEY); if(nowRaw) BOOT_RAW=nowRaw; }catch(e){} }
+  openSetSec("repair");
+}
+
+function repairUndo(){
+  var list=snapList();
+  if(!list.length) return;
+  if(!confirm(t("repairUndoAsk"))) return;
+  try{ localStorage.setItem(KEY,list[0].payload); }catch(e){}
+  location.reload();
+}
+
+function repairSectionHtml(){
+  var h='<div class="authbox" style="border-top:0;margin-top:0;padding-top:0">'
+    +'<div class="authrow"><div><div class="authlabel">'+esc(t("repairAuto"))+'</div>'
+    +'<div class="authsub">'+esc(t("repairAutoHint"))+'</div></div>'
+    +'<label class="switch"><input type="checkbox" id="repAutoChk"'+(autoCheckOn()?" checked":"")+'><span></span></label></div></div>';
+  h+='<button class="btn primary block" type="button" id="repairRun" style="margin-top:14px">'+esc(t("repairRunNow"))+'</button>';
+  if(!REP_SCANNED){
+    h+='<div class="authsub" style="margin-top:12px">'+esc(t("repairNotRun"))+'</div>';
+    return h;
+  }
+  if(!REP_FIXED.length&&!REP_PENDING.length&&!REP_ERR.length){
+    h+='<div class="authsub" style="margin-top:14px">'+esc(t("repairAllGood"))+'</div>';
+  }
+  if(REP_ERR.length){
+    h+='<div class="authsub" style="margin-top:14px;color:#c0392b">'+esc(t("repairPartial").replace("{n}",String(REP_ERR.length)))+'</div>';
+  }
+  if(REP_LAST){
+    var ld=new Date(REP_LAST);
+    h+='<div class="authsub" style="margin-top:10px">'+esc(t("repairLastRun").replace("{t}",pad2(ld.getHours())+":"+pad2(ld.getMinutes())))+'</div>';
+  }
+  if(REP_FIXED.length){
+    h+='<div class="sec-h" style="margin:16px 2px 8px">'+esc(t("repSecFixed"))+'</div>'
+      +'<div class="acclist">'
+      +REP_FIXED.map(function(s){ return '<div class="accrow accitem"><span class="accname" dir="auto">'+esc(s)+'</span></div>'; }).join("")
+      +'</div>';
+  }
+  if(REP_PENDING.length){
+    h+='<div class="sec-h" style="margin:18px 2px 8px">'+esc(t("repSecPending"))+'</div>'
+      +(REP_PENDING.length>1?'<button class="btn block" type="button" id="repFixAll" style="margin:0 0 10px">'+esc(t("repFixAll"))+'</button>':'')
+      +'<div class="acclist">'
+      +REP_PENDING.map(function(it,i){
+        return '<div class="accrow accitem" style="flex-wrap:nowrap"><span class="accname" dir="auto" style="min-width:0;overflow-wrap:anywhere">'+esc(it.label)+'</span>'
+          +'<button class="chip-btn" type="button" data-repfix="'+i+'" style="flex:0 0 auto">'+esc(t("repFixOne"))+'</button></div>';
+      }).join("")
+      +'</div>';
+  }
+  if(snapList().length){
+    h+='<button class="chip-btn" type="button" data-repairundo="1" style="margin-top:16px">'+esc(t("repairUndo"))+'</button>'
+      +'<div class="authsub" style="margin-top:6px">'+esc(t("repairUndoHint"))+'</div>';
+  }
+  return h;
+}
+
+(function(){
+  var en=I18N.en, ar=I18N.ar;
+  en.repairTitle="Self-check & repair"; ar.repairTitle="فحص وإصلاح";
+  en.repairAuto="Auto-check on open"; ar.repairAuto="فحص تلقائي عند الفتح";
+  en.repairAutoHint="Runs quietly when the app opens and fixes the simple things only."; ar.repairAutoHint="بيشتغل بهدوء أول ما التطبيق يفتح ويصلّح البسيط بس.";
+  en.repairAutoOn="Auto-check is on"; ar.repairAutoOn="الفحص التلقائي شغال";
+  en.repairAutoOff="Auto-check is off"; ar.repairAutoOff="الفحص التلقائي مقفول";
+  en.repairRunNow="Run the check now"; ar.repairRunNow="افحص الآن";
+  en.repairNotRun="Press the button to check your data."; ar.repairNotRun="دوس الزرار عشان يفحص بياناتك.";
+  en.repairAllGood="Everything looks good"; ar.repairAllGood="كل حاجة سليمة";
+  en.repairFixedN="Fixed {n} things"; ar.repairFixedN="اتصلح {n} حاجة";
+  en.repSecFixed="Fixed"; ar.repSecFixed="اتصلح";
+  en.repSecPending="Needs your decision"; ar.repSecPending="محتاج قرارك";
+  en.repFixOne="Fix"; ar.repFixOne="إصلاح";
+  en.repFixAll="Fix all"; ar.repFixAll="إصلاح الكل";
+  en.repairUndo="Back to the copy before the repair"; ar.repairUndo="رجوع للنسخة اللي قبل الإصلاح";
+  en.repairUndoHint="A copy of your data before the repair is saved inside the app."; ar.repairUndoHint="النسخة اللي قبل الإصلاح محفوظة جوه التطبيق.";
+  en.repairUndoAsk="Go back to the copy before the repair?"; ar.repairUndoAsk="ترجع للنسخة اللي قبل الإصلاح؟";
+  en.repairSilentDone="Fixed {n} things on open"; ar.repairSilentDone="اتصلح {n} حاجة عند الفتح";
+  en.repKeyRestored="A damaged storage key was restored from the saved copy"; ar.repKeyRestored="مفتاح تخزين تالف اترجع من النسخة المحفوظة";
+  en.repKeysDropped="Removed {n} damaged storage keys"; ar.repKeysDropped="اتشال {n} مفتاح تخزين تالف";
+  en.repIds="Fixed {n} records without a valid ID"; ar.repIds="اتصلح {n} سجل من غير ID صالح";
+  en.repDup="Removed {n} duplicated records"; ar.repDup="اتشال {n} سجل مكرر";
+  en.repTotals="Recalculated {n} wrong totals from the lines"; ar.repTotals="اتحسب {n} إجمالي غلط من البنود من جديد";
+  en.repSettings="Filled {n} missing settings with the default"; ar.repSettings="اتكمل {n} إعداد ناقص بالافتراضي";
+  en.repOrders="Cleaned {n} deleted items from the custom order"; ar.repOrders="اتنضّف {n} عنصر متمسح من الترتيب المخصص";
+  en.repCache="Cleared {n} old caches"; ar.repCache="اتنضّف {n} كاش قديم";
+  en.repDupAsk="Two records share the same ID ({name})"; ar.repDupAsk="سجلين بنفس الـ ID ({name})";
+  en.repOrphanAsk="Invoice of {name} has {n} line(s) pointing at a deleted item"; ar.repOrphanAsk="فاتورة {name} فيها {n} بند بيشاور على صنف متمسوح";
+  en.repVisitAsk="A record of {name} points at a deleted client"; ar.repVisitAsk="سجل بتاريخ {name} بيشاور على عميل متمسوح";
+  en.repTotalAsk="The total of {name} does not match its lines"; ar.repTotalAsk="إجمالي {name} مش مطابق للبنود";
+  en.repNameAsk="A client record with no name ({name})"; ar.repNameAsk="سجل عميل من غير اسم ({name})";
+  en.repNoName="No name"; ar.repNoName="بدون اسم";
+})();
+/* ==================== SELF-CHECK & REPAIR - END ==================== */
+
 /* ============================ theme + language ============================ */
 IC.edit='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14.5 5.5l4 4"/></svg>';
 IC.gear='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.9a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>';
@@ -2337,10 +2967,21 @@ function resolveTheme(){
   try{ return (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"; }
   catch(e){ return "light"; }
 }
+var CARD_SY=[-4,-2,0,2,4,6,8], CARD_SX=[-3,-1,0,1,2,3,4], CARD_H=[-10,-5,0,6,12,18,24], CARD_RD=[-8,-4,0,4,8];
+function cardSizeLvl(){ var v=(state&&state.settings)?toNum(state.settings.cardSize):2; return Math.max(0,Math.min(6,isFinite(v)?v:2)); }
+function cardRoundLvl(){ var v=(state&&state.settings)?toNum(state.settings.cardRound):2; return Math.max(0,Math.min(4,isFinite(v)?v:2)); }
+function applyCardShape(){
+  var L=cardSizeLvl(), R=cardRoundLvl(), el=document.documentElement;
+  el.style.setProperty("--card-sy",CARD_SY[L]+"px");
+  el.style.setProperty("--card-sx",CARD_SX[L]+"px");
+  el.style.setProperty("--card-h",CARD_H[L]+"px");
+  el.style.setProperty("--card-rd",CARD_RD[R]+"px");
+}
 function applyTheme(){
   var th=resolveTheme();
   document.documentElement.setAttribute("data-theme",th);
   applyPalette();
+  try{ applyCardShape(); }catch(eCS){}
   var meta=document.querySelector('meta[name="theme-color"]');
   if(meta) meta.setAttribute("content", customActive()?customPalette()._canvasHex:(PALETTE[th]||PALETTE.light).canvas);
   var mode=state.settings.theme;
@@ -2774,6 +3415,7 @@ function syncUnitChips(force){
   }
   ALL.forEach(function(k){
     var b=box.querySelector('.uchip[data-u="'+k+'"]'); if(!b) return;
+    if(b.classList.contains("locked")) return;   /* locked by the powder form */
     var off=!!(live && !live[k]);
     if(off){
       if(force && b.classList.contains("on")) b.classList.remove("on");
@@ -2902,7 +3544,8 @@ function vacRowHtml(v){
   return '<div class="item drugcard vaccard'+(vOpen?" open":"")+'" role="button" tabindex="0" style="'+cardStyle("vac",v.id)+'" data-vac="'+v.id+'">'
     +'<div class="dtop"><div class="dthumb">'+IC.pill+'</div>'
     +'<div class="dmain"><div class="item-top"><span class="item-name">'+esc(v.name)+(v.code?'<span class="dcode">'+esc(v.code)+'</span>':'')+'</span>'
-    +'<span class="pill '+(short?"short":(low?"low":"avail"))+'">'+esc(short?t("shortage"):(low?t("stLow"):t("available")))+'</span></div>'
+    +'</div>'
+    +'<div class="dstrow"><span class="pill '+(short?"short":(low?"low":"avail"))+'">'+esc(short?t("shortage"):(low?t("stLow"):t("available")))+'</span></div>'
     +(dose?'<div class="dose"><span class="dlbl">'+esc(t("dDose"))+'</span><span dir="auto">'+esc(dose)+'</span></div>':'')
     +'<div class="dmore">'
     +'<div class="item-meta"><span class="num">'+money(v.price)+' '+esc(t("currency"))+'</span><span class="sep">·</span>'
@@ -2921,7 +3564,7 @@ function paintVaccines(){
   var vs=state.vaccines.filter(function(v){ return drugInUse(v,ui.vacCat); });
   if(ui.vacFilter==="short") vs=vs.filter(function(v){ return vacStatus(v)==="Shortage"; });
   else if(ui.vacFilter==="avail") vs=vs.filter(function(v){ return vacStatus(v)==="Available"; });
-  vs=applyOrder("vaccines",vs.sort(sortFn()));
+  vs=pinFirst("vac",applyOrder("vaccines",vs.sort(sortFn())));
   var q=String(ui.vacSearch||"").trim().toLowerCase();
   if(q) vs=vs.filter(function(v){ return String(v.name||"").toLowerCase().indexOf(q)>=0 || String(v.code||"").toLowerCase().indexOf(q)>=0; });
   var el=document.getElementById("vacList"); if(!el) return;
@@ -2967,6 +3610,11 @@ function openVacForm(v0){
     +'<div class="field"><label for="v_usage">'+esc(t("dUsage"))+'</label><textarea id="v_usage" rows="3">'+esc(v.usage||"")+'</textarea></div>'
     +(isNew?'':(function(){ try{ return lotsBoxHtml(v0); }catch(e){ return ''; } })())
     +(isNew?'':'<button class="btn danger" type="button" id="vacDelete">'+esc(t("del"))+'</button>');
+  window.__fsecNext=[
+    {id:"v_name",t:t("fsecBasics")},
+    {id:"v_form",t:t("fsecForm")},
+    {id:"v_price",t:t("fsecStock")}
+  ];
   openSheetRaw(t(isNew?"newVaccine":"editVaccine"),html,t("save"),function(){
     var nm=capFirst(String((document.getElementById("v_name")||{}).value||"").trim());
     if(!nm){ toast(t("required")); return; }
@@ -2999,11 +3647,11 @@ function openVacForm(v0){
 }
 function lpVac(id){
   var v=vaccineById(id); if(!v) return;
-  openSheetRaw(t("deleteVacQ"),'<div class="authsub" dir="auto" style="font-size:15px">'+esc(v.name)+'</div>',t("del"),function(){
-    if(!confirm(t("deleteVacQ")+" "+v.name)) return;
+  confirmSheet(t("deleteVacQ"),t("del"),function(){
+    trashAdd("vac",v);
     state.vaccines=state.vaccines.filter(function(x){ return String(x.id)!==String(id); });
     save(); closeSheet(); renderView(); toast(t("deleted"));
-  },true);
+  },String(v.name||""));
 }
 
 function pagesList(){
@@ -3088,19 +3736,25 @@ function openItemForm(pgId,itemId,cardId){
   },false);
   sheet.pgId=String(pg.id); sheet.itemId=it?String(it.id):""; sheet.cardId=String(cardId||"");
 }
-function openItemMenu(pgId,itemId,cardId){
+function openItemMenu(pgId,itemId,cardId,el){
   var pg=pageById(pgId); if(!pg) return;
   var lst2=pageItemList(pg,cardId), it=null;
   for(var lj=0;lj<lst2.length;lj++){ if(String(lst2[lj].id)===String(itemId)){ it=lst2[lj]; break; } }
   if(!it) return;
-  var html='<div class="authsub" dir="auto" style="margin:0 0 12px;font-size:16px;font-weight:750">'+esc(it.name)+'</div>'
-    +'<button class="btn block" type="button" id="pitEdit">'+esc(t("edit"))+'</button>'
-    +'<button class="btn danger block" type="button" id="pitDel" style="margin-top:10px">'+esc(t("del"))+'</button>';
-  openSheetRaw(it.name,html,t("done"),function(){ closeSheet(); },false);
-  sheet.pgId=String(pg.id); sheet.itemId=String(it.id); sheet.cardId=String(cardId||"");
+  var tgt=el||document.querySelector('[data-pitem="'+pgId+':'+(cardId||"")+':'+itemId+'"]');
+  openInlineMenu(tgt,[
+    {t:t("edit"),on:function(){ openItemForm(pg.id,it.id,cardId); }},
+    {t:t("del"),danger:true,on:function(){
+      if(!confirm(t("removeWord")+"?")) return;
+      var dl=pageItemList(pg,cardId);
+      var keep=dl.filter(function(x){ return String(x.id)!==String(it.id); });
+      if(cardId){ var cc=pageCardOf(pg,cardId); if(cc) cc.items=keep; } else pg.items=keep;
+      save(); renderView(); toast(t("deleted"));
+    }}
+  ]);
 }
 function openAddMenu(){
-  var html='<button class="btn block" type="button" id="addMenuCat">'+esc(t("newCategory"))+'</button>';
+  var html='<div class="alist"><button class="arow" type="button" id="addMenuCat">'+esc(t("newCategory"))+'</button></div>';
   openSheetRaw(t("add"),html,t("close"),function(){ closeSheet(); },false);
 }
 function openPageForm(){
@@ -3125,16 +3779,22 @@ function openCardForm(pgId,cardId){
     save(); closeSheet(); renderView(); toast(t("saved"));
   },false);
 }
-function openCardMenu(pgId,cardId){
+function openCardMenu(pgId,cardId,el){
   var pg=pageById(pgId); if(!pg) return;
   var c=null; for(var i=0;i<pg.cards.length;i++) if(String(pg.cards[i].id)===String(cardId)) c=pg.cards[i];
   if(!c) return;
-  var html='<div class="authsub" dir="auto" style="margin:0 0 12px;font-size:16px;font-weight:750">'+esc(c.name)+'</div>'
-    +'<button class="btn block" type="button" id="supAddItem">'+esc(t("addItemRow"))+'</button>'
-    +'<button class="btn block" type="button" id="supRen" style="margin-top:8px">'+esc(t("renameCard"))+'</button>'
-    +'<button class="btn danger block" type="button" id="supDel" style="margin-top:10px">'+esc(t("removeWord"))+'</button>';
-  openSheetRaw(t("supCardTitle"),html,t("done"),function(){ closeSheet(); },false);
-  sheet.pgId=String(pgId); sheet.cardId=String(cardId);
+  var tgt=(el&&el.closest&&el.closest('.pgcard'))||el||document.querySelector('.pgcard [data-pcard="'+pgId+':'+cardId+'"]');
+  openInlineMenu(tgt,[
+    {t:t("addItemRow"),on:function(){ openItemForm(pg.id,null,cardId); }},
+    {t:t("renameCard"),on:function(){ openCardForm(pg.id,cardId); }},
+    {t:t("removeWord"),danger:true,on:function(){
+      if(!confirm(t("removeWord")+"?")) return;
+      var gone=pageCardOf(pg,cardId);
+      if(gone&&gone.items&&gone.items.length){ pg.items=(pg.items||[]).concat(gone.items); }
+      pg.cards=(pg.cards||[]).filter(function(x){ return String(x.id)!==String(cardId); });
+      save(); renderView(); toast(t("deleted"));
+    }}
+  ]);
 }
 function scrollTabIntoView(){
   var go=function(){
@@ -3215,7 +3875,7 @@ function openTabRename(k){
 }
 function paintRes(){
   var list=document.getElementById("matList"); if(!list) return;
-  var rs=applyOrder("resources",(state.resources||[]).slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); }));
+  var rs=pinFirst("mat",applyOrder("resources",(state.resources||[]).slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name)); })));
   rs=rs.filter(function(r){ return String(r.catId||"")===String(ui.matCat||""); });
   list.innerHTML=rs.length?rs.map(function(r){
     var q=toNum(r.qty);
@@ -3224,14 +3884,14 @@ function paintRes(){
       +(q>0?'<span class="badge type num">'+esc(String(q))+' '+esc(r.unit||"")+'</span>':'')
       +'</div>'
       +(r.notes?'<div class="item-meta"><span>'+esc(r.notes)+'</span></div>':'')
-      +(r.photo?'<div class="dthumb" style="width:44px;height:44px;margin-top:8px"><img src="'+r.photo+'" alt=""></div>':'')
+      +(r.photo?'<div class="dthumb" data-mphoto="'+esc(String(r.id))+'" role="button" tabindex="0" style="width:44px;height:44px;margin-top:8px"><img src="'+r.photo+'" alt=""></div>':'')
       +'</button>';
   }).join(""):'<div class="empty">'+esc(t("resEmpty"))+'</div>';
   list.onclick=function(e){
     var tg=e.target, b=(tg&&tg.closest)?tg.closest("[data-mat]"):null;
     if(!b) return;
     e.preventDefault(); e.stopPropagation();
-    openMatForm(b.getAttribute("data-mat"));
+    openCardPeek("mat",b.getAttribute("data-mat"));
   };
 }
 function sizeDefaultFor(unit){
@@ -3252,7 +3912,7 @@ function paintMatCats(){
   for(var i=0;i<cards.length;i++)(function(el){
     var tid=null, held=false;
     var stop=function(){ if(tid){ clearTimeout(tid); tid=null; } };
-    el.addEventListener("pointerdown",function(){ held=false; stop(); tid=setTimeout(function(){ held=true; openMatCatMenu(el.getAttribute("data-matcat")); },550); });
+    el.addEventListener("pointerdown",function(){ held=false; stop(); tid=setTimeout(function(){ held=true; openMatCatMenu(el.getAttribute("data-matcat"),el); },550); });
     el.addEventListener("pointerup",stop); el.addEventListener("pointercancel",stop); el.addEventListener("pointerleave",stop);
     el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
     el.addEventListener("click",function(e){
@@ -3265,8 +3925,8 @@ function paintMatCats(){
 function askAddHere(cbCard,cbItem){
   var canCard=matCatDepth(ui.matCat||"")<3;
   var html='<div class="authsub" style="margin:0 0 12px">'+esc(t("matAddAsk"))+'</div>'
-    +(canCard?'<button class="btn block" type="button" id="ahCard">'+esc(t("matAddCard"))+'</button>':'')
-    +'<button class="btn block" type="button" id="ahItem" style="margin-top:10px">'+esc(t("matAddItem"))+'</button>';
+    +'<div class="alist">'+(canCard?'<button class="arow" type="button" id="ahCard">'+esc(t("matAddCard"))+'</button>':'')
+    +'<button class="arow" type="button" id="ahItem">'+esc(t("matAddItem"))+'</button></div>';
   openSheetRaw(t("add"),html,t("close"),function(){ closeSheet(); },false);
   var a=document.getElementById("ahCard"), b=document.getElementById("ahItem");
   if(a) a.onclick=function(){ closeSheet(); cbCard(); };
@@ -3286,22 +3946,20 @@ function matCatTree(id){
 function askMatCat(catId,then){
   var mc=matCatById(catId); if(!mc){ then(""); return; }
   var html='<div class="authsub" style="margin:0 0 12px">'+esc(t("matCatAsk"))+'</div>'
-    +'<button class="btn block" type="button" id="mcInside">'+esc(t("matCatInside",{n:mc.name}))+'</button>'
-    +'<button class="btn block" type="button" id="mcNormal" style="margin-top:10px">'+esc(t("matCatNormal"))+'</button>';
+    +'<div class="alist"><button class="arow" type="button" id="mcInside">'+esc(t("matCatInside",{n:mc.name}))+'</button>'
+    +'<button class="arow" type="button" id="mcNormal">'+esc(t("matCatNormal"))+'</button></div>';
   openSheetRaw(t("resAdd"),html,t("close"),function(){ closeSheet(); },false);
   var a=document.getElementById("mcInside"), b=document.getElementById("mcNormal");
   if(a) a.onclick=function(){ closeSheet(); then(String(mc.id)); };
   if(b) b.onclick=function(){ closeSheet(); then(""); };
 }
-function openMatCatMenu(id){
+function openMatCatMenu(id,el){
   var mc=matCatById(id); if(!mc) return;
-  var html='<div class="authsub" style="margin:0 0 12px" dir="auto">'+esc(mc.name)+'</div>'
-    +'<button class="btn block" type="button" id="mcEdit">'+esc(t("edit"))+'</button>'
-    +'<button class="btn block danger" type="button" id="mcDel" style="margin-top:10px">'+esc(t("del"))+'</button>';
-  openSheetRaw(t("matCat"),html,t("close"),function(){ closeSheet(); },false);
-  var a=document.getElementById("mcEdit"), b=document.getElementById("mcDel");
-  if(a) a.onclick=function(){ closeSheet(); openMatCatForm(mc); };
-  if(b) b.onclick=function(){ closeSheet(); delMatCat(mc); };
+  var tgt=el||document.querySelector('[data-matcat="'+id+'"]');
+  openInlineMenu(tgt,[
+    {t:t("edit"),on:function(){ openMatCatForm(mc); }},
+    {t:t("del"),danger:true,on:function(){ delMatCat(mc); }}
+  ]);
 }
 function openMatCatForm(mc,mcParent){
   var html='<div class="field"><label for="mcName">'+esc(t("matCatName"))+'</label><input id="mcName" type="text" dir="auto" autocomplete="off" value="'+esc(mc?mc.name:"")+'"></div>';
@@ -3409,6 +4067,7 @@ function openMatForm(id,presetCat){
   var rd=document.getElementById("matDelete");
   if(rd) rd.onclick=function(){
     if(!confirm(t("resDeleteQ"))) return;
+    trashAdd("res",r);
     state.resources=(state.resources||[]).filter(function(x){ return String(x.id)!==String(r.id); });
     save(); closeSheet(); go("drugs"); toast(t("deleted"));
   };
@@ -3462,15 +4121,19 @@ function shellDrugs(){
       +'<h2 class="cattitle">'+esc(title)+'</h2>'
       +(catById(cat)?'<button class="chip-btn" type="button" id="catEdit" style="margin-inline-start:auto">'+esc(t("edit"))+'</button>':'')
       +'</div>'
-      +'<div class="subbar"><input id="dq" class="search" type="search" autocomplete="off" placeholder="'+esc(t("dSearch"))+'" value="'+esc(ui.drugSearch||"")+'">'
-      +'<button class="chip-btn sqbtn" type="button" id="colsBtn2" data-cols="'+(drugCols()===1?"1":(drugCols()==="auto"?"auto":"2"))+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(drugCols()===1?"onePerRow":(drugCols()==="auto"?"autoLayout":"twoPerRow")))+'">'+(drugCols()===1?IC.cols1:(drugCols()==="auto"?IC.colsAuto:IC.cols2))+'</button>'+ordBtnHtml("ordBtnDrugs","drugs")+'</div>'
-      +'<div class="modeseg" style="margin:0 0 12px">'
+      +'<div class="subbar"><div class="sbar"><input id="dq" class="search slim" type="search" autocomplete="off" enterkeyhint="search" style="min-width:0;min-height:40px;height:40px;padding:0 14px;padding-inline-end:42px;font-size:15px;border-radius:13px" placeholder="'+esc(t("dSearch"))+'" value="'+esc(ui.drugSearch||"")+'">'
+      +'<button class="sgo" type="button" id="dqGo" aria-label="'+esc(t("search"))+'" title="'+esc(t("search"))+'">'+IC.search+'</button></div></div>'
+      +'<div class="dtoprow" style="display:flex;align-items:center;gap:6px;margin:0 0 10px">'
+      +'<div class="modeseg" style="margin:0;flex:1 1 auto;min-width:0;padding:2px">'
       +[["all",t("filterAll")],["short",t("shortage")],["avail",t("filterAvail")]].map(function(p){
-          return '<button class="mbtn'+((ui.drugFilter||"all")===p[0]?" on":"")+'" type="button" data-dfchip="'+p[0]+'">'+esc(p[1])+'</button>';
+          return '<button class="mbtn'+((ui.drugFilter||"all")===p[0]?" on":"")+'" type="button" data-dfchip="'+p[0]+'" style="flex:1 1 0;min-width:0;padding:9px 6px;font-size:13.5px;line-height:1.2;white-space:nowrap;text-align:center">'+esc(p[1])+'</button>';
         }).join("")+'</div>'
-      +'<button class="btn addmore" type="button" id="catAdd" style="margin:0 0 10px">'+esc(t("addDrug"))+'</button>'
-      +'<button class="btn" type="button" data-ai="dose" data-drugname="" data-dosetext="" style="margin:0 0 12px">'+esc(t("aiDoseBtn"))+'</button>'
-      +'<div class="list '+(drugCols()===1?"grid1":"grid2")+(drugCols()==="auto"?" auto2":"")+'" id="drugList"></div>';
+      +'<button class="chip-btn sqbtn" type="button" id="catAdd" aria-label="'+esc(t("addDrug"))+'" style="width:38px;min-width:38px;font-size:21px;font-weight:700;line-height:1">+</button>'
+      +'<button class="chip-btn sqbtn" type="button" id="colsBtn2" data-cols="'+(drugCols()===1?"1":(drugCols()==="auto"?"auto":"2"))+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(drugCols()===1?"onePerRow":(drugCols()==="auto"?"autoLayout":"twoPerRow")))+'" style="width:38px;min-width:38px">'+(drugCols()===1?IC.cols1:(drugCols()==="auto"?IC.colsAuto:IC.cols2))+'</button>'
+      +'<span class="ordsm" style="display:inline-flex;flex:0 0 auto">'+ordBtnHtml("ordBtnDrugs","drugs")+'</span>'
+      +'</div>'
+      +(ui.drugSelOn?dselBarHtml():'')
+      +'<div class="list '+(drugCols()===1?"grid1":"grid2")+(drugCols()==="auto"?" auto2":"")+(ui.drugSelOn?" dselmode":"")+'" id="drugList"></div>';
   }
   var order=catOrderList(), counts={};
   for(var i=0;i<state.drugs.length;i++){ var us=drugUses(state.drugs[i]); for(var j=0;j<us.length;j++) counts[us[j]]=(counts[us[j]]||0)+1; }
@@ -3564,7 +4227,7 @@ function paint(){
   if(ui.view==="patients"){
     var list=document.getElementById("list");
     if(!list) return;
-    var ps=applyOrder("clients",visiblePatients());
+    var ps=pinFirst("client",applyOrder("clients",visiblePatients()));
     if(ps.length){
       list.innerHTML=ps.map(patientRow).join("");
     }
@@ -3657,7 +4320,7 @@ function paint(){
     return;
   }
   if(ui.view==="res"){
-    var rs=state.reservations.slice().sort(sortFn());
+    var rs=pinFirst("res",state.reservations.slice().sort(sortFn()));
     var st=document.getElementById("resStats");
     var dep=0, notrec=0;
     for(var k2=0;k2<rs.length;k2++){ dep+=toNum(rs[k2].deposit); if(String(rs[k2].received).toLowerCase()!=="yes") notrec++; }
@@ -3665,7 +4328,7 @@ function paint(){
     var rl=document.getElementById("matList");
     rl.innerHTML=rs.length?rs.map(function(r){
       var rec=String(r.received).toLowerCase()==="yes";
-      return '<button class="item" type="button" data-mat="'+r.id+'">'
+      return '<button class="item" type="button" data-mat="'+r.id+'" data-res="'+r.id+'">'
         +'<div class="item-top"><span class="item-name">'+esc(r.name)+'</span>'+(r.kind?'<span class="badge type">'+esc(kindLabel(r.kind))+'</span>':'')+'</div>'
         +'<div class="item-meta"><span class="num">'+esc(t("rQty"))+' '+r.qty+'</span><span class="sep">·</span>'
         +(breedText(r)?'<span>'+esc(breedText(r))+'</span><span class="sep">·</span>':'')
@@ -3700,20 +4363,22 @@ function paint(){
     var ds=state.drugs.filter(function(d){ return drugInUse(d,ui.drugCat); });
     if(ui.drugFilter==="short") ds=ds.filter(function(d){ var st=drugShownStatus(d); return st==="Shortage"||st==="Expired"; });
     else if(ui.drugFilter==="avail") ds=ds.filter(function(d){ var st=drugShownStatus(d); return st!=="Shortage"&&st!=="Expired"; });
-    ds=applyOrder("drugs",ds.sort(sortFn()));
+    ds=pinFirst("drug",applyOrder("drugs",ds.sort(sortFn())));
     var q=String(ui.drugSearch||"").trim().toLowerCase();
     if(q){ ds=ds.filter(function(d){ return String(d.drug||"").toLowerCase().indexOf(q)>=0 || String(d.code||"").toLowerCase().indexOf(q)>=0; }); }
     var dl=document.getElementById("drugList");
     if(!dl) return;
-    dl.innerHTML=ds.length?ds.map(function(d){
+    var cardHtml=ds.map(function(d){
       var dose=String(d.dose||"").trim(), usage=String(d.usage||"").trim();
       var dOpen=!!(ui.drugOpen&&ui.drugOpen[String(d.id)]);
-      return '<div class="item drugcard'+(dOpen?" open":"")+'" role="button" tabindex="0" style="'+cardStyle("drug",d.id)+'" data-drug="'+d.id+'">'
-        +'<div class="dtop"><div class="dthumb"'+(d.photo?' data-dphoto="'+esc(String(d.id))+'" role="button" tabindex="0"':'')+'>'+(d.photo?'<img src="'+d.photo+'" alt="">':IC.pill)+'</div>'
-        +'<div class="dmain"><div class="item-top"><span class="item-name">'+esc(d.drug)+(d.code?'<span class="dcode">'+esc(d.code)+'</span>':'')+'</span>'
-        +drugPill(d)+'<span class="badge">'+esc(t("dStock"))+' '+esc(String(toNum(d.qty)))+'</span>'
+      var showPhoto=!!d.photo&&!ui.drugSelOn;
+      var dSelOn=!!(ui.drugSelOn&&drugSelIds().indexOf(String(d.id))>=0);
+      return '<div class="item drugcard'+(dOpen?" open":"")+(dSelOn?" sel":"")+'" role="button" tabindex="0" style="'+cardStyle("drug",d.id)+'" data-drug="'+d.id+'">'
+        +'<div class="dtop">'+(ui.drugSelOn?'<span class="dselbox'+(dSelOn?" on":"")+'" aria-hidden="true"></span>':'')+'<div class="dthumb"'+(showPhoto?' data-dphoto="'+esc(String(d.id))+'" role="button" tabindex="0"':'')+'>'+(showPhoto?'<img src="'+d.photo+'" alt="">':IC.pill)+'</div>'
+        +'<div class="dmain"><div class="item-top">'+(isPinned("drug",d.id)?'<span class="pinmark" role="img" aria-label="'+esc(t("cmPin"))+'">'+IC.pin+'</span>':'')+'<span class="item-name">'+esc(d.drug)+(d.code?'<span class="dcode">'+esc(d.code)+'</span>':'')+'</span>'
         +(d.review?'<span class="badge type">'+esc(t(d.review==="good"?"rvGood":(d.review==="bad"?"rvBad":"rvOther")))+'</span>':'')
         +'</div>'
+        +'<div class="dstrow">'+drugPill(d)+'<span class="badge">'+esc(t("dStock"))+' '+esc(String(toNum(d.qty)))+'</span></div>'
         +(dose?'<div class="dose"><span class="dlbl">'+esc(t("dDose"))+'</span><span dir="auto">'+esc(dose)+'</span></div>':'')
         +'<div class="dmore">'
         +(usage?'<div class="usage" dir="auto">'+esc(usage)+'</div>':'')
@@ -3731,7 +4396,16 @@ function paint(){
         +'<div class="dchevrow"><span class="dchev" role="button" tabindex="0" data-dmore="'+esc(String(d.id))+'" aria-expanded="'+(dOpen?"true":"false")+'" aria-label="'+esc(t(dOpen?"showLess":"showMore"))+'">'
         +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>'
         +'</div></div></div>';
-    }).join(""):'<div class="empty">'+esc(t("emptyDrugs"))+'</div>';
+    });
+    if(ui.drugSelOn){
+      var on=[], off=[];
+      for(var ci0=0;ci0<ds.length;ci0++){
+        if(drugSelIds().indexOf(String(ds[ci0].id))>=0) on.push(cardHtml[ci0]); else off.push(cardHtml[ci0]);
+      }
+      dl.innerHTML=cardHtml.join("")||('<div class="empty">'+esc(t("emptyDrugs"))+'</div>');
+    } else {
+      dl.innerHTML=cardHtml.join("")||('<div class="empty">'+esc(t("emptyDrugs"))+'</div>');
+    }
     return;
   }
   if(ui.view==="backup"){
@@ -4656,7 +5330,9 @@ function openReturnSheet(ix){
       if(g.returnedLines.indexOf(sel[k])<0) g.returnedLines.push(sel[k]);
     }
     g.returned = (g.returnedLines.length>=g.lines.length);
-    save(); closeSheet(); renderView(); toast(t("saved"));
+    save(); toast(t("saved"));
+    if(ui.setSec==="invoices"){ openSetSec("invoices"); }
+    else { closeSheet(); renderView(); }
   });
 }
 function saleForDrug(d){
@@ -4708,13 +5384,14 @@ function openSaleForm(s,pre){
     try{ trRun(isNew?state.sales[state.sales.length-1]:it,["name"]); }catch(e){}
   }, isNew?null:function(){
     if(!confirm(t("confirmDeleteItem"))) return;
+    trashAdd("sale",it);
     state.sales=state.sales.filter(function(x){ return String(x.id)!==String(it.id); });
     save(); closeSheet(); renderView(); toast(t("deleted"));
   });
   var box=document.createElement("div");
-  box.className="bcbox";
-  box.innerHTML='<div class="bclabel">'+esc(t("barcode"))+'</div><div class="bcwrap">'+barcodeSvg(it.code,44,12)+'</div>'
-    +'<div class="bctext" style="margin-top:8px">'+esc(it.code)+'</div><div class="bhint">'+esc(t("barcodeHint"))+'</div>';
+  box.className="bcbox bcmini";
+  box.innerHTML='<div class="bclabel">'+esc(t("barcode"))+'</div><div class="bcwrap">'+barcodeSvg(it.code,26,8)+'</div>'
+    +'<div class="bctext">'+esc(it.code)+'</div><div class="bhint">'+esc(t("barcodeHint"))+'</div>';
   document.getElementById("fields").appendChild(box);
   if(!isNew){
     var lb=document.createElement("div");
@@ -5018,6 +5695,11 @@ function openAcctSwitch(){
 function renderView(){
   if(!isAdmin() && ui.view!=="sales") ui.view="sales";
   var main=document.getElementById("main");
+  var _ae=document.activeElement, _aid="", _asel=null;
+  if(_ae&&_ae!==document.body&&main&&main.contains&&main.contains(_ae)&&_ae.id){
+    _aid=_ae.id;
+    try{ if(_ae.selectionStart!=null) _asel=[_ae.selectionStart,_ae.selectionEnd]; }catch(eA){}
+  }
   var onProfile=ui.view==="profile";
   document.getElementById("tabbar").hidden=onProfile;
   document.body.style.paddingBottom=onProfile?"calc(124px + env(safe-area-inset-bottom))":"";
@@ -5036,10 +5718,51 @@ function renderView(){
   paintTabs();
   try{ if(ui.view==="rations") paintRations(); }catch(eR){}
   try{ if(ui.view==="pm") setTimeout(function(){ try{ pmRefreshPill(); }catch(e){} },30); }catch(e){}
+  try{ spanCards(); }catch(eS){}
   try{ scrollTabIntoView(); }catch(e){}
   try{ window.scrollTo(0,0); }catch(e){}
+  if(_aid){
+    var _ne=document.getElementById(_aid);
+    if(_ne&&_ne.focus&&_ne!==document.activeElement){
+      try{ _ne.focus({preventScroll:true}); if(_asel&&_ne.setSelectionRange) _ne.setSelectionRange(_asel[0],_asel[1]); }catch(eF){}
+    }
+  }
+}
+function spanCards(){
+  var lists=document.querySelectorAll(".grid2");
+  for(var i=0;i<lists.length;i++){
+    var L=lists[i], kids=L.children, n=kids.length, j;
+    if(!n) continue;
+    for(j=0;j<n;j++){ if(kids[j].classList&&kids[j].classList.contains("spanrow")) kids[j].classList.remove("spanrow"); }
+    if(L.classList.contains("auto2")){
+      /* 2 / full / 2 / full ... , and never end on a card sitting alone */
+      var fulls=[], t=2;
+      while(t<n){ fulls.push(t); t+=3; }
+      if(fulls.length&&(n-1-fulls[fulls.length-1])===1) fulls.pop();
+      for(j=0;j<fulls.length;j++){ if(kids[fulls[j]]&&kids[fulls[j]].classList) kids[fulls[j]].classList.add("spanrow"); }
+      continue;
+    }
+    if(n%2===1){
+      var k=2*Math.round((n-1)/4);
+      if(k>n-1) k=n-1;
+      if(kids[k]&&kids[k].classList) kids[k].classList.add("spanrow");
+    }
+  }
+}
+function resetTab(v){
+  v=String(v||"");
+  if(v==="drugs"){
+    ui.drugCat=null; ui.vacCat=null;
+    ui.drugSearch=""; ui.vacSearch="";
+    ui.drugFilter="all"; ui.vacFilter="all";
+    ui.drugSelOn=false; ui.drugSel=[]; ui.drugOpen={};
+  } else if(v==="pm"){
+    ui.pmGroup=""; ui.pmSel={}; ui.pmMode=false; ui.pmSearch="";
+  }
+  go(v);
 }
 function go(view,pid){
+  if(ui.drugSelOn&&String(view)!=="drugs"){ ui.drugSelOn=false; ui.drugSel=[]; }
   ui.view=view;
   if(pid!==undefined) ui.patientId=pid;
   renderView();
@@ -5496,23 +6219,583 @@ function navBack(){
   }
   return false;
 }
-function openSheetRaw(title,html,btnLabel,onConfirm,danger){
+function fsecBuild(secs){
+  var box=document.getElementById("fields"); if(!box||!secs||!secs.length) return;
+  var kids=Array.prototype.slice.call(box.children);
+  var starts={}, i, k;
+  for(i=0;i<secs.length;i++) starts[String(secs[i].id)]=i;
+  var body=null;
+  for(k=0;k<kids.length;k++){
+    var el=kids[k], hit=-1, sid;
+    for(sid in starts){
+      if(el.id===sid||(el.querySelector&&el.querySelector("#"+sid))){ hit=starts[sid]; break; }
+    }
+    if(hit>=0){
+      var wrap=document.createElement("div");
+      wrap.className="fsec";
+      var head=document.createElement("button");
+      head.type="button"; head.className="fsech"; head.setAttribute("data-fsec",String(hit));
+      head.innerHTML='<span dir="auto">'+esc(secs[hit].t)+'</span><span class="fsechv">\u25BE</span>';
+      body=document.createElement("div"); body.className="fsecb"+(secs[hit].cols===3?" c3":"")+(secs[hit].cols==="eq3"?" eq3":"");
+      wrap.appendChild(head); wrap.appendChild(body);
+      box.appendChild(wrap);
+    }
+    if(body) body.appendChild(el);
+  }
+  var shorts=["d_factor","d_status","d_code","contBlock","d_date","d_pers","d_perb","d_prod","d_exp","v_code","v_factor","v_cc","v_batch","v_price","v_qty"];
+  for(var si=0;si<shorts.length;si++){
+    var fEl=document.getElementById(shorts[si]);
+    if(!fEl) continue;
+    var fWrap=(fEl.closest?fEl.closest(".field"):null);
+    if(fWrap&&fWrap.classList) fWrap.classList.add("fshort");
+  }
+  var all=box.querySelectorAll(".fsec");
+  for(var j=0;j<all.length;j++){ if(j===0) all[j].classList.remove("closed"); else all[j].classList.add("closed"); }
+}
+function openSheetRaw(title,html,btnLabel,onConfirm,danger,mini){
   sheetBookStart();
   sheet={fields:[],onSave:function(){ onConfirm(); }};
   document.getElementById("sheetTitle").textContent=title;
   var hx=document.getElementById("sheetHeadExtra"); if(hx) hx.innerHTML="";
   var cb0=document.getElementById("copyBlock"); if(cb0&&cb0.parentNode) cb0.parentNode.removeChild(cb0);
   document.getElementById("fields").innerHTML=html;
+  var _fsd=window.__fsecNext; window.__fsecNext=null;
+  if(_fsd&&_fsd.length){ try{ fsecBuild(_fsd); }catch(e){} }
   var del=document.getElementById("btnDelete");
   del.hidden=true; del.onclick=null;
   var sv=document.getElementById("btnSave");
   sv.textContent=btnLabel; sv.className="btn "+(danger?"danger":"primary"); sv.style.flex="1 1 auto";
+  var foot=sv?sv.parentNode:null; if(foot) foot.hidden=!!mini;
+  var shEl=document.getElementById("sheet");
+  if(shEl&&shEl.classList){ if(mini) shEl.classList.add("mini"); else shEl.classList.remove("mini"); }
   document.getElementById("toast").hidden=true;
   document.getElementById("sheet").hidden=false;
   document.body.style.overflow="hidden";
   if(ui.nextKind==="set"){ ui.nextKind=null; ui.cur={kind:"set",sec:String(ui.setSec||"")}; }
-  else { ui.nextKind=null; ui.cur={kind:"other",re:function(){ openSheetRaw(title,html,btnLabel,onConfirm,danger); }}; }
+  else { ui.nextKind=null; ui.cur={kind:"other",re:function(){ openSheetRaw(title,html,btnLabel,onConfirm,danger,mini); }}; }
 }
+/* small compact confirm: short title + red action + cancel, centred, never cut */
+function confirmSheet(title,okLabel,onYes,note){
+  var h='<div class="alist">'
+    +'<button class="arow danger" type="button" id="cfmYes">'+esc(okLabel||t("del"))+'</button>'
+    +'<button class="arow" type="button" id="cfmNo">'+esc(t("cancel"))+'</button>'
+    +'</div>';
+  openSheetRaw("",h,t("del"),function(){ closeSheet(); },false,true);
+  var y=document.getElementById("cfmYes"), n=document.getElementById("cfmNo");
+  if(y) y.onclick=function(){ closeSheet(); onYes(); };
+  if(n) n.onclick=function(){ closeSheet(); };
+}
+
+/* ---------- trash: deleted records wait here before they are gone ---------- */
+var TRASH_DAYS=30;
+var TRASH_KIND_KEYS={drug:"trashKdrug",vac:"trashKvac",protocol:"trashKproto",patient:"trashKpatient",visit:"trashKvisit",book:"trashKbook",sale:"trashKsale",inv:"trashKsale",res:"trashKres",mat:"trashKmat",ration:"trashKration",photo:"trashKphoto",note:"trashKnote"};
+function trashArr(){ if(!Array.isArray(state.trash)) state.trash=[]; return state.trash; }
+function trashKindLabel(k){ return t(TRASH_KIND_KEYS[String(k||"drug")]||"trashKdrug"); }
+function trashLabel(kind,rec,label){
+  if(label) return String(label).trim();
+  if(!rec) return "\u2014";
+  var k=String(kind||"drug"), v="";
+  if(k==="drug") v=rec.drug;
+  else if(k==="visit") v=[String(rec.druge||"").trim(),String(rec.date||"").trim()].filter(function(x){ return x; }).join(" \u00b7 ");
+  else if(k==="photo") v=rec.name||rec.group;
+  else if(k==="note") v=rec.text;
+  else v=rec.name||rec.drug||rec.title||"";
+  v=String(v||"").trim();
+  if(!v) return "\u2014";
+  return v.length>52?v.slice(0,52)+"\u2026":v;
+}
+function trashAdd(kind,rec,ctx,label){
+  if(!rec) return;
+  var a=trashArr();
+  a.unshift({id:String(rec.id||uid()),at:Date.now(),kind:String(kind||"drug"),label:trashLabel(kind,rec,label),ctx:(ctx&&typeof ctx==="object")?ctx:null,rec:rec});
+  state.trash=a;
+}
+function trashDaysLeft(it){
+  return Math.max(0,Math.ceil((toNum(it&&it.at)+TRASH_DAYS*86400000-Date.now())/86400000));
+}
+function trashKillBlob(it){
+  try{ if(it&&String(it.kind)==="photo"&&it.id&&typeof pmDelId==="function") pmDelId(String(it.id)); }catch(e){}
+}
+function trashPurge(){
+  var a=trashArr(), cut=Date.now()-TRASH_DAYS*86400000, out=[], i;
+  for(i=0;i<a.length;i++){ if(a[i]&&toNum(a[i].at)>=cut) out.push(a[i]); else trashKillBlob(a[i]); }
+  if(out.length!==a.length){ state.trash=out; try{ save(); }catch(eT){} }
+  return out;
+}
+function trashSheetHtml(){
+  var a=trashPurge();
+  if(!a.length) return '<div class="authsub">'+esc(t("trashEmpty"))+'</div>';
+  var h='<div class="authsub" style="margin:0 0 2px">'+esc(t("trashHint",{n:TRASH_DAYS}))+'</div>';
+  h+=a.map(function(it){
+    return '<div class="trow"><div class="tmain"><span class="tchip">'+esc(trashKindLabel(it.kind))+'</span>'
+      +'<span class="tname" dir="auto">'+esc(trashLabel(it.kind,it.rec,it.label))+'</span></div>'
+      +'<div class="tside"><span class="tdays">'+esc(t("trashDays",{n:trashDaysLeft(it)}))+'</span>'
+      +'<button class="chip-btn" type="button" style="min-height:30px;padding:0 11px;font-size:12px" data-trashrestore="'+esc(String(it.id))+'">'+esc(t("trashRestore"))+'</button>'
+      +'</div></div>';
+  }).join("");
+  h+='<button class="btn block" type="button" id="trashEmptyBtn" style="margin-top:14px;color:var(--unpaid-ink)">'+esc(t("trashEmptyBtn"))+'</button>';
+  return h;
+}
+function trashPutBack(arr,rec){
+  if(!Array.isArray(arr)||!rec) return;
+  for(var i=0;i<arr.length;i++) if(String(arr[i].id)===String(rec.id)) return;
+  arr.push(rec);
+}
+function trashRestore(id){
+  var a=trashArr(), hit=null, i;
+  for(i=0;i<a.length;i++) if(String(a[i].id)===String(id)){ hit=a[i]; break; }
+  if(!hit) return;
+  var rec=hit.rec||{}, k=String(hit.kind||"drug"), ctx=hit.ctx||{};
+  if(rec&&rec.id){
+    if(k==="vac"){ if(!Array.isArray(state.vaccines)) state.vaccines=[]; trashPutBack(state.vaccines,rec); }
+    else if(k==="protocol"){ if(!Array.isArray(state.protocols)) state.protocols=[]; trashPutBack(state.protocols,rec); }
+    else if(k==="patient"){
+      if(!Array.isArray(state.patients)) state.patients=[];
+      if(!Array.isArray(state.visits)) state.visits=[];
+      trashPutBack(state.patients,rec);
+      if(Array.isArray(ctx.visits)) ctx.visits.forEach(function(vv){ trashPutBack(state.visits,vv); });
+    }
+    else if(k==="visit"){ if(!Array.isArray(state.visits)) state.visits=[]; trashPutBack(state.visits,rec); }
+    else if(k==="book"){ if(!Array.isArray(state.reservations)) state.reservations=[]; trashPutBack(state.reservations,rec); }
+    else if(k==="sale"){ if(!Array.isArray(state.sales)) state.sales=[]; trashPutBack(state.sales,rec); }
+    else if(k==="inv"){
+      if(!Array.isArray(state.log)) state.log=[];
+      var dup=false;
+      for(i=0;i<state.log.length;i++) if(String(state.log[i].id)===String(rec.id)){ dup=true; break; }
+      if(!dup){ var at=toNum(ctx.idx); if(!isFinite(at)||at<0||at>state.log.length) at=state.log.length; state.log.splice(at,0,rec); }
+    }
+    else if(k==="res"){ if(!Array.isArray(state.resources)) state.resources=[]; trashPutBack(state.resources,rec); }
+    else if(k==="mat"){ if(!Array.isArray(state.materials)) state.materials=[]; trashPutBack(state.materials,rec); }
+    else if(k==="ration"){ if(!Array.isArray(state.rations)) state.rations=[]; trashPutBack(state.rations,rec); }
+    else if(k==="photo"){ state.pm=state.pm||{}; if(!Array.isArray(state.pm.photos)) state.pm.photos=[]; trashPutBack(state.pm.photos,rec); try{ delete pmCache[String(rec.id)]; }catch(e){} }
+    else if(k==="note"){ if(!Array.isArray(state.aiNotes)) state.aiNotes=[]; trashPutBack(state.aiNotes,rec); }
+    else { if(!Array.isArray(state.drugs)) state.drugs=[]; trashPutBack(state.drugs,rec); }
+  }
+  state.trash=a.filter(function(x){ return String(x.id)!==String(id); });
+  save(); toast(t("trashRestored"));
+  if(ui.setSec==="trash") openSetSec("trash"); else renderView();
+}
+function trashEmptyNow(){
+  trashArr().forEach(trashKillBlob);
+  state.trash=[]; save(); toast(t("trashEmptied"));
+  if(ui.setSec==="trash") openSetSec("trash");
+}
+/* ---------- saved invoices archive (Settings) ---------- */
+function invoiceList(){
+  return (state.log||[]).slice().sort(function(a,b){ return (Date.parse(b&&b.date)||0)-(Date.parse(a&&a.date)||0); });
+}
+function invoicesSheetHtml(){
+  var lg=invoiceList();
+  if(!lg.length) return '<div class="authsub">'+esc(t("invEmpty"))+'</div>';
+  var h='<div class="catbar" style="gap:8px;margin:0 0 10px">'+colsBtnHtml("colsBtnInvAll","invColsAll",1)+'</div>';
+  h+='<div class="list invlist '+colsCls("invColsAll",1)+'">'+lg.map(function(g){
+    var nm=String(g.owner||"").trim()||"\u2014";
+    var meta=fmtDate(g.date)+(g.lines&&g.lines.length?(" \u00b7 "+g.lines.length+" "+t(g.lines.length===1?"line1":"lines")):"")+(g.returned?(" \u00b7 "+t("returned")):"");
+    var gid=esc(String(g.id||""));
+    return '<div class="swrow">'
+      +'<button class="swdel l" type="button" data-invdel="'+gid+'" aria-label="'+esc(t("del"))+'">'+IC.trash+'</button>'
+      +'<button class="swdel r" type="button" data-invdel="'+gid+'" aria-label="'+esc(t("del"))+'">'+IC.trash+'</button>'
+      +'<button class="item" type="button" data-invopen="'+gid+'">'
+      +'<div class="item-top"><span class="item-name" dir="auto">'+esc(nm)+'</span>'
+      +'<span class="badge type num">'+esc(money(g.total)+" "+t("currency"))+'</span></div>'
+      +'<div class="item-meta"><span dir="auto">'+esc(meta)+'</span></div></button></div>';
+  }).join("")+'</div>';
+  return h;
+}
+function openReturnSheetById(id){
+  var lg=state.log||[];
+  for(var i=0;i<lg.length;i++) if(String(lg[i].id||"")===String(id)){ openReturnSheet(i); return; }
+}
+function openInvSheet(id){
+  var g=null, lg=state.log||[];
+  for(var i=0;i<lg.length;i++) if(String(lg[i].id||"")===String(id)){ g=lg[i]; break; }
+  if(!g) return;
+  var canRet=!g.returned && !(Array.isArray(g.returnedLines)&&g.returnedLines.length>=(g.lines||[]).length);
+  var html='<button class="btn ghost block invback" type="button" data-invback="1" style="justify-content:flex-start;gap:8px;margin-bottom:10px;min-height:38px">'
+    +'<span class="ar" aria-hidden="true" style="font-size:16px">&#8592;</span><span>'+esc(t("back"))+'</span></button>'
+    +'<div class="rcprev">'+receiptHtml(g.lines||[],g.total,fmtDate(g.date),{owner:g.owner,subtotal:g.subtotal,discount:g.discount,discKind:g.discKind,discValue:toNum(g.discValue)})+'</div>'
+    +(g.returned?'<div class="authsub" style="margin-top:10px;text-align:center">'+esc(t("returned"))+'</div>':'')
+    +(canRet?'<button class="btn block" type="button" data-invret="'+esc(String(g.id))+'" style="margin-top:12px">'+esc(t("retStock"))+'</button>':'');
+  ui.setSec="invoices"; ui.nextKind="set";
+  openSheetRaw(t("invTitle"),html,t("close"),function(){ closeSheet(); },false);
+}
+function invDelete(id){
+  var lg=state.log||[], hit=null, ix=-1, i;
+  for(i=0;i<lg.length;i++) if(String(lg[i].id||"")===String(id)){ hit=lg[i]; ix=i; break; }
+  if(!hit) return;
+  if(!confirm(t("confirmDeleteInv"))) return;
+  trashAdd("inv",hit,{idx:ix},(String(hit.owner||"").trim()||"\u2014")+" \u00b7 "+money(hit.total)+" "+t("currency"));
+  state.log=lg.filter(function(x){ return String(x.id)!==String(id); });
+  save(); toast(t("deleted"));
+  if(ui.setSec==="invoices") openSetSec("invoices"); else renderView();
+}
+document.addEventListener("contextmenu",function(e){
+  var el=e.target;
+  if(!el||!el.closest) return;
+  var card=el.closest("[data-invopen]");
+  if(!card) return;
+  if(e.preventDefault) e.preventDefault();
+  var iid=String(card.getAttribute("data-invopen")||"");
+  showCardMenu([{t:t("del"),danger:true,on:function(){ invDelete(iid); }}],e.clientX,e.clientY);
+},{passive:false});
+var swSt=null, lastInvSwipe=0;
+function isRTL(){ return (document.documentElement.getAttribute("dir")||"").toLowerCase()==="rtl"; }
+function swClose(){
+  var o=document.querySelectorAll(".swrow.open-l,.swrow.open-r");
+  for(var i=0;i<o.length;i++) o[i].classList.remove("open-l","open-r");
+}
+document.addEventListener("touchstart",function(e){
+  var el=e.target;
+  if(!el||!el.closest) return;
+  var it=el.closest(".swrow .item");
+  if(!it) return;
+  var t0=e.touches&&e.touches[0]; if(!t0) return;
+  swClose();
+  swSt={el:it,row:it.parentNode,x0:t0.clientX,y0:t0.clientY,dx:0,lock:null};
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!swSt) return;
+  var t0=e.touches&&e.touches[0]; if(!t0) return;
+  var dx=t0.clientX-swSt.x0, dy=t0.clientY-swSt.y0;
+  if(swSt.lock===null){
+    if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)+3) swSt.lock="x";
+    else if(Math.abs(dy)>9) swSt.lock="y";
+  }
+  if(swSt.lock!=="x") return;
+  if(e.cancelable) e.preventDefault();
+  swSt.dx=isRTL()?Math.max(0,Math.min(90,dx)):Math.min(0,Math.max(-90,dx));
+  swSt.el.style.transition="none";
+  swSt.el.style.transform="translateX("+swSt.dx+"px)";
+},{passive:false});
+document.addEventListener("touchend",function(){
+  if(!swSt) return;
+  var st0=swSt; swSt=null;
+  st0.el.style.transition=""; st0.el.style.transform="";
+  var row=st0.row;
+  row.classList.remove("open-l","open-r");
+  if(isRTL()){ if(st0.dx>=46) row.classList.add("open-l"); }
+  else { if(st0.dx<=-46) row.classList.add("open-r"); }
+  if(Math.abs(st0.dx)>9) lastInvSwipe=Date.now();
+},{passive:true});
+
+/* ---------- card peek sheet + long-press menu ---------- */
+function peekRowsHtml(rows){
+  var out="";
+  for(var i=0;i<rows.length;i++){
+    out+='<div class="peekrow"><span class="peekk">'+esc(rows[i][0])+'</span><span class="peekv" dir="auto">'+esc(rows[i][1])+'</span></div>';
+  }
+  return out;
+}
+function peekIngList(r){
+  var a=(r&&Array.isArray(r.ingredients))?r.ingredients:[];
+  return a.map(function(x){ return String(x||"").trim(); }).filter(function(x){ return !!x; });
+}
+var PEEK={
+  drug:{
+    get:function(id){ return drugById(id); },
+    name:function(r){ return String(r.drug||""); },
+    rows:function(r){ var ing=peekIngList(r); return ing.length?[[t("ingLabel"),ing.join(" · ")]]:[]; },
+    extra:function(r){ return doseCalcInDrugHtml(r); },
+    after:function(r){ try{ pdCalc(); }catch(ePd){} },
+    edit:function(r){ openDrugForm(r); },
+    del:function(r){
+      if(!confirm(t("confirmDeleteDrug"))) return;
+      closeSheet(); trashAdd("drug",r); state.drugs=state.drugs.filter(function(x){ return String(x.id)!==String(r.id); });
+      ui.drugSelOn=false; ui.drugSel=[];
+      save(); renderView(); toast(t("deleted"));
+    }
+  },
+  vac:{
+    get:function(id){ return vaccineById(id); },
+    name:function(r){ return String(r.name||""); },
+    rows:function(r){
+      var out=[];
+      if(String(r.code||"").trim()) out.push([t("peekCode"),String(r.code).trim()]);
+      if(String(r.dose||"").trim()) out.push([t("dDose"),String(r.dose).trim()]);
+      if(toNum(r.qty)>0) out.push([t("cmQty"),String(toNum(r.qty))]);
+      if(toNum(r.price)>0) out.push([t("pStrip"),money(r.price)+" "+t("currency")]);
+      return out;
+    },
+    edit:function(r){ openVacForm(r); },
+    del:function(r){
+      if(!confirm(t("deleteVacQ")+" "+r.name)) return;
+      closeSheet(); trashAdd("vac",r); state.vaccines=state.vaccines.filter(function(x){ return String(x.id)!==String(r.id); });
+      save(); renderView(); toast(t("deleted"));
+    }
+  },
+  mat:{
+    get:function(id){ var all=state.resources||[]; for(var i=0;i<all.length;i++) if(String(all[i].id)===String(id)) return all[i]; return null; },
+    name:function(r){ return String(r.name||""); },
+    rows:function(r){
+      var out=[];
+      if(toNum(r.qty)>0) out.push([t("cmQty"),String(toNum(r.qty))+(String(r.unit||"").trim()?(" "+String(r.unit).trim()):"")]);
+      if(String(r.notes||"").trim()) out.push([t("peekNotes"),String(r.notes).trim()]);
+      return out;
+    },
+    edit:function(r){ openMatForm(r.id); },
+    del:function(r){
+      if(!confirm(t("confirmDeleteItem"))) return;
+      closeSheet(); trashAdd("res",r); state.resources=(state.resources||[]).filter(function(x){ return String(x.id)!==String(r.id); });
+      save(); renderView(); toast(t("deleted"));
+    }
+  },
+  res:{
+    get:function(id){ var all=state.reservations||[]; for(var i=0;i<all.length;i++) if(String(all[i].id)===String(id)) return all[i]; return null; },
+    name:function(r){ return String(r.name||""); },
+    rows:function(r){
+      var out=[];
+      if(r.kind) out.push([t("fType"),kindLabel(r.kind)]);
+      if(String(r.date||"").trim()) out.push([t("peekDate"),fmtDate(r.date)]);
+      if(toNum(r.qty)>0) out.push([t("cmQty"),String(toNum(r.qty))]);
+      if(toNum(r.deposit)>0) out.push([t("peekDeposit"),money(r.deposit)+" "+t("currency")]);
+      var cc=contactClean(r); if(cc) out.push([t("fContact"),cc]);
+      return out;
+    },
+    edit:function(r){ openResForm(r); },
+    del:function(r){
+      if(!confirm(t("confirmDeleteRes"))) return;
+      closeSheet(); trashAdd("book",r); state.reservations=state.reservations.filter(function(x){ return String(x.id)!==String(r.id); });
+      save(); renderView(); toast(t("deleted"));
+    }
+  },
+  patient:{
+    get:function(id){ return patient(id); },
+    name:function(r){ return String(r.name||""); },
+    rows:function(r){
+      var out=[];
+      var cc=contactClean(r); if(cc) out.push([t("fContact"),cc]);
+      if(r.type) out.push([t("fType"),typeLabel(r.type)]);
+      if(String(r.hist||"").trim()) out.push([t("fHistory"),String(r.hist).trim()]);
+      return out;
+    },
+    extra:function(r){ return '<button class="btn" type="button" id="peekFile" style="margin-top:10px">'+esc(t("peekFile"))+'</button>'; },
+    after:function(r){
+      var b=document.getElementById("peekFile");
+      if(b) b.onclick=function(){ closeSheet(); go("profile",r.id); };
+    },
+    edit:function(r){ openPatientForm(r); },
+    del:function(r){
+      if(!confirm(t("confirmDeletePatient"))) return;
+      closeSheet();
+      trashAdd("patient",r,{visits:(state.visits||[]).filter(function(x){ return x.patientId===r.id; })});
+      state.patients=state.patients.filter(function(x){ return x.id!==r.id; });
+      state.visits=state.visits.filter(function(x){ return x.patientId!==r.id; });
+      save(); renderView(); toast(t("deleted"));
+    }
+  }
+};
+function openCardPeek(kind,id){
+  var cfg=PEEK[kind]; if(!cfg) return;
+  var rec=cfg.get(id); if(!rec) return;
+  var rows=cfg.rows?cfg.rows(rec):[];
+  var h='<div class="peekname" dir="auto">'+esc(cfg.name(rec)||"")+'</div>';
+  if(rows.length) h+=peekRowsHtml(rows);
+  if(cfg.extra) h+='<div class="peekact">'+cfg.extra(rec)+'</div>';
+  openSheetRaw(t("peekTitle"),h,t("close"),function(){ closeSheet(); },false);
+  if(cfg.after) cfg.after(rec);
+}
+function pinList(kind){
+  if(!state.pins||typeof state.pins!=="object") state.pins={};
+  if(!Array.isArray(state.pins[kind])) state.pins[kind]=[];
+  return state.pins[kind];
+}
+function isPinned(kind,id){ return pinList(kind).indexOf(String(id))>=0; }
+function togglePin(kind,id){
+  var a=pinList(kind), k=String(id), i=a.indexOf(k);
+  if(i>=0) a.splice(i,1); else a.push(k);
+  save();
+}
+function pinFirst(kind,list){
+  var a=pinList(kind);
+  if(!a.length) return list;
+  var byId={}, out=[], used={}, i;
+  for(i=0;i<list.length;i++){ var it=list[i]; if(it&&it.id!==undefined) byId[String(it.id)]=it; }
+  for(i=0;i<a.length;i++){ var pk=String(a[i]), pi=byId[pk]; if(pi&&!used[pk]){ out.push(pi); used[pk]=1; } }
+  for(i=0;i<list.length;i++){ var it2=list[i], k2=String(it2&&it2.id); if(!used[k2]){ out.push(it2); used[k2]=1; } }
+  return out;
+}
+function drugSelIds(){ if(!Array.isArray(ui.drugSel)) ui.drugSel=[]; return ui.drugSel; }
+function drugSelToggle(id){
+  var a=drugSelIds(), k=String(id), i=a.indexOf(k);
+  if(i>=0) a.splice(i,1); else a.push(k);
+  renderView();
+}
+function dselDeleteSelected(){
+  var ids=drugSelIds().slice(); if(!ids.length) return;
+  if(!confirm(ids.length===1?t("confirmDeleteDrug"):t("dselDelQ",{n:ids.length}))) return;
+  for(var ti=0;ti<ids.length;ti++){ var tr=drugById(ids[ti]); if(tr) trashAdd("drug",tr); }
+  state.drugs=state.drugs.filter(function(x){ return ids.indexOf(String(x.id))<0; });
+  ui.drugSel=[]; ui.drugSelOn=false; save(); renderView(); toast(t("deleted"));
+}
+function openSelActionsMenu(x,y,id){
+  var n=drugSelIds().length; if(!n) return;
+  showCardMenu([
+    {t:t("dselSave"),on:function(){ openGroupNameSheet(); }},
+    {t:t("del"),danger:true,on:function(){ dselDeleteSelected(); }}
+  ],x,y,function(){ if(id) openCardPeekMenu({kind:"drug",id:id},x,y); });
+}
+function dselBarHtml(){
+  var n=drugSelIds().length;
+  if(!n) return '';
+  return '<div class="dselbar"><b>'+esc(n+" "+t("dselCount"))+'</b>'
+    +'<span class="authsub" style="margin-inline-start:auto">'+esc(t("selHint"))+'</span>'
+    +'<button class="btn" type="button" id="dselCancel">'+esc(t("dselCancel"))+'</button></div>';
+}
+function defaultGroupName(){
+  var used={}, ps=state.protocols||[];
+  for(var i=0;i<ps.length;i++) used[String(ps[i].name)]=1;
+  var n=1;
+  while(used[t("grpDefault")+" "+n]) n++;
+  return t("grpDefault")+" "+n;
+}
+function commitDrugGroup(name){
+  var ids=drugSelIds().slice();
+  if(!ids.length) return false;
+  var nm=String(name||"").trim()||defaultGroupName();
+  state.protocols=state.protocols||[];
+  state.protocols.push({id:uid(),name:nm,condition:"",drugs:ids,createdAt:Date.now()});
+  ui.drugSel=[]; ui.drugSelOn=false;
+  save(); toast(t("grpSaved")+" \u00b7 "+nm);
+  return true;
+}
+function openGroupNameSheet(){
+  var n=drugSelIds().length; if(!n) return;
+  openSheetRaw(t("grpTitle"),
+    '<div class="authsub" style="margin:0 0 10px">'+esc(n+" "+t("drugsWord"))+'</div>'
+    +'<label for="grpName" style="display:block;margin:0 0 6px">'+esc(t("grpNameLbl"))+'</label>'
+    +'<input id="grpName" type="text" autocomplete="off" value="'+esc(defaultGroupName())+'">',
+    t("save"),function(){
+      var v=String((document.getElementById("grpName")||{}).value||"");
+      closeSheet();
+      commitDrugGroup(v);
+      renderView();
+    },false);
+}
+var inlineMenuEl=null;
+/* card menus are the dark drop-down again (the in-card white list is gone) */
+function closeInlineMenu(){ closeCardMenu(); inlineMenuEl=null; }
+function openInlineMenu(el,items){
+  if(!el||!items||!items.length) return;
+  var r=null; try{ r=el.getBoundingClientRect(); }catch(eR){}
+  var x=(lpX>0&&lpY>0)?lpX:(r?Math.round(r.left+r.width/2):195);
+  var y=(lpX>0&&lpY>0)?lpY:(r?Math.round(r.top+Math.min(44,Math.max(20,r.height/2))):320);
+  inlineMenuEl=el;
+  showCardMenu(items,x,y);
+}
+function cardMenuTarget(el){
+  if(!el||!el.closest) return null;
+  var m=null;
+  if((m=el.closest("[data-drug]"))!==null&&m) return {kind:"drug",id:m.getAttribute("data-drug")};
+  if((m=el.closest("[data-vac]"))!==null&&m) return {kind:"vac",id:m.getAttribute("data-vac")};
+  if((m=el.closest("[data-mat]"))!==null&&m){
+    if(m.hasAttribute("data-res")) return {kind:"res",id:m.getAttribute("data-res")};
+    return {kind:"mat",id:m.getAttribute("data-mat")};
+  }
+  if((m=el.closest('[data-go="profile"]'))!==null&&m) return {kind:"patient",id:m.getAttribute("data-id")};
+  return null;
+}
+function closeCardMenu(){ var o=document.getElementById("cardMenu"); if(o&&o.parentNode) o.parentNode.removeChild(o); }
+function showCardMenu(items,x,y,back){
+  closeCardMenu();
+  if(!items||!items.length) return;
+  var o=document.createElement("div");
+  o.className="cmenu"; o.id="cardMenu";
+  o.innerHTML='<div class="cmenubox" id="cardMenuBox">'
+    +(back?'<button class="cmenub cmback" type="button" data-cmback="1" aria-label="'+esc(t("back"))+'"><span class="ar">&#8592;</span><span class="bw">'+esc(t("back"))+'</span></button>':'')
+    +items.map(function(it,i){
+    return '<button class="cmenub'+(it.danger?" danger":"")+'" type="button" data-cmi="'+i+'">'+esc(it.t)+'</button>';
+  }).join("")+'</div>';
+  document.body.appendChild(o);
+  var box=document.getElementById("cardMenuBox");
+  var w=box.offsetWidth||186, h=box.offsetHeight||96;
+  var vw=window.innerWidth||390, vh=window.innerHeight||844;
+  var barEl=document.getElementById("tabbar");
+  var maxB=vh-8;
+  if(barEl&&!barEl.hidden&&barEl.offsetParent!==null){
+    var bt=barEl.getBoundingClientRect().top;
+    if(bt>0&&bt<vh) maxB=bt-8;
+  }
+  var left=Math.max(8,Math.min(x-40,vw-w-8));
+  var top=y-h-10;
+  if(top<8) top=y+10;
+  if(top+h>maxB) top=Math.max(8,maxB-h);
+  if(top<8) top=8;
+  box.style.left=left+"px"; box.style.top=top+"px";
+  o.addEventListener("click",function(e){
+    var tg2=e.target;
+    if(tg2===o){ closeCardMenu(); return; }
+    var bk=(tg2&&tg2.closest)?tg2.closest("[data-cmback]"):null;
+    if(bk){ closeCardMenu(); if(back) back(); return; }
+    var b=(tg2&&tg2.closest)?tg2.closest("[data-cmi]"):null;
+    if(!b) return;
+    var it=items[parseInt(b.getAttribute("data-cmi"),10)||0];
+    closeCardMenu();
+    if(it&&it.on) it.on();
+  });
+  o.addEventListener("contextmenu",function(e){ e.preventDefault(); return false; },{passive:false});
+}
+function openCardPeekMenu(tg,x,y){
+  var cfg=PEEK[tg.kind]; if(!cfg) return;
+  var rec=cfg.get(tg.id); if(!rec) return;
+  var pinned=isPinned(tg.kind,tg.id);
+  var items=[];
+  if(tg.kind==="drug"&&!ui.drugSelOn){
+    items.push({t:t("selMulti"),on:function(){
+      ui.drugSelOn=true; ui.drugSel=[String(tg.id)]; renderView();
+    }});
+  }
+  items.push({t:(pinned?t("cmUnpin"):t("cmPin")),on:function(){
+    togglePin(tg.kind,tg.id); renderView();
+    toast(isPinned(tg.kind,tg.id)?t("cmPin"):t("cmUnpin"));
+  }});
+  items.push({t:t("edit"),on:function(){ cfg.edit(rec); }});
+  if(tg.kind==="drug") items.push({t:t("cmMore"),on:function(){ openDrugMoreMenu(tg.id,x,y); }});
+  items.push({t:t("del"),danger:true,on:function(){ cfg.del(rec); }});
+  showCardMenu(items,x,y);
+}
+function openDrugMoreMenu(id,x,y){
+  var d=drugById(id); if(!d) return;
+  var items=[
+    {t:t("addStock"),on:function(){ drugMoreAct("stock",id); }},
+    {t:t("editItem"),on:function(){ drugMoreAct("item",id); }},
+    {t:t("printLabel"),on:function(){ drugMoreAct("label",id); }},
+    {t:t("aiDoseBtn"),on:function(){ drugMoreAct("ai",id); }}
+  ];
+  if(drugStatus(d)!=="Shortage") items.push({t:t("markShortage"),on:function(){ drugMoreAct("short",id); }});
+  showCardMenu(items,x,y,function(){ openCardPeekMenu({kind:"drug",id:id},x,y); });
+}
+function drugMoreAct(act,id){
+  var d=drugById(id); if(!d) return;
+  if(act==="stock"){
+    openDrugForm(d);
+    setTimeout(function(){ var q=document.getElementById("d_qty"); if(q){ try{ q.scrollIntoView({block:"center"}); }catch(e2){} q.focus(); } },140);
+    return;
+  }
+  if(act==="item"){ openItemForDrug(d); return; }
+  if(act==="label"){ printLabelForDrug(d); return; }
+  if(act==="ai"){ aiOpen(ui.patientId||null,String(d.drug||""),String(d.dose||"")); return; }
+  if(act==="short"){ d.flag="Shortage"; syncDrugStatus(d); save(); renderView(); toast(t("stOut")); return; }
+}
+function lpCardOf(el){
+  if(!el||!el.closest) return null;
+  if(el.closest("#sheet")||el.closest(".photoview")||el.closest(".cmenu")||el.closest("#cardMenu")) return null;
+  if(el.closest("[data-dphoto],[data-mphoto],[data-dmore],[data-vmore],[data-pmore]")) return null;
+  return cardMenuTarget(el);
+}
+document.addEventListener("contextmenu",function(e){
+  var card=lpCardOf(e.target);
+  if(!card) return;
+  if(e.preventDefault) e.preventDefault();
+  if(card.kind==="drug"&&String(ui.view)==="drugs"&&ui.drugSelOn){
+    var la=drugSelIds(), lk=String(card.id);
+    if(la.indexOf(lk)<0) la.push(lk);
+    renderView();
+    openSelActionsMenu(e.clientX,e.clientY,lk);
+    return false;
+  }
+  openCardPeekMenu(card,e.clientX,e.clientY);
+  return false;
+},{passive:false});
 function accListHtml(){
   var list=accountsArr(), me=sessionUser();
   var h='<div class="acchead">'+esc(t("accountsTitle"))+'</div><div class="acclist">';
@@ -5649,7 +6932,7 @@ function delAccount(u){
   authCfg().accounts=list.filter(function(x){ return String(x.user).toLowerCase()!==String(u).toLowerCase(); });
   save(); openSettings(); toast(t("deleted"));
 }
-var SET_ROWS=[["clinic","clinical"],["appear","clinical"],["colours","clinical"],["cards","clinical"],["staff","clinical"],["ai","clinical"],["account","acct"],["contact","acct"],["backup","acct"],["move","acct"]];
+var SET_ROWS=[["clinic","clinical"],["appear","clinical"],["colours","clinical"],["cards","clinical"],["staff","clinical"],["ai","clinical"],["account","acct"],["contact","acct"],["backup","acct"],["invoices","acct"],["move","acct"],["trash","acct"],["repair","acct"]];
 function setRowTitle(k){
   if(k==="clinic") return t("setClinic");
   if(k==="colours") return t("setColours");
@@ -5660,6 +6943,10 @@ function setRowTitle(k){
   if(k==="account") return t("setAccount");
   if(k==="contact") return t("setContact");
   if(k==="backup") return t("setBackup");
+  if(k==="trash") return t("trashTitle");
+  if(k==="invoices") return t("invTitle");
+  if(k==="repair") return t("repairTitle");
+  if(k==="repairAuto") return t("repairAuto");
   return t("backupTitle");
 }
 function setRowHtml(k,wide){
@@ -5701,10 +6988,11 @@ function openSettings(sec){
   h+='</div>';
   ui.nextKind="set";
   openSheetRaw(t("settingsTitle"),h,t("close"),function(){ closeSheet(); },false);
-  paintSheetChip();
   paintCopyBlock();
 }
 function setSecHtml(k){
+  if(k==="trash") return trashSheetHtml();
+  if(k==="invoices") return invoicesSheetHtml();
   if(k==="clinic"){
     return '<div class="field"><label for="s_clinic">'+esc(t("clinicNameLabel"))+'</label>'
       +'<input id="s_clinic" type="text" value="'+esc(state.settings.clinicName||"")+'" placeholder="'+esc(t("clinicName"))+'"></div>'
@@ -5765,6 +7053,7 @@ function setSecHtml(k){
       +'<label class="switch"><input type="checkbox" id="s_authOn"'+(authCfg().on?" checked":"")+'><span></span></label></div></div>'
       +accListHtml()+gdriveSectionHtml();
   }
+  if(k==="repair") return repairSectionHtml();
   if(k==="contact") return contactSectionHtml();
   if(k==="backup") return backupSectionHtml();
   return moveSectionHtml();
@@ -5775,8 +7064,6 @@ function openSetSec(k){
   ui.nextKind="set";
   openSheetRaw(setRowTitle(ui.setSec), setSecHtml(ui.setSec), setSecSaveable(ui.setSec)?t("save"):t("close"),
     function(){ saveSetSec(ui.setSec); }, false);
-  paintSheetChip();
-  paintCopyBlock();
   if(ui.setSec==="move"){ var di2=document.getElementById("dataInfo"); if(di2) di2.innerHTML=dataInfoHtml(); }
   if(ui.setSec==="appear"){ applyLang(); applyTheme(); }
 }
@@ -5860,7 +7147,7 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
-var APP_BUILD="2026-12-10 02:10 · v7c42";
+var APP_BUILD="2026-12-10 04:36 · v3r81";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
@@ -5918,6 +7205,9 @@ function openReset(){
 }
 function closeSheet(){
   ui.frames=[]; ui.cur=null; ui.setSec="";
+  var shC=document.getElementById("sheet");
+  if(shC&&shC.classList) shC.classList.remove("mini");
+  var svC=document.getElementById("btnSave"), ftC=svC?svC.parentNode:null; if(ftC) ftC.hidden=false;
   document.getElementById("sheet").hidden=true;
   document.body.style.overflow="";
   sheet=null;
@@ -6038,6 +7328,7 @@ function openPatientForm(p){
     }
   }, isNew?null:function(){
     if(!confirm(t("confirmDeletePatient"))) return;
+    trashAdd("patient",p,{visits:(state.visits||[]).filter(function(x){ return x.patientId===p.id; })});
     state.patients=state.patients.filter(function(x){ return x.id!==p.id; });
     state.visits=state.visits.filter(function(x){ return x.patientId!==p.id; });
     save(); closeSheet(); go("patients"); toast(t("deleted"));
@@ -6091,6 +7382,7 @@ function openVisitForm(v){
     save(); closeSheet(); renderView(); toast(t("saved"));
   }, isNew?null:function(){
     if(!confirm(t("confirmDeleteVisit"))) return;
+    trashAdd("visit",v,{patientId:String(v.patientId||"")},((patient(v.patientId)||{}).name?String(patient(v.patientId).name)+" \u00b7 ":"")+String(v.date||""));
     state.visits=state.visits.filter(function(x){ return x.id!==v.id; });
     save(); closeSheet(); renderView(); toast(t("deleted"));
   });
@@ -6144,6 +7436,7 @@ function openResForm(r){
     save(); closeSheet(); renderView(); toast(t("saved"));
   }, isNew?null:function(){
     if(!confirm(t("confirmDeleteRes"))) return;
+    trashAdd("book",r);
     state.reservations=state.reservations.filter(function(x){ return x.id!==r.id; });
     save(); closeSheet(); renderView(); toast(t("deleted"));
   });
@@ -6424,6 +7717,21 @@ function ingValues(){ return Array.prototype.map.call(document.querySelectorAll(
 function drugFormApplyForm(v){
   var cc=document.getElementById("ccBlock"), sb=document.getElementById("stripBoxWrap"), pw=document.getElementById("powderBlock");
   var liquid=(v==="liquid"), solid=(v==="solid"), powder=(v==="powder");
+  var us=document.querySelector("#drugUnits .uchip[data-u=\"unit\"] .usub");
+  if(us) us.textContent=(v==="powder")?"p":"L";
+  var uchips=document.querySelectorAll("#drugUnits .uchip[data-u]");
+  for(var uci=0;uci<uchips.length;uci++){
+    var ucb=uchips[uci], uck=String(ucb.getAttribute("data-u"));
+    var ulock=powder&&uck!=="unit"&&uck!=="jar";
+    if(ulock){
+      if(ucb.classList.contains("on")){ ucb.setAttribute("data-was","1"); ucb.classList.remove("on"); }
+      ucb.classList.add("locked"); ucb.disabled=true; ucb.setAttribute("aria-disabled","true");
+    } else {
+      ucb.classList.remove("locked"); ucb.disabled=false; ucb.removeAttribute("aria-disabled");
+      if(ucb.getAttribute("data-was")==="1"){ ucb.classList.add("on"); ucb.removeAttribute("data-was"); }
+    }
+  }
+  try{ syncUnitChips(); syncPriceFields(); unitPriceVis(); }catch(eU){}
   if(cc) cc.hidden=!(liquid||v==="");
   if(sb) sb.hidden=!(solid||v==="");
   if(pw) pw.hidden=!powder;
@@ -6480,16 +7788,19 @@ function openDrugForm(d0,preset){
       }).join("")+'</div></div>'
     +'<div class="field"><label for="d_dose">'+esc(t("dDose"))+'</label>'
     +'<input id="d_dose" type="text" value="'+esc(d.dose||"")+'" placeholder="'+esc(t("dDoseHint"))+'"></div>'
-    +'<div class="field" id="contBlock"'+(((d.form||"")==="liquid")?"":" hidden")+'><label>'+esc(t("contAsk"))+'</label>'
+    +'<div class="field" id="contBlock" style="grid-column:1/-1"'+(((d.form||"")==="liquid")?"":" hidden")+'><label>'+esc(t("contAsk"))+'</label>'
     +'<div class="modeseg" id="contSeg">'
     +[["jar",t("uJar")],["bottle",t("uBottle")],["box",t("uBox")]].map(function(cp){
         return '<button class="mbtn'+(((d.cont||"")===cp[0])?" on":"")+'" type="button" data-cont="'+cp[0]+'">'+esc(cp[1])+'</button>';
       }).join("")+'</div></div>'
     +'<div class="field" id="ccBlock"><label>'+esc(t("unitSize"))+'</label>'
     +'<input id="d_cc" type="hidden" value="'+(toNum(d.cc)>0?toNum(d.cc):"")+'">'
+    +'<div class="ccrow3">'
     +'<div class="ccchips" id="ccChips">'+ccChipsHtml(toNum(d.cc))+'</div>'
-    +'<div class="ccrow2"><input id="d_ccOther" type="text" inputmode="numeric" data-num="int" placeholder="'+esc(t("ccOther"))+'" value="'+((toNum(d.cc)>0&&ccPresetsFor(drugUses(d)).indexOf(toNum(d.cc))<0)?toNum(d.cc):"")+'">'
-    +'<span class="authsub" id="ccHint">'+''+'</span></div></div>'
+    +'<div class="cccell"><span class="cccap">'+esc(t("ccOther"))+'</span><span class="ccsub">'+esc(t("ccWholeCap"))+'</span>'
+    +'<input id="d_ccOther" type="text" inputmode="numeric" data-num="int" placeholder="0" value="'+((toNum(d.cc)>0&&ccPresetsFor(drugUses(d)).indexOf(toNum(d.cc))<0)?toNum(d.cc):"")+'"></div>'
+    +'</div>'
+    +'<span class="authsub" id="ccHint">'+''+'</span></div>'
     +'<div class="field" id="takenBlock"'+(((d.form||"")==="liquid")?"":" hidden")+'><label>'+esc(t("takenAsk"))+'</label>'
     +'<div class="modeseg" id="takenSeg">'
     +'<button class="mbtn'+(d.taken?"":" on")+'" type="button" data-taken="0">'+esc(t("takenFull"))+'</button>'
@@ -6518,9 +7829,6 @@ function openDrugForm(d0,preset){
     +'<label style="display:block;margin:14px 0 8px">'+esc(t("contentLabel"))+'</label>'
     +'<div id="contentList">'+contentRowsHtml(Array.isArray(d.contents)?d.contents:[""])+'</div>'
     +'<button class="btn addmore" type="button" id="contentAdd">'+esc(t("contentAdd"))+'</button></div></div>'
-    +'<div class="field" id="ingBlock"'+(((d.form||"")==="powder")?"":" hidden")+'><label>'+esc(t("ingLabel"))+'</label>'
-    +'<div id="ingList">'+ingRowsHtml(Array.isArray(d.ingredients)?d.ingredients:[""])+'</div>'
-    +'<button class="btn addmore" type="button" id="ingAdd">'+esc(t("contentAdd"))+'</button></div>'
     +'<div class="field" id="xfBlock"><div style="display:flex;align-items:center;gap:8px">'
     +'<label style="flex:1 1 auto">'+esc(t("xfTitle"))+'</label>'
     +'<button class="chip-btn" type="button" id="xfEdit">'+esc(t("xfEdit"))+'</button></div>'
@@ -6529,7 +7837,7 @@ function openDrugForm(d0,preset){
     +'<div class="field" id="drugUnits"><label>'+esc(t("unitsSold"))+'</label><div class="unitrow">'
       +UNIT_KEYS.map(function(k){
           var on=(Array.isArray(d.unitOpts)?d.unitOpts:[]).indexOf(k)>=0;
-          return '<button class="uchip'+(on?" on":"")+'" type="button" data-u="'+k+'" title="'+esc(unitTitle(k))+'">'+esc(unitLabelOf(k))+(k==="unit"?'<span class="usub">L</span>':'')+'</button>';
+          return '<button class="uchip'+(on?" on":"")+'" type="button" data-u="'+k+'" title="'+esc(unitTitle(k))+'">'+esc(unitLabelOf(k))+(k==="unit"?'<span class="usub">'+(((d.form||"")==="powder")?"p":"L")+'</span>':'')+'</button>';
         }).join("")+'</div><div class="authsub">'+esc(t("unitsHint"))+'</div></div>'
     +'<div class="pgrid" id="priceWrap">'+priceFieldsHtml(pv0,drugUnitOpts(d))+'</div>'
     +'<div class="field"><label for="d_qty">'+esc(t("dQtyFull"))+'</label>'
@@ -6538,17 +7846,15 @@ function openDrugForm(d0,preset){
     +'<button class="mbtn'+(((d.qtyMode||"own")==="own")?" on":"")+'" type="button" data-qmode="own">'+esc(t("qtyTypeOwn"))+'</button></div>'
     +'<input id="d_qty" type="text" inputmode="numeric" data-num="int" value="'+esc(d.qty)+'"'+(((d.qtyMode||"own")==="pack")?' readonly':'')+'>'
     +'<div class="authsub" id="qtyHint">'+esc(((d.qtyMode||"own")==="pack")?t("qtyPackHint"):"")+'</div></div>'
-    +'<div class="field"><label for="d_date">'+esc(t("fDate"))+'</label>'
-    +'<input id="d_date" type="date" value="'+esc(String(d.date||todayISO()).slice(0,10))+'"></div>'
+    +'<input id="d_date" type="hidden" value="'+esc(String(d.date||todayISO()).slice(0,10))+'">'
     +'<div class="field"><label for="d_prod">'+esc(t("prodDate"))+'</label>'
-    +'<input id="d_prod" type="date" value="'+esc((d0?drugProdDate(d0):"")||todayISO())+'">'
-    +'<div class="authsub">'+esc(t("prodHint"))+'</div></div>'
+    +'<input id="d_prod" type="date" value="'+esc((d0?drugProdDate(d0):"")||todayISO())+'"></div>'
     +'<div class="field"><label for="d_exp">'+esc(t("expDate"))+'</label>'
     +'<input id="d_exp" type="date" value="'+esc((d0?drugExpDate(d0):"")||isoAddYears((d0?drugProdDate(d0):"")||todayISO(),EXP_DEFAULT_YEARS))+'">'
-    +'<input id="d_expCalc" type="hidden" value="'+(((d0&&drugExpDate(d0))?(drugExpCalc(d0)?"1":"0"):"1"))+'">'
-    +'<div class="authsub" id="expHint">'+esc(t("expHintCalc"))+'</div></div>'
+    +'<input id="d_expCalc" type="hidden" value="'+(((d0&&drugExpDate(d0))?(drugExpCalc(d0)?"1":"0"):"1"))+'"></div>'
+    +'<div class="field eqhint"><div class="authsub" id="expHint">'+esc(t("expHintCalc"))+'</div></div>'
     +(isNew?'':lotsBoxHtml(d0))
-    +((d0&&d0.code)?'<div class="bcbox"><div class="bclabel">'+esc(t("barcode"))+'</div><div class="bcwrap">'+barcodeSvg(d0.code,44,12)+'</div><div class="bctext" style="margin-top:8px">'+esc(d0.code)+'</div><button class="btn" type="button" id="bcPrintDrug">'+esc(t("printBarcode"))+'</button></div>':'')
+    +((d0&&d0.code)?'<div class="bcbox bcmini"><div class="bclabel">'+esc(t("barcode"))+'</div><div class="bcwrap">'+barcodeSvg(d0.code,26,8)+'</div><div class="bctext">'+esc(d0.code)+'</div><button class="btn" type="button" id="bcPrintDrug">'+esc(t("printBarcode"))+'</button></div>':'')
     +'<div class="field" id="reviewBlock"><label>'+esc(t("reviewLbl"))+'</label>'
     +'<div class="modeseg" id="reviewSeg">'+[["good",t("rvGood")],["bad",t("rvBad")],["other",t("rvOther")]].map(function(rv){
         return '<button class="mbtn'+(((d.review||"")===rv[0])?" on":"")+'" type="button" data-review="'+rv[0]+'">'+esc(rv[1])+'</button>';
@@ -6562,6 +7868,13 @@ function openDrugForm(d0,preset){
       }).join("")+'</select>'
     +'<input id="d_noteUntil" type="date" value="'+esc(d.noteUntil||"")+'" style="margin-top:8px"'+((d.noteDur==="date")?"":" hidden")+'></div></div>'
     +(isNew?'':'<button class="btn danger" type="button" id="drugDelete">'+esc(t("del"))+'</button>');
+  window.__fsecNext=[
+    {id:"d_drug",t:t("fsecBasics"),cols:3},
+    {id:"drugPrev",t:t("fsecForm")},
+    {id:"takenBlock",t:t("fsecDose")},
+    {id:"powderBlock",t:t("fsecStock")},
+    {id:"d_date",t:t("fsecDates")}
+  ];
   openSheetRaw(t(isNew?"newDrug":"editDrug"),html,t("save"),function(){
     var el=document.getElementById("d_drug");
     var drug=capFirst(String(el?el.value:"").trim());
@@ -6594,6 +7907,7 @@ function openDrugForm(d0,preset){
     var useEls=document.querySelectorAll("#fields input[data-use]"), uses=[];
     for(var ui2=0;ui2<useEls.length;ui2++){ if(useEls[ui2].checked) uses.push(useEls[ui2].getAttribute("data-use")); }
     var formSel=String(window.__dform||"");
+    if(formSel==="powder") uopt=uopt.filter(function(k){ return k==="unit"||k==="jar"; });
     if(["liquid","solid","powder"].indexOf(formSel)<0) formSel="";
     var pmix=(formSel==="powder")?String(window.__pmix||""):"";
     if(pmix!=="pure"&&pmix!=="mixed") pmix="";
@@ -6619,7 +7933,10 @@ function openDrugForm(d0,preset){
       else if(noteDur!=="forever") noteUntil=isoAddDays(todayISO(),noteDur==="day"?1:(noteDur==="week"?7:30));
     } else { noteDur="forever"; }
     var noteSavedAt=Date.now();
-    var ings=ingValues().map(function(x){ return String(x||"").trim(); }).filter(function(x){ return !!x; });
+    var ingListEl=document.getElementById("ingList");
+    var ings=ingListEl
+      ? ingValues().map(function(x){ return String(x||"").trim(); }).filter(function(x){ return !!x; })
+      : ((d0&&Array.isArray(d0.ingredients))?d0.ingredients.slice():[]);
     var contSel=(formSel==="liquid")?String(window.__cont||""):"";
     if(["jar","bottle","box"].indexOf(contSel)<0) contSel="";
     if(!dose){ if(formSel==="liquid") dose="1 ml/L"; else if(formSel==="solid") dose=t("doseSolidDef"); else if(formSel==="powder") dose="1 g/L"; }
@@ -6795,7 +8112,7 @@ function moveCat(k,dir){
 function refreshOrderBtns(){
   var rows=document.querySelectorAll("#sheet .orow");
   for(var i=0;i<rows.length;i++){
-    var up=rows[i].querySelector('[data-mv="up"]'), dn=rows[i].querySelector('[data-mv="down"]');
+    var up=rows[i].querySelector('[data-mv="up"],[data-omv="up"]'), dn=rows[i].querySelector('[data-mv="down"],[data-omv="down"]');
     if(up) up.disabled=(i===0);
     if(dn) dn.disabled=(i===rows.length-1);
   }
@@ -7078,7 +8395,8 @@ function lpCancel(){ if(lpTimer){ clearTimeout(lpTimer); lpTimer=null; } lpEl=nu
 function wireLongPress(){
   document.addEventListener("pointerdown",function(ev){
     var t=ev.target; if(!t||!t.closest) return;
-    var el=t.closest("[data-drug],[data-cat],[data-vac],[data-vcat],[data-feekey],[data-pitem],[data-fchip]"); if(!el) return;
+    if(t.closest&&t.closest("[data-dphoto],[data-mphoto],[data-dmore],[data-vmore],[data-pmore]")) return;
+    var el=t.closest("[data-drug],[data-cat],[data-vac],[data-vcat],[data-feekey],[data-pitem],[data-fchip],[data-mat],[data-go=\"profile\"]"); if(!el) return;
     lpEl=el; lpX=ev.clientX; lpY=ev.clientY;
     if(lpTimer) clearTimeout(lpTimer);
     lpTimer=setTimeout(function(){ var e2=lpEl; lpTimer=null; if(e2){ lpFired=true; lpFiredAt=Date.now(); openLongPress(e2); } },550);
@@ -7093,18 +8411,21 @@ function wireLongPress(){
     lpFired=false;
     var tgt=ev.target;
     if(tgt&&tgt.closest&&tgt.closest("#sheet")) return;
+    if(tgt&&tgt.closest&&tgt.closest(".crows")) return;
     if(Date.now()-lpFiredAt<900){ ev.stopPropagation(); ev.preventDefault(); }
   },true);
 }
 function openLongPress(el){
+  var cm=cardMenuTarget(el);
+  if(cm){ openCardPeekMenu(cm,lpX,lpY); return; }
   if(el.hasAttribute("data-fchip")){ lpClientCat(el.getAttribute("data-fchip")); return; }
   if(el.hasAttribute("data-pitem")){ var pi=String(el.getAttribute("data-pitem")||"").split(":");
-    if(pi.length===3) openItemMenu(pi[0],pi[2],pi[1]); else if(pi.length===2) openItemMenu(pi[0],pi[1]); return; }
+    if(pi.length===3) openItemMenu(pi[0],pi[2],pi[1],el); else if(pi.length===2) openItemMenu(pi[0],pi[1],el); return; }
   if(el.hasAttribute("data-feekey")){ feeLongPress(el.getAttribute("data-feekey")); return; }
-  if(el.hasAttribute("data-vcat")){ lpVacCat(el.getAttribute("data-vcat")); return; }
+  if(el.hasAttribute("data-vcat")){ lpVacCat(el.getAttribute("data-vcat"),el); return; }
   if(el.hasAttribute("data-vac")){ lpVac(el.getAttribute("data-vac")); return; }
   if(el.hasAttribute("data-drug")){ lpDrug(el.getAttribute("data-drug")); return; }
-  var k=el.getAttribute("data-cat"); if(k) lpCat(k);
+  var k=el.getAttribute("data-cat"); if(k) lpCat(k,el);
 }
 function lpDrug(id){
   var d=drugById(id); if(!d) return;
@@ -7116,6 +8437,7 @@ function lpDrug(id){
     +'<button class="btn block" type="button" data-ai="dose" data-drugname="'+esc(String(d.drug||""))+'" data-dosetext="'+esc(String(d.dose||""))+'" style="margin-top:8px">'+esc(t("aiDoseBtn"))+'</button>'
     +(drugStatus(d)==="Shortage"?'':'<button class="btn block" type="button" data-dshort="'+esc(String(d.id))+'" style="margin-top:8px">'+esc(t("markShortage"))+'</button>'),t("del"),function(){
     if(!confirm(t("deleteDrugQ")+" "+d.drug)) return;
+    trashAdd("drug",d);
     state.drugs=state.drugs.filter(function(x){ return String(x.id)!==String(id); });
     save(); closeSheet(); renderView(); toast(t("deleted"));
   },true);
@@ -7134,9 +8456,9 @@ function lpClientCat(k){
   k=String(k||"");
   if(!k||k==="all"||k==="none") return;
   var isUserCat=!!catById(k);
-  var html='<div class="catmenu">'
-    +'<button class="btn block" type="button" data-catrename="'+esc(k)+'">'+esc(t("renameCard"))+'</button>'
-    +(isUserCat?'<button class="btn danger block" type="button" data-ccdel="'+esc(k)+'" style="margin-top:8px">'+esc(t("del"))+'</button>':'')
+  var html='<div class="alist">'
+    +'<button class="arow" type="button" data-catrename="'+esc(k)+'">'+esc(t("renameCard"))+'</button>'
+    +(isUserCat?'<button class="arow danger" type="button" data-ccdel="'+esc(k)+'">'+esc(t("del"))+'</button>':'')
     +'</div>';
   openSheetRaw(catLabel(k),html,t("cancel"),function(){ closeSheet(); },false);
 }
@@ -7213,7 +8535,7 @@ function wire(){
     var sid=String(n.getAttribute("data-pcard")||""), sp=sid.split(":");
     if(sp.length!==2) return;
     supPressEnd();
-    supPress=setTimeout(function(){ supPress=null; openCardMenu(sp[0],sp[1]); },520);
+    supPress=setTimeout(function(){ supPress=null; openCardMenu(sp[0],sp[1],n); },520);
   });
   document.addEventListener("pointerup",supPressEnd);
   document.addEventListener("pointercancel",supPressEnd);
@@ -7227,7 +8549,34 @@ function wire(){
   document.addEventListener("click",function(ev){
     function closest(sel){ var n=ev.target; while(n&&n!==document){ if(n.matches&&n.matches(sel)) return n; n=n.parentNode; } return null; }
     var c;
-    if((c=closest("[data-setsec]"))!==null&&c){ openSetSec(c.getAttribute("data-setsec")); return; }
+    if((c=closest("[data-repairundo]"))!==null&&c){ repairUndo(); return; }
+    if((c=closest("[data-repfix]"))!==null&&c){ repFixOne(parseInt(c.getAttribute("data-repfix"),10)||0); return; }
+    if((c=closest("#repFixAll"))!==null&&c){ repFixAll(); return; }
+    if((c=closest("[data-fsec]"))!==null&&c){ var fw=c.parentNode; if(fw&&fw.classList) fw.classList.toggle("closed"); return; }
+    if((c=closest("#repairRun"))!==null&&c){
+      var rb=c, rlab=rb.textContent;
+      rb.disabled=true; rb.textContent=t("repairRunning");
+      setTimeout(function(){
+        repScan(function(res){
+          try{ rb.disabled=false; rb.textContent=rlab; }catch(e){}
+          var nf=(res&&res.fixed?res.fixed.length:0), np=(res&&res.pending?res.pending.length:0);
+          toast(REP_ERR.length?t("repairPartial").replace("{n}",String(REP_ERR.length)):(np?(nf+" \u00b7 "+np):(nf?String(nf):t("repairAllGood"))));
+          openSetSec("repair");
+        });
+      },40);
+      return;
+    }
+    if((c=closest("[data-autochk]"))!==null&&c){
+      state.settings.autoCheck=!autoCheckOn();
+      save();
+      var ack=document.getElementById("autoChk"); if(ack) ack.checked=autoCheckOn();
+      toast(t(autoCheckOn()?"repairAutoOn":"repairAutoOff"));
+      return;
+    }
+    if((c=closest("[data-setsec]"))!==null&&c){
+      var ssk=String(c.getAttribute("data-setsec")||"");
+      openSetSec(ssk); return;
+    }
     if((c=closest("[data-close]"))!==null&&c){ ev.preventDefault(); if(c.classList&&c.classList.contains("sheet-bg")){ closeSheet(); return; } if(navBack()) return; closeSheet(); return; }
     if((c=closest("[data-pmore]"))!==null&&c){
       ev.preventDefault();
@@ -7237,8 +8586,8 @@ function wire(){
       if(cardO&&!wasOpen){ cardO.classList.add("open"); c.setAttribute("aria-expanded","true"); }
       return;
     }
-    if((c=closest("[data-go]"))!==null&&c){ go("profile",c.getAttribute("data-id")); return; }
-    if((c=closest("[data-tab]"))!==null&&c){ go(c.getAttribute("data-tab")); return; }
+    if((c=closest("[data-go]"))!==null&&c){ openCardPeek("patient",c.getAttribute("data-id")); return; }
+    if((c=closest("[data-tab]"))!==null&&c){ resetTab(c.getAttribute("data-tab")); return; }
     if((c=closest("#cliBtn"))!==null&&c){
       if(hdrTipShown){ hdrTipShown=false; return; }
       go("patients"); return;
@@ -7371,7 +8720,7 @@ function wire(){
     }
     if((c=closest("[data-mat]"))!==null&&c&&c.hasAttribute("data-res")){
       var r=null; for(var j=0;j<state.reservations.length;j++) if(state.reservations[j].id===c.getAttribute("data-res")) r=state.reservations[j];
-      if(r) openResForm(r); return;
+      if(r) openCardPeek("res",r.id); return;
     }
     if((c=closest("[data-ccedit]"))!==null&&c){ openCcPrice(c.getAttribute("data-ccedit")); return; }
     if((c=closest("[data-dedit]"))!==null&&c){ var dgE=drugById(c.getAttribute("data-dedit")); if(dgE){ closeSheet(); openDrugForm(dgE); } return; }
@@ -7422,7 +8771,8 @@ function wire(){
     }
     if((c=closest("[data-drug]"))!==null&&c){
       var d=null; for(var k=0;k<state.drugs.length;k++) if(state.drugs[k].id===c.getAttribute("data-drug")) d=state.drugs[k];
-      if(d) openDrugForm(d); return;
+      if(d){ if(ui.drugSelOn){ drugSelToggle(d.id); return; } openCardPeek("drug",d.id); }
+      return;
     }
     if((c=closest("#btnBack"))!==null&&c){ go("patients"); return; }
     if((c=closest("#btnEditPatient"))!==null&&c){ var p=patient(ui.patientId); if(p) openPatientForm(p); return; }
@@ -7437,6 +8787,24 @@ function wire(){
     }
     if((c=closest("#colsBtn"))!==null&&c){ state.settings.cardCols=nextCardCols(); save(); renderView(); return; }
     if((c=closest("#colsBtn2"))!==null&&c){ state.settings.drugCols=nextDrugCols(); save(); renderView(); return; }
+    if((c=closest("#dselCancel"))!==null&&c){ ui.drugSelOn=false; ui.drugSel=[]; renderView(); return; }
+    if((c=closest("#trashEmptyBtn"))!==null&&c){ if(confirm(t("trashEmptyQ"))) trashEmptyNow(); return; }
+    if((c=closest("[data-trashrestore]"))!==null&&c){ trashRestore(String(c.getAttribute("data-trashrestore"))); return; }
+    if((c=closest("#cardSizeMinus"))!==null&&c){ cardShapeStep("size",-1); return; }
+    if((c=closest("#cardSizePlus"))!==null&&c){ cardShapeStep("size",1); return; }
+    if((c=closest("#cardRoundMinus"))!==null&&c){ cardShapeStep("round",-1); return; }
+    if((c=closest("#cardRoundPlus"))!==null&&c){ cardShapeStep("round",1); return; }
+    if((c=closest("#cardReset"))!==null&&c){ state.settings.cardSize=2; state.settings.cardRound=2; save(); applyCardShape(); openSetSec("cards"); toast(t("cardResetDone")); return; }
+    if((c=closest("#colsBtnInvAll"))!==null&&c){ state.settings.invColsAll=nextColsOf("invColsAll",1); save(); openSetSec("invoices"); return; }
+    if((c=closest("[data-invdel]"))!==null&&c){ invDelete(String(c.getAttribute("data-invdel"))); return; }
+    if((c=closest("[data-invopen]"))!==null&&c){
+      var rw=c.parentNode;
+      if(rw&&rw.classList&&(rw.classList.contains("open-l")||rw.classList.contains("open-r"))){ rw.classList.remove("open-l","open-r"); return; }
+      if(Date.now()-lastInvSwipe<500) return;
+      openInvSheet(String(c.getAttribute("data-invopen"))); return;
+    }
+    if((c=closest("[data-invback]"))!==null&&c){ openSetSec("invoices"); return; }
+    if((c=closest("[data-invret]"))!==null&&c){ openReturnSheetById(String(c.getAttribute("data-invret"))); return; }
     if((c=closest("[data-colskey]"))!==null&&c){ var ck=String(c.getAttribute("data-colskey")||""), cdv=toNum(c.getAttribute("data-colsdef"))||1; if(ck){ state.settings[ck]=nextColsOf(ck,cdv); save(); renderView(); } return; }
     if((c=closest("[data-ordkey]"))!==null&&c){ openOrderForKey(String(c.getAttribute("data-ordkey")||"")); return; }
     if((c=closest("[data-omv]"))!==null&&c){ moveOrd(String(c.getAttribute("data-okey")||""),String(c.getAttribute("data-oid")||""),String(c.getAttribute("data-omv")||"")); return; }
@@ -7523,6 +8891,7 @@ function wire(){
     if((c=closest("[data-lpdel]"))!==null&&c){
       var lid=c.getAttribute("data-lpdel"), ld=drugById(lid);
       if(ld&&confirm(t("deleteDrugQ")+" "+ld.drug)){
+        trashAdd("drug",ld);
         state.drugs=state.drugs.filter(function(x){ return String(x.id)!==String(lid); });
         save(); closeSheet(); renderView(); toast(t("deleted"));
       }
@@ -7589,6 +8958,11 @@ function wire(){
     }
     if((c=closest("[data-cat]"))!==null&&c){ ui.drugCat=c.getAttribute("data-cat"); ui.drugSearch=""; go("drugs"); return; }
     if((c=closest("#catBack"))!==null&&c){ ui.drugCat=null; ui.drugSearch=""; go("drugs"); return; }
+    if((c=closest("#dqGo"))!==null&&c){
+      var dqi=document.getElementById("dq");
+      if(dqi){ ui.drugSearch=String(dqi.value||""); try{ dqi.blur(); }catch(e){ } }
+      save(); renderView(); return;
+    }
     if((c=closest("#catAdd"))!==null&&c){
       var pre="";
       if(catById(ui.drugCat)) pre="c|"+ui.drugCat;
@@ -7597,17 +8971,23 @@ function wire(){
     }
     if((c=closest("#matCatBack"))!==null&&c){ var cbNode=matCatById(ui.matCat); ui.matCat=cbNode?String(cbNode.parentId||""):""; renderView(); return; }
     if((c=closest("#matAdd"))!==null&&c){ askAddHere(function(){ openMatCatForm(null,String(ui.matCat||"")); },function(){ openMatForm(null,String(ui.matCat||"")); }); return; }
-    if((c=closest("[data-mat]"))!==null&&c){ openMatForm(c.getAttribute("data-mat")); return; }
+    if((c=closest("[data-mphoto]"))!==null&&c){
+      var mid=String(c.getAttribute("data-mphoto")||""), mall=state.resources||[];
+      for(var mi=0;mi<mall.length;mi++){ if(String(mall[mi].id)===mid&&mall[mi].photo){ openPhotoViewer(mall[mi].photo,[]); break; } }
+      return;
+    }
+    if((c=closest("[data-mat]"))!==null&&c){ openCardPeek("mat",c.getAttribute("data-mat")); return; }
     if((c=closest("[data-dtab]"))!==null&&c){ ui.drugTab=c.getAttribute("data-dtab"); ui.vacCat=null; ui.vacSearch=""; go("drugs"); scrollTabIntoView(); return; }
     if((c=closest("[data-vfchip]"))!==null&&c){ ui.vacFilter=c.getAttribute("data-vfchip"); renderView(); return; }
     if((c=closest("[data-vcat]"))!==null&&c){ ui.vacCat=c.getAttribute("data-vcat"); ui.vacSearch=""; go("drugs"); return; }
     if((c=closest("#vacBack"))!==null&&c){ ui.vacCat=null; ui.vacSearch=""; go("drugs"); return; }
     if((c=closest("#vacAdd"))!==null&&c){ openVacForm(null); return; }
     if((c=closest("#addVacTop"))!==null&&c){ openVacForm(null); return; }
-    if((c=closest("[data-vac]"))!==null&&c){ var vv0=vaccineById(c.getAttribute("data-vac")); if(vv0) openVacForm(vv0); return; }
+    if((c=closest("[data-vac]"))!==null&&c){ var vv0=vaccineById(c.getAttribute("data-vac")); if(vv0) openCardPeek("vac",vv0.id); return; }
     if((c=closest("#vacDelete"))!==null&&c){
       var vv1=window.__vacEdit; if(!vv1) return;
       if(!confirm(t("deleteVacQ")+" "+vv1.name)) return;
+      trashAdd("vac",vv1);
       state.vaccines=state.vaccines.filter(function(x){ return String(x.id)!==String(vv1.id); });
       save(); closeSheet(); renderView(); toast(t("deleted")); return;
     }
@@ -7628,6 +9008,7 @@ function wire(){
     if((c=closest("#protoDelete"))!==null&&c){
       if(!protoEdit) return;
       if(!confirm(t("confirmDeleteDrug"))) return;
+      trashAdd("protocol",protoEdit);
       state.protocols=state.protocols.filter(function(x){ return x.id!==protoEdit.id; });
       save(); closeSheet(); renderView(); toast(t("deleted")); return;
     }
@@ -7757,12 +9138,21 @@ function wire(){
       var dcur=window.__drugEdit||null;
       if(!dcur) return;
       if(!confirm(t("confirmDeleteDrug"))) return;
+      trashAdd("drug",dcur);
       state.drugs=state.drugs.filter(function(x){ return x.id!==dcur.id; });
       save(); closeSheet(); renderView(); toast(t("deleted")); return;
     }
     if((c=closest("#btnXlsx"))!==null&&c){ exportXlsx(); return; }
     if((c=closest("#btnBackup"))!==null&&c){ exportJson(); return; }
     if((c=closest("#btnRestore"))!==null&&c){ document.getElementById("fileRestore").click(); return; }
+  });
+  document.addEventListener("keydown",function(ev){
+    if(!ev.target||ev.target.id!=="dq") return;
+    if(ev.key!=="Enter"&&ev.keyCode!==13) return;
+    if(ev.preventDefault) ev.preventDefault();
+    ui.drugSearch=String(ev.target.value||"");
+    try{ ev.target.blur(); }catch(eB){}
+    save(); renderView();
   });
   document.addEventListener("input",function(ev){
     if(applyColorField(ev.target)) return;
@@ -7987,12 +9377,48 @@ function moveOrd(key,id,dir){
   if(j<0||j>=a.length) return;
   var t0=a[i]; a[i]=a[j]; a[j]=t0; save();
   var rows=document.querySelectorAll("#sheet .orow");
-  if(rows.length===a.length&&rows[i]&&rows[j]){ rows[j].parentNode.insertBefore(rows[i],rows[j]); refreshOrderBtns(); }
+  if(rows.length===a.length&&rows[i]&&rows[j]){
+    if(dir==="up") rows[j].parentNode.insertBefore(rows[i],rows[j]);
+    else rows[i].parentNode.insertBefore(rows[j],rows[i]);
+    refreshOrderBtns();
+  }
 }
 var START_VIEWS=["patients","res","sales","drugs","totals","backup"];
 function startView(){ var v=state&&state.settings?String(state.settings.startView||"sales"):"sales"; return START_VIEWS.indexOf(v)>=0?v:"sales"; }
+function cardShapeStep(kind,d){
+  var isSize=(kind==="size"), max=isSize?6:4;
+  var cur=isSize?cardSizeLvl():cardRoundLvl();
+  var nv=Math.max(0,Math.min(max,cur+d));
+  state.settings[isSize?"cardSize":"cardRound"]=nv;
+  save(); applyCardShape();
+  var lab=document.getElementById(isSize?"cardSizeVal":"cardRoundVal");
+  if(lab) lab.textContent=t("cardStepOf",{n:String(nv+1),m:String(max+1)});
+  var b1=document.getElementById(isSize?"cardSizeMinus":"cardRoundMinus");
+  var b2=document.getElementById(isSize?"cardSizePlus":"cardRoundPlus");
+  if(b1) b1.disabled=(nv<=0);
+  if(b2) b2.disabled=(nv>=max);
+}
 function cardsSectionHtml(){
+  var L=cardSizeLvl(), R=cardRoundLvl();
   var h='<div data-cards="1">'
+    +'<div class="authsub" style="margin:0 0 4px;font-weight:800">'+esc(t("cardShapeTitle"))+'</div>'
+    +'<div class="authsub" style="margin:0 0 8px">'+esc(t("cardShapeHint"))+'</div>'
+    +'<div class="authrow" style="margin:0 0 8px"><div><div class="authlabel">'+esc(t("cardSizeLbl"))+'</div>'
+    +'<div class="authsub" id="cardSizeVal">'+esc(t("cardStepOf",{n:String(L+1),m:"7"}))+'</div></div>'
+    +'<div style="display:flex;gap:6px;flex:0 0 auto">'
+    +'<button class="chip-btn" type="button" id="cardSizeMinus" aria-label="'+esc(t("cardSmaller"))+'"'+(L<=0?" disabled":"")+'>\u2212</button>'
+    +'<button class="chip-btn" type="button" id="cardSizePlus" aria-label="'+esc(t("cardBigger"))+'"'+(L>=6?" disabled":"")+'>+</button>'
+    +'</div></div>'
+    +'<div class="authrow" style="margin:0 0 8px"><div><div class="authlabel">'+esc(t("cardRoundLbl"))+'</div>'
+    +'<div class="authsub" id="cardRoundVal">'+esc(t("cardStepOf",{n:String(R+1),m:"5"}))+'</div></div>'
+    +'<div style="display:flex;gap:6px;flex:0 0 auto">'
+    +'<button class="chip-btn" type="button" id="cardRoundMinus" aria-label="'+esc(t("cardLessRound"))+'"'+(R<=0?" disabled":"")+'>\u2212</button>'
+    +'<button class="chip-btn" type="button" id="cardRoundPlus" aria-label="'+esc(t("cardMoreRound"))+'"'+(R>=4?" disabled":"")+'>+</button>'
+    +'</div></div>'
+    +'<button class="btn ghost block" type="button" id="cardReset" style="margin:0 0 14px;min-height:38px;font-size:13.5px">'+esc(t("cardReset"))+'</button>'
+    +'<div class="item" style="pointer-events:none;margin:8px 0 16px"><div class="item-top">'
+    +'<span class="item-name">'+esc(t("cardPreviewName"))+'</span><span class="badge type num">3</span></div>'
+    +'<div class="item-meta">'+esc(t("cardPreviewMeta"))+'</div></div>'
     +'<div class="field" id="clColsField"><label>'+esc(t("clientsLayout"))+'</label><div class="seg">'
     +'<label><input type="radio" name="cl_cols" value="2"'+(cardCols()===2?" checked":"")+'><span>'+esc(t("twoPerRow"))+'</span></label>'
     +'<label><input type="radio" name="cl_cols" value="auto"'+(cardCols()==="auto"?" checked":"")+'><span>'+esc(t("autoLayout"))+'</span></label>'
@@ -8117,6 +9543,7 @@ setTimeout(function(){ try{ bkMaybeAuto(); }catch(e){} },2500);
   });
   state.settings.cardFix1=true; save();
 })();
+trashPurge();
 ensureAuthDefaults();
 ensureBills();
 ui.lang=state.settings.lang;
@@ -8391,6 +9818,55 @@ function wtCalc(){
   out.innerHTML='<b>'+esc(aiNum(a))+' \u2013 '+esc(aiNum(b))+'</b> '+esc(t("wtGram"));
   if(sub) sub.textContent='\u2248 '+aiNum(Math.round(a/10)/100)+' \u2013 '+aiNum(Math.round(b/10)/100)+' '+t("wtKg");
 }
+var FEED_BR=[13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,94,99,104,109,114,119,124,129,134,139,144,149,154,159,164,169,174,179,184,189,194,199,204,209,214,219,224,229,234];
+var FEED_LY=[10,12,14,16,18,20,23,26,29,32,35,38,41,44,47,50,53,56,59,62,66,70,74,78,82,86,90,94,98,102,105,106,107,108,109,110,111,112,113,114];
+function feedKind(){ var on=document.querySelector('[data-fdk].on'); return (on&&on.getAttribute("data-fdk")==="layer")?"layer":"broiler"; }
+function feedMode(){ var on=document.querySelector('[data-fdm].on'); return (on&&on.getAttribute("data-fdm")==="weight")?"weight":"age"; }
+function feedGram(){
+  var layer=feedKind()==="layer";
+  if(feedMode()==="weight"){
+    var w=toNum((document.getElementById("fdW")||{}).value);
+    if(!(w>0)) return 0;
+    return layer? w*55 : w*80;
+  }
+  var raw=String((document.getElementById("fdA")||{}).value||"").trim();
+  var d=toNum(numClean(raw,"int"));
+  if(raw===""||!(d>0)) return 0;
+  var tbl=layer?FEED_LY:FEED_BR;
+  return tbl[Math.min(tbl.length-1,Math.max(0,d-1))];
+}
+function feedCalc(){
+  var out=document.getElementById("fdOut"), sub=document.getElementById("fdSub");
+  if(!out) return;
+  var g=feedGram();
+  if(!(g>0)){ out.textContent=""; if(sub) sub.textContent=t("feedNeed"); return; }
+  var n=toNum((document.getElementById("fdN")||{}).value);
+  var days=toNum((document.getElementById("fdD")||{}).value);
+  var meals=toNum((document.getElementById("fdM")||{}).value)||2;
+  out.innerHTML='<b>'+esc(aiNum(Math.round(g)))+'</b> '+esc(t("feedGramUnit"));
+  var parts=[];
+  if(n>0){
+    var kgDay=n*g/1000;
+    parts.push(t("feedDayKg",{v:aiNum(Math.round(kgDay*10)/10)}));
+    if(days>0) parts.push(t("feedPeriodKg",{v:aiNum(Math.round(kgDay*days*10)/10),d:aiNum(days)}));
+    if(meals>0) parts.push(t("feedPerMeal",{v:aiNum(Math.round(kgDay/meals*100)/100)}));
+  } else {
+    parts.push(t("feedBirdsNeed"));
+  }
+  if(sub) sub.textContent=parts.join(" \u00b7 ");
+}
+document.addEventListener("click",function(ev){
+  var b=(ev.target&&ev.target.closest)?ev.target.closest("[data-fdk],[data-fdm]"):null;
+  if(!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  var grp=b.hasAttribute("data-fdk")?"data-fdk":"data-fdm";
+  var all=document.querySelectorAll("["+grp+"]");
+  for(var i=0;i<all.length;i++){ if(all[i]===b) all[i].classList.add("on"); else all[i].classList.remove("on"); }
+  var aw=document.getElementById("fdAWrap"), ww=document.getElementById("fdWWrap"), byW=(feedMode()==="weight");
+  if(aw) aw.hidden=byW;
+  if(ww) ww.hidden=!byW;
+  feedCalc();
+},true);
 document.addEventListener("change",function(e){
   var t2=e.target; if(!t2||!t2.id) return;
   if(t2.id==="wKgU") waterCalc();
@@ -8408,10 +9884,11 @@ function dose2Calc(){
   if(!(c>0)||!(w>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("d2Need"))+'</div>'; return; }
   var ml=Math.round((n*w/c)*10*100)/100;
   var on=document.querySelector('[data-freq].on'), per=(on&&on.getAttribute("data-freq")==="12")?2:1;
-  var each=ml/per;
+  var each=Math.round(ml/per*100)/100;
   out.innerHTML='<div class="doseout" style="color:var(--unpaid-ink);font-weight:850">'+esc(t("d2Unverified"))+'</div>'
-    +'<div class="doseout">'+esc(t("d2MlDay",{v:aiNum(ml)})+" \u00b7 "+t(per===2?"d2Each12":"d2Each24",{v:aiNum(each)}))+'</div>'
-    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+aiNum(n)+" \u00d7 "+aiNum(w)+" kg \u00f7 "+aiNum(c)+"%) \u00d7 10 = "+aiNum(ml)+" ml")+'</bdi></div>';
+    +'<div class="doseout">'+esc(t(per===2?"d2Dose12":"d2Dose24",{v:aiNum(each)}))+'</div>'
+    +(per===2?'<div class="authsub">'+esc(t("d2Day24",{v:aiNum(ml)}))+'</div>':'')
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+(per===2?"(":"")+aiNum(n)+" \u00d7 "+aiNum(w)+" kg \u00f7 "+aiNum(c)+"%) \u00d7 10"+(per===2?") \u00f7 2":"")+" = "+aiNum(each)+" ml")+'</bdi></div>';
 }
 function doseRefCalc(){
   var out=document.getElementById("dRefOut"); if(!out) return;
@@ -8815,6 +10292,7 @@ function aiOpen(pid,drugName,doseText){
   aiDoseCalc();
   try{ lightCalc(); }catch(eL){}
   try{ wtCalc(); }catch(eW){}
+  try{ feedCalc(); }catch(eF){}
 }
 document.addEventListener("input",function(ev){
   var id=ev.target&&ev.target.id;
@@ -8825,6 +10303,7 @@ document.addEventListener("input",function(ev){
   if(id==="spN") spaceCalc();
   if(id==="ltD") lightCalc();
   if(id==="wtD") wtCalc();
+  if(id&&id.indexOf("fd")===0&&id.length<4) feedCalc();
   if(id&&id.indexOf("fv_")===0){ var _fx=id.slice(3).split("_")[0]; formulaCalc(_fx); }
 },true);
 document.addEventListener("click",function(ev){
@@ -8971,6 +10450,27 @@ var CAT_GONE_BUILTIN=["pets","poultry","rabbits","large"];
 (function(){
   var en=I18N.en, ar=I18N.ar;
   en.catDelete="Delete card";
+  en.feedTitle="Feed calculation"; en.feedSub="Grams per bird per day, then the whole flock.";
+  en.feedBroiler="Broiler"; en.feedLayer="Layer";
+  en.feedByAge="By age"; en.feedByWeight="By weight";
+  en.feedAge="Age (days)"; en.feedWeight="Bird weight (kg)";
+  en.feedBirds="Birds"; en.feedDays="Days"; en.feedMeals="Meals";
+  en.feedGramUnit="g / bird / day";
+  en.feedDayKg="Total {v} kg per day"; en.feedPeriodKg="{v} kg for the period ({d} days)"; en.feedPerMeal="{v} kg per meal";
+  en.feedNeed="Enter the age or the weight."; en.feedBirdsNeed="Enter the number of birds for the flock total.";
+  en.feedNote="Indicative numbers only - check against the feed maker's table and the vet.";
+  ar.feedTitle="\u062d\u0633\u0627\u0628 \u0627\u0644\u0639\u0644\u064a\u0642\u0629"; ar.feedSub="\u062c\u0631\u0627\u0645 \u0627\u0644\u0637\u064a\u0631 \u0641\u064a \u0627\u0644\u064a\u0648\u0645\u060c \u062b\u0645 \u0627\u0644\u0642\u0637\u064a\u0639 \u0643\u0644\u0647.";
+  ar.feedBroiler="\u062a\u0633\u0645\u064a\u0646"; ar.feedLayer="\u0628\u064a\u0627\u0636";
+  ar.feedByAge="\u0628\u0627\u0644\u0639\u0645\u0631"; ar.feedByWeight="\u0628\u0627\u0644\u0648\u0632\u0646";
+  ar.feedAge="\u0627\u0644\u0639\u0645\u0631 (\u064a\u0648\u0645)"; ar.feedWeight="\u0648\u0632\u0646 \u0627\u0644\u0637\u064a\u0631 (\u0643\u062c\u0645)";
+  ar.feedBirds="\u0639\u062f\u062f \u0627\u0644\u0637\u064a\u0648\u0631"; ar.feedDays="\u0639\u062f\u062f \u0627\u0644\u0623\u064a\u0627\u0645"; ar.feedMeals="\u0639\u062f\u062f \u0627\u0644\u0648\u062c\u0628\u0627\u062a";
+  ar.feedGramUnit="\u062c\u0631\u0627\u0645 / \u0637\u064a\u0631 / \u064a\u0648\u0645";
+  ar.feedDayKg="\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a {v} \u0643\u062c\u0645 \u0641\u064a \u0627\u0644\u064a\u0648\u0645";
+  ar.feedPeriodKg="{v} \u0643\u062c\u0645 \u0644\u0644\u0641\u062a\u0631\u0629 ({d} \u064a\u0648\u0645)";
+  ar.feedPerMeal="{v} \u0643\u062c\u0645 \u0644\u0644\u0648\u062c\u0628\u0629";
+  ar.feedNeed="\u0627\u0643\u062a\u0628 \u0627\u0644\u0639\u0645\u0631 \u0623\u0648 \u0627\u0644\u0648\u0632\u0646.";
+  ar.feedBirdsNeed="\u0627\u0643\u062a\u0628 \u0639\u062f\u062f \u0627\u0644\u0637\u064a\u0648\u0631 \u0639\u0634\u0627\u0646 \u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0642\u0637\u064a\u0639.";
+  ar.feedNote="\u0623\u0631\u0642\u0627\u0645 \u0625\u0631\u0634\u0627\u062f\u064a\u0629 \u0641\u0642\u0637 - \u0631\u0627\u062c\u0639 \u062c\u062f\u0648\u0644 \u0627\u0644\u0645\u0635\u0646\u0639 \u0648\u0627\u0644\u0637\u0628\u064a\u0628.";
   en.catDelSure="This card goes away for good and cannot come back.";
   en.catDelHasN="This card still has {n} drugs. Move them to another card first, then this card is deleted.";
   en.catDelHasNVac="This card still has {n} vaccines. Move them to another card first, then this card is deleted.";
@@ -9094,10 +10594,11 @@ function catDelSheet(k,kind){
   h='<div class="authsub">'+esc(msg)+'</div>';
   if(pts.length) h+='<div class="authsub" style="margin-top:8px">'+esc(pts.length===1?t("catDelPatientsOne"):t("catDelPatients",{n:String(pts.length)}))+'</div>';
   if(others.length){
-    h+='<div class="catmenu" style="margin-top:12px">';
+    h+='<div class="alist" style="margin-top:12px">'
+      +'<button class="arow aback" type="button" data-catback="'+esc(String(k))+'|'+esc(kind)+'" aria-label="'+esc(t("back"))+'"><span class="ar">&#8592;</span></button>';
     for(var i=0;i<others.length;i++){
       var to=others[i];
-      h+='<button class="btn block" type="button" data-catmv="'+esc(String(k))+'|'+esc(String(to))+'|'+esc(kind)+'">'
+      h+='<button class="arow" type="button" data-catmv="'+esc(String(k))+'|'+esc(String(to))+'|'+esc(kind)+'">'
         +esc(t("catDelMoveTo",{name:catLabel(to)}))+'</button>';
     }
     h+='</div>';
@@ -9108,21 +10609,21 @@ function catDelSheet(k,kind){
 }
 
 /* the long-press menu: Hide is gone, Delete replaces it, every card can go */
-lpCat=function(k){
-  var html='<div class="catmenu">'
-    +'<button class="btn block" type="button" data-catopen="'+esc(String(k))+'">'+esc(t("showDrugsIn"))+'</button>'
-    +'<button class="btn block" type="button" data-catrename="'+esc(String(k))+'">'+esc(t("renameCard"))+'</button>'
-    +'<button class="btn danger block" type="button" data-catdel3="'+esc(String(k))+'|drug">'+esc(t("catDelete"))+'</button>'
-    +'</div>';
-  openSheetRaw(catLabel(k),html,t("cancel"),function(){ closeSheet(); },false);
+lpCat=function(k,el){
+  var tgt=el||cardEl("cat",k)||document.querySelector('[data-cat="'+k+'"]');
+  openInlineMenu(tgt,[
+    {t:t("showDrugsIn"),on:function(){ catOpenList(k); }},
+    {t:t("renameCard"),on:function(){ catRename(k); }},
+    {t:t("catDelete"),danger:true,on:function(){ catDelSheet(k,"drug"); }}
+  ]);
 };
-lpVacCat=function(k){
-  var html='<div class="catmenu">'
-    +'<button class="btn block" type="button" data-vcatopen="'+esc(String(k))+'">'+esc(t("vaccinesInCard"))+'</button>'
-    +'<button class="btn block" type="button" data-catrename="'+esc(String(k))+'">'+esc(t("renameCard"))+'</button>'
-    +'<button class="btn danger block" type="button" data-catdel3="'+esc(String(k))+'|vac">'+esc(t("catDelete"))+'</button>'
-    +'</div>';
-  openSheetRaw(catLabel(k),html,t("cancel"),function(){ closeSheet(); },false);
+lpVacCat=function(k,el){
+  var tgt=el||document.querySelector('[data-vcat="'+k+'"]');
+  openInlineMenu(tgt,[
+    {t:t("vaccinesInCard"),on:function(){ catOpenVacList(k); }},
+    {t:t("renameCard"),on:function(){ catRename(k); }},
+    {t:t("catDelete"),danger:true,on:function(){ catDelSheet(k,"vac"); }}
+  ]);
 };
 
 /* the card-order sheet no longer offers a hide/show toggle */
@@ -9145,6 +10646,17 @@ document.addEventListener("click",function(ev){
     ev.preventDefault(); ev.stopPropagation();
     var v=String(el.getAttribute("data-catdel3")).split("|");
     catDelSheet(v[0],v[1]==="vac"?"vac":"drug");
+    return;
+  }
+  el=pick("data-catback");
+  if(el){
+    ev.preventDefault(); ev.stopPropagation();
+    var bk=String(el.getAttribute("data-catback")).split("|");
+    closeSheet();
+    setTimeout(function(){
+      try{ ui.drugCat=null; ui.drugSearch=""; ui.drugTab=(bk[1]==="vac")?"vaccines":"drugs"; go("drugs"); }catch(eB){}
+      setTimeout(function(){ if(bk[1]==="vac") lpVacCat(bk[0]); else lpCat(bk[0]); },160);
+    },240);
     return;
   }
   el=pick("data-catmv");
@@ -9294,6 +10806,9 @@ function chatNoteSave(text){
   save(); return true;
 }
 function chatNoteDel(id){
+  var nn=null, src=chatNotes();
+  for(var i=0;i<src.length;i++) if(String(src[i].id)===String(id)) nn=src[i];
+  if(nn) trashAdd("note",nn);
   state.aiNotes=chatNotes().filter(function(n){ return String(n.id)!==String(id); });
   save();
 }
@@ -9687,6 +11202,117 @@ function ratCalcBody(){
     +'<div class="wres" id="rcLOut"></div></div>'
     +'<div class="wsub" id="rcLSub"></div>';
 }
+function doseCalcCardsHtml(){
+  var h='';
+  h+='<div class="ai-card compact" id="rdCard"><div class="inc"><div class="authlabel">'+esc(t("d2Title"))+'</div>'
+    +'<div class="authsub">'+esc(t("d2SubDose"))+'</div></div>'
+    +'<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--unpaid-bg);color:var(--unpaid-ink);font-size:12px;font-weight:850;line-height:1.45">'+esc(t("d2Unverified"))+'<br><span style="font-weight:650">'+esc(t("d2UnverifiedSub"))+'</span></div>'
+    +'<div class="cpair" style="margin-top:10px"><div class="field"><label for="rdDose">'+esc(t("d2DoseLbl"))+'</label><input id="rdDose" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
+    +'<div class="field"><label for="rdConc">'+esc(t("d2Conc"))+'</label><input id="rdConc" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="rdWt">'+esc(t("d2Wt"))+'</label><div class="inw"><input id="rdWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="rdWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div>'
+    +'<div class="field"><label for="rdCount">'+esc(t("d2Dose"))+'</label><input id="rdCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div></div>'
+    +'<div class="mrow" style="margin-top:8px"><button type="button" class="mbtn on" data-rdfreq="24">'+esc(t("d2Every24"))+'</button>'
+    +'<button type="button" class="mbtn" data-rdfreq="12">'+esc(t("d2Every12"))+'</button></div>'
+    +'<div class="ai-out" id="rdOut"></div>'
+    +'<div class="doseeq">'+esc(t("d2EqDose"))+'<br>'+esc(t("d2EqDoseSub"))+'</div></div>';
+  h+='<div class="ai-card compact" id="rrCard"><div class="inc"><div class="authlabel">'+esc(t("dRefTitle"))+'</div>'
+    +'<div class="authsub">'+esc(t("dRefSub"))+'</div></div>'
+    +'<div class="cpair" style="margin-top:10px"><div class="field"><label for="rrCount">'+esc(t("d2Dose"))+'</label><input id="rrCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div>'
+    +'<div class="field"><label for="rrWt">'+esc(t("dRefWt"))+'</label><div class="inw"><input id="rrWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="rrWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="rrRef">'+esc(t("dRefRef"))+'</label><div class="inw"><input id="rrRef" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="rrRefU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div></div>'
+    +'<div class="ai-out" id="rrOut"></div>'
+    +'<div class="doseeq">'+esc(t("dRefEq"))+'</div></div>';
+  return h;
+}
+function rdCalc(){
+  var out=document.getElementById("rdOut"); if(!out) return;
+  var dRaw=String((document.getElementById("rdDose")||{}).value||"").trim();
+  var cRaw=String((document.getElementById("rdConc")||{}).value||"").trim();
+  var wRaw=String((document.getElementById("rdWt")||{}).value||"").trim();
+  var nRaw=String((document.getElementById("rdCount")||{}).value||"").trim();
+  var d=(dRaw==="")?1:toNum(dRaw), c=toNum(cRaw), wIn=toNum(wRaw);
+  var w=((document.getElementById("rdWtU")||{}).value==="g")?wIn/1000:wIn;
+  var n=(nRaw==="")?1:toNum(nRaw);
+  if(!(d>0)||!(c>0)||!(w>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("d2Need"))+'</div>'; return; }
+  var ml=Math.round((d*n*w/c)*10*100)/100;
+  var on=document.querySelector('[data-rdfreq].on'), per=(on&&on.getAttribute("data-rdfreq")==="12")?2:1;
+  var each=Math.round(ml/per*100)/100;
+  out.innerHTML='<div class="doseout" style="color:var(--unpaid-ink);font-weight:850">'+esc(t("d2Unverified"))+'</div>'
+    +'<div class="doseout">'+esc(t(per===2?"d2Dose12":"d2Dose24",{v:aiNum(each)}))+'</div>'
+    +(per===2?'<div class="authsub">'+esc(t("d2Day24",{v:aiNum(ml)}))+'</div>':'')
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+(per===2?"(":"")+aiNum(d)+" \u00d7 "+aiNum(n)+" \u00d7 "+aiNum(w)+" kg \u00f7 "+aiNum(c)+"%) \u00d7 10"+(per===2?") \u00f7 2":"")+" = "+aiNum(each)+" ml")+'</bdi></div>';
+}
+function rrCalc(){
+  var out=document.getElementById("rrOut"); if(!out) return;
+  var wIn=toNum((document.getElementById("rrWt")||{}).value);
+  var w=((document.getElementById("rrWtU")||{}).value==="g")?wIn/1000:wIn;
+  var rIn=toNum((document.getElementById("rrRef")||{}).value);
+  var r=((document.getElementById("rrRefU")||{}).value==="g")?rIn/1000:rIn;
+  var nRaw=String((document.getElementById("rrCount")||{}).value||"").trim();
+  var n=(nRaw==="")?1:toNum(nRaw);
+  if(!(w>0)||!(r>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("dRefNeed"))+'</div>'; return; }
+  var ml=Math.round((n*w/r)*100)/100;
+  out.innerHTML='<div class="doseout">'+esc(t("dRefOut",{v:aiNum(ml)}))+'</div>'
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+aiNum(n)+" \u00d7 "+aiNum(w)+" kg) \u00f7 "+aiNum(r)+" kg = "+aiNum(ml)+" ml")+'</bdi></div>';
+}
+function doseCalcInDrugHtml(r){
+  var doseTxt=String((r&&r.dose)||"").trim(), pConc="", pDose="";
+  var pc=/(\d+(?:[.,]\d+)?)\s*%/.exec(doseTxt);
+  if(pc){ pConc=pc[1].replace(",","."); }
+  else { var pd=/(\d+(?:[.,]\d+)?)/.exec(doseTxt); if(pd) pDose=pd[1].replace(",","."); }
+  return '<div class="dcalcbox compact"><div class="authlabel" style="margin:0 0 2px">'+esc(t("d2Title"))+'</div>'
+    +'<div class="authsub">'+esc(t("d2SubDose"))+'</div>'
+    +'<div class="cpair" style="margin-top:10px"><div class="field"><label for="pdDose">'+esc(t("d2DoseLbl"))+'</label><input id="pdDose" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1" value="'+esc(pDose)+'"></div>'
+    +'<div class="field"><label for="pdConc">'+esc(t("d2Conc"))+'</label><input id="pdConc" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0" value="'+esc(pConc)+'"></div></div>'
+    +'<div class="cpair" style="margin-top:8px"><div class="field"><label for="pdWt">'+esc(t("d2Wt"))+'</label><div class="inw"><input id="pdWt" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="pdWtU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div>'
+    +'<div class="field"><label for="pdCount">'+esc(t("d2Dose"))+'</label><input id="pdCount" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="1"></div></div>'
+    +'<div class="mrow" style="margin-top:8px"><button type="button" class="mbtn on" data-pdfreq="24">'+esc(t("d2Every24"))+'</button>'
+    +'<button type="button" class="mbtn" data-pdfreq="12">'+esc(t("d2Every12"))+'</button></div>'
+    +'<div class="ai-out" id="pdOut"></div>'
+    +'<div class="doseeq">'+esc(t("d2EqDose"))+'<br>'+esc(t("d2EqDoseSub"))+'</div></div>';
+}
+function pdCalc(){
+  var out=document.getElementById("pdOut"); if(!out) return;
+  var dRaw=String((document.getElementById("pdDose")||{}).value||"").trim();
+  var cRaw=String((document.getElementById("pdConc")||{}).value||"").trim();
+  var wRaw=String((document.getElementById("pdWt")||{}).value||"").trim();
+  var nRaw=String((document.getElementById("pdCount")||{}).value||"").trim();
+  var d=(dRaw==="")?1:toNum(dRaw), c=toNum(cRaw), wIn=toNum(wRaw);
+  var w=((document.getElementById("pdWtU")||{}).value==="g")?wIn/1000:wIn;
+  var n=(nRaw==="")?1:toNum(nRaw);
+  if(!(d>0)||!(c>0)||!(w>0)||!(n>0)){ out.innerHTML='<div class="authsub">'+esc(t("d2Need"))+'</div>'; return; }
+  var ml=Math.round((d*n*w/c)*10*100)/100;
+  var on=document.querySelector('[data-pdfreq].on'), per=(on&&on.getAttribute("data-pdfreq")==="12")?2:1;
+  var each=Math.round(ml/per*100)/100;
+  out.innerHTML='<div class="doseout" style="color:var(--unpaid-ink);font-weight:850">'+esc(t("d2Unverified"))+'</div>'
+    +'<div class="doseout">'+esc(t(per===2?"d2Dose12":"d2Dose24",{v:aiNum(each)}))+'</div>'
+    +(per===2?'<div class="authsub">'+esc(t("d2Day24",{v:aiNum(ml)}))+'</div>':'')
+    +'<div class="doseeq" style="font-weight:800"><bdi dir="ltr">'+esc("ml = ("+(per===2?"(":"")+aiNum(d)+" \u00d7 "+aiNum(n)+" \u00d7 "+aiNum(w)+" kg \u00f7 "+aiNum(c)+"%) \u00d7 10"+(per===2?") \u00f7 2":"")+" = "+aiNum(each)+" ml")+'</bdi></div>';
+}
+document.addEventListener("input",function(ev){
+  var id=ev.target&&ev.target.id;
+  if(id==="pdDose"||id==="pdConc"||id==="pdWt"||id==="pdCount") pdCalc();
+  if(id==="rdDose"||id==="rdConc"||id==="rdWt"||id==="rdCount") rdCalc();
+  if(id==="rrCount"||id==="rrWt"||id==="rrRef") rrCalc();
+},true);
+document.addEventListener("change",function(ev){
+  var id=ev.target&&ev.target.id;
+  if(id==="pdWtU") pdCalc();
+  if(id==="rdWtU") rdCalc();
+  if(id==="rrWtU"||id==="rrRefU") rrCalc();
+},true);
+document.addEventListener("click",function(ev){
+  var pb=(ev.target&&ev.target.closest)?ev.target.closest("[data-pdfreq]"):null;
+  if(pb){
+    var pall=document.querySelectorAll("[data-pdfreq]");
+    for(var pi=0;pi<pall.length;pi++) pall[pi].classList.toggle("on",pall[pi]===pb);
+    pdCalc();
+  }
+  var b=(ev.target&&ev.target.closest)?ev.target.closest("[data-rdfreq]"):null; if(!b) return;
+  var all=document.querySelectorAll("[data-rdfreq]");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("on",all[i]===b);
+  rdCalc();
+},true);
 function ratTempEq(d){
   d=Math.max(0,toNum(d));
   var v=tempAt(d).toFixed(1);
@@ -9756,7 +11382,7 @@ document.addEventListener("click",function(e){
 });
 
 function shellRations(){
-  return ratCalcHtml()+ratpCardHtml()+ratCardHtml()
+  return ratCalcHtml()+doseCalcCardsHtml()+ratpCardHtml()+ratCardHtml()
     +'<div class="sec-title">'+esc(t("ratMats"))+'</div><div class="bhint" id="ratMatHint" hidden></div><div class="list" id="ratMatList"></div>'
     +'<button class="btn block" type="button" data-rat="newmat" style="margin-top:10px">'+esc(t("matAdd"))+'</button>'
     +'<div class="sec-title">'+esc(t("ratSavedList"))+'</div><div class="catbar" style="gap:8px;margin:0 0 8px">'+colsBtnHtml("colsBtnRat","ratCols",1)+ordBtnHtml("ordBtnRat","rations")+'</div><div class="list '+colsCls("ratCols",1)+'" id="ratSaved"></div>';
@@ -9823,7 +11449,7 @@ function paintRatSaved(){
       +'<div class="item-meta" dir="auto"><span>'+esc(meta.join(" \u00b7 "))+'</span></div></button>';
   }).join("");
 }
-function paintRations(){ paintRatCalc(); paintRatRows(); paintRatMats(); paintRatSaved(); paintRatp(); }
+function paintRations(){ paintRatCalc(); paintRatRows(); paintRatMats(); paintRatSaved(); paintRatp(); try{ rdCalc(); rrCalc(); }catch(eD){} }
 function ratSaveOpen(){
   var rows=(RAT.rows||[]).filter(function(r){ return matById(r.mid)&&toNum(r.kg)>0; });
   if(!rows.length){ toast(t("ratNeedMat")); return; }
@@ -9861,6 +11487,7 @@ function openMatLibForm(m){
     save(); closeSheet(); toast(t("saved"));
   }, isNew?null:function(){
     if(!confirm(t("matDelQ"))) return;
+    trashAdd("mat",m);
     state.materials=(state.materials||[]).filter(function(x){ return String(x.id)!==String(m.id); });
     RAT.rows=(RAT.rows||[]).filter(function(r){ return String(r.mid)!==String(m.id); });
     save(); closeSheet(); toast(t("deleted"));
@@ -9882,6 +11509,7 @@ function openRatSaved(id){
   del.hidden=false; del.textContent=t("del");
   del.onclick=function(){
     if(!confirm(t("ratDelQ"))) return;
+    trashAdd("ration",r);
     state.rations=(state.rations||[]).filter(function(x){ return String(x.id)!==String(r.id); });
     save(); closeSheet(); toast(t("deleted"));
   };
@@ -10175,6 +11803,21 @@ function chatSheetHtml(p,drugName){
     +'<div class="field"><label for="wKg">'+esc(t("waterPerBird"))+'</label><div class="inw"><input id="wKg" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"><select id="wKgU" aria-label="unit"><option value="kg">kg</option><option value="g">g</option></select></div></div>'
     +'<div class="wres" id="waterOut"></div></div>'
     +'<div class="wsub" id="waterSub2"></div></div>';
+  h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("feedTitle"))+'</div>'
+    +'<div class="authsub">'+esc(t("feedSub"))+'</div></div>'
+    +'<div class="filterbar" style="margin:2px 0 6px;padding:0">'
+    +'<button type="button" class="mbtn on" data-fdk="broiler">'+esc(t("feedBroiler"))+'</button>'
+    +'<button type="button" class="mbtn" data-fdk="layer">'+esc(t("feedLayer"))+'</button></div>'
+    +'<div class="filterbar" style="margin:0 0 6px;padding:0">'
+    +'<button type="button" class="mbtn on" data-fdm="age">'+esc(t("feedByAge"))+'</button>'
+    +'<button type="button" class="mbtn" data-fdm="weight">'+esc(t("feedByWeight"))+'</button></div>'
+    +'<div class="cpair"><div class="field" id="fdAWrap"><label for="fdA">'+esc(t("feedAge"))+'</label><input id="fdA" type="text" inputmode="numeric" data-num="int" placeholder="0"></div>'
+    +'<div class="field" id="fdWWrap" hidden><label for="fdW">'+esc(t("feedWeight"))+'</label><input id="fdW" type="text" inputmode="decimal" data-num="dec" step="any" placeholder="0"></div>'
+    +'<div class="field"><label for="fdN">'+esc(t("feedBirds"))+'</label><input id="fdN" type="text" inputmode="numeric" data-num="int" placeholder="0"></div></div>'
+    +'<div class="cpair"><div class="field"><label for="fdD">'+esc(t("feedDays"))+'</label><input id="fdD" type="text" inputmode="numeric" data-num="int" placeholder="0"></div>'
+    +'<div class="field"><label for="fdM">'+esc(t("feedMeals"))+'</label><input id="fdM" type="text" inputmode="numeric" data-num="int" placeholder="2"></div></div>'
+    +'<div class="wres" id="fdOut"></div><div class="wsub" id="fdSub"></div>'
+    +'<div class="bhint" style="margin-top:8px">'+esc(t("feedNote"))+'</div></div>';
   h+='<div class="ai-card compact"><div class="inc"><div class="authlabel">'+esc(t("d2Title"))+'</div>'
     +'<div class="authsub">'+esc(t("d2Sub"))+'</div></div>'
     +'<div style="margin:10px 0 0;padding:9px 11px;border-radius:11px;background:var(--unpaid-bg);color:var(--unpaid-ink);font-size:12px;font-weight:850;line-height:1.45">'+esc(t("d2Unverified"))+'<br><span style="font-weight:650">'+esc(t("d2UnverifiedSub"))+'</span></div>'
@@ -10237,6 +11880,7 @@ aiOpen=function(pid,drugName,doseText,restore){
   aiDoseCalc();
   try{ lightCalc(); }catch(eL){}
   try{ wtCalc(); }catch(eW){}
+  try{ feedCalc(); }catch(eF){}
   if(restore) chatRestoreSheet();
   chatPaintAll();
   chatRefreshFiles();
@@ -10964,7 +12608,7 @@ function feeLongPress(k){
   k=String(k||"");
   var isDef=(k==="large"||k==="pets"), cat=catById(k);
   var nm=isDef?t(k):(cat?cat.name:k);
-  openSheetRaw(nm,'<div class="authsub">'+esc(t(isDef?"feeDelDefQ":"feeDelQ"))+'</div>',t("del"),function(){ feeDelete(k); },true);
+  confirmSheet(nm,t("del"),function(){ feeDelete(k); },t(isDef?"feeDelDefQ":"feeDelQ"));
 }
 function feeDelete(k){
   k=String(k||"");
@@ -11606,7 +13250,7 @@ function pmAddFiles(files){
 function pmDeleteIds(ids){
   var keep=[];
   pmPhotos().forEach(function(p){
-    if(ids.indexOf(String(p.id))>=0){ pmDelId(p.id); delete pmCache[String(p.id)]; }
+    if(ids.indexOf(String(p.id))>=0){ trashAdd("photo",p); delete pmCache[String(p.id)]; }
     else keep.push(p);
   });
   state.pm=state.pm||{}; state.pm.photos=keep;
@@ -11634,8 +13278,8 @@ function pmUngroup(ids){
   save(); renderView();
   if(n) toast(t("pmOutDone",{n:n}));
 }
-function pmConfirmSheet(msg,onYes){
-  openSheetRaw(t("pmSure"),'<div class="authsub" style="font-size:14px;line-height:1.5">'+esc(msg)+'</div>',t("del"),function(){ closeSheet(); onYes(); },true);
+function pmConfirmSheet(msg,onYes,note){
+  confirmSheet(msg,t("del"),onYes,note);
 }
 var pmEditingId="";
 var pmGroupEditing="";
@@ -12064,10 +13708,10 @@ document.addEventListener("click",function(e){
   if((b=tg.closest("#pmGroupBack"))!==null&&b){ ui.pmGroup=""; ui.pmSel={}; ui.pmMode=false; renderView(); return; }
   if((b=tg.closest("#pmGroupDel"))!==null&&b){
     var grp=String(ui.pmGroup||""); if(!grp) return;
-    pmConfirmSheet(t("pmDelGroupSure"),function(){
+    pmConfirmSheet(t("pmDelGroup")+"?",function(){
       var ids2=pmPhotos().filter(function(p){ return String(p.group||"")===grp; }).map(function(p){ return String(p.id); });
       ui.pmGroup=""; pmDeleteIds(ids2);
-    });
+    },t("pmDelGroupSure"));
     return;
   }
   if(ui.pmGroup&&!tg.closest("button,a,input,select,textarea,label,[data-pmtap],[data-pmedit],[data-pmpill]")){
@@ -12076,6 +13720,7 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("change",function(e){
   var el=e.target;
+  if(el&&el.id==="repAutoChk"){ state.settings.autoCheck=!!el.checked; save(); toast(t(autoCheckOn()?"repairAutoOn":"repairAutoOff")); return; }
   if(el&&el.id==="pmFile"){ pmAddFiles(el.files); try{ el.value=""; }catch(x){} }
   if(el&&el.id==="pmMatchFile"){ var fq=el.files&&el.files[0]; try{ el.value=""; }catch(x){} if(fq) pmMatchFile(fq); }
   if(el&&el.id==="pmMatchLib"){ var fg2=el.files&&el.files[0]; try{ el.value=""; }catch(x){} if(fg2) pmMatchFile(fg2); }
@@ -12086,6 +13731,18 @@ document.addEventListener("input",function(e){
   var el=e.target;
   if(el&&el.id==="pmSearch"){ ui.pmSearch=String(el.value||""); pmRefreshGrid(); }
 },true);
+
+/* silent self-check on open (only the simple repairs, no sheet) */
+setTimeout(function(){
+  try{
+    if(!autoCheckOn()) return;
+    repScan(function(res){
+      if(!res||!res.fixed.length) return;
+      try{ toast(t("repairSilentDone",{n:res.fixed.length})); }catch(e){}
+      try{ renderView(); }catch(e){}
+    });
+  }catch(e){}
+},1400);
 
 /* open on the screen he picked (all helpers are defined by now) */
 ui.view=startView();
