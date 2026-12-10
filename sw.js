@@ -1,5 +1,5 @@
 /* Clinic app - offline shell */
-var CACHE = 'clinic-v285';
+var CACHE = 'clinic-v300';
 var ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
