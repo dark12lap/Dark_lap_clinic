@@ -2160,6 +2160,12 @@ html.is-big-touch .sec-title{font-size:15px}
 #cliPager .pgbtn{min-width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:800;cursor:pointer}
 #cliPager .pgbtn[disabled]{opacity:.35}
 #cliPager .pglbl{font-size:13px;font-weight:800;color:var(--muted);min-width:64px;text-align:center}
+.constacts{display:flex;justify-content:flex-end;gap:6px;margin:0 0 8px}
+#list.pgslL{animation:pgInL .19s ease-out}
+#list.pgslR{animation:pgInR .19s ease-out}
+@keyframes pgInL{from{transform:translateX(26px);opacity:.55}to{transform:none;opacity:1}}
+@keyframes pgInR{from{transform:translateX(-26px);opacity:.55}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#list.pgslL,#list.pgslR{animation:none}}
 /* alternating: two cards, then one full-width card, repeating */
 #list.gridalt{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch;grid-auto-rows:auto}
 #list.gridalt>.pcell{min-width:0;grid-column:auto}
@@ -3187,12 +3193,12 @@ function normalize(raw){
     if(!groups.some(function(x){return x.id==="allSpecies";})) groups.unshift({id:"allSpecies",key:"disAllSpecies",name:"",family:"large"});
     function group(v){ v=String(v||""); return v==="pets"||groups.some(function(g){return g.id===v;})?v:""; }
     var cats=(Array.isArray(rd.cats)?rd.cats:[]).filter(function(c){ return c&&typeof c==="object"; }).map(function(c){
-      return {id:String(c.id||uid()),name:String(c.name||""),key:["disRef_git","disRef_parasite","disRef_bacteria","disRef_resp","disRef_repro","disRef_eye","disRef_other","disRef_skin","disRef_dental","disRef_virus","disRef_met","disRef_liver","disRef_blood","disRef_cardio"].indexOf(c.key)>=0?c.key:"",group:group(c.group),items:(Array.isArray(c.items)?c.items:[]).filter(function(x){ return x&&typeof x==="object"; }).map(function(x){ return {id:String(x.id||uid()),name:String(x.name||""),source:String(x.source||"")}; })};
+      return {id:String(c.id||uid()),name:String(c.name||""),key:["disRef_git","disRef_parasite","disRef_bacteria","disRef_resp","disRef_repro","disRef_eye","disRef_other","disRef_skin","disRef_dental","disRef_virus","disRef_met","disRef_liver","disRef_blood","disRef_cardio","disNecropsy"].indexOf(c.key)>=0?c.key:"",group:group(c.group),items:(Array.isArray(c.items)?c.items:[]).filter(function(x){ return x&&typeof x==="object"; }).map(function(x){ return {id:String(x.id||uid()),name:String(x.name||""),source:String(x.source||"")}; })};
     });
     var cases=(Array.isArray(rd.cases)?rd.cases:[]).filter(function(c){ return c&&typeof c==="object"; }).map(function(c){
       return {id:String(c.id||uid()),text:String(c.text||""),date:String(c.date||""),photo:String(c.photo||""),dis:String(c.dis||""),group:group(c.group),cat:String(c.cat||""),source:String(c.source||"")};
     });
-    if(importPDF) [{"id":"pdfcat1_rabbits_git","group":"rabbits","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_1","name":"Enterotoxemia","source":"Rabbits · p. 9"},{"id":"pdfd1_2","name":"Mucoid enteropathy","source":"Rabbits · p. 10"},{"id":"pdfd1_3","name":"Epizootic rabbit enteropathy (ERE)","source":"Rabbits · p. 11"}]},{"id":"pdfcat1_rabbits_parasite","group":"rabbits","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_4","name":"Hepatic coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_5","name":"Intestinal coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_16","name":"Ear mites (ear canker)","source":"Rabbits · p. 19"},{"id":"pdfd1_17","name":"Encephalitozoonosis","source":"Rabbits · p. 19"},{"id":"pdfd1_22","name":"Mange","source":"Rabbits · p. 22"}]},{"id":"pdfcat1_rabbits_bacteria","group":"rabbits","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_6","name":"Tyzzer's disease","source":"Rabbits · pp. 13, 24"},{"id":"pdfd1_7","name":"Mastitis","source":"Rabbits · pp. 13–14"},{"id":"pdfd1_8","name":"Pasteurellosis","source":"Rabbits · pp. 15–18"},{"id":"pdfd1_11","name":"Abscesses","source":"Rabbits · p. 16"},{"id":"pdfd1_15","name":"Colibacillosis","source":"Rabbits · p. 18"},{"id":"pdfd1_20","name":"Listeriosis","source":"Rabbits · p. 21"},{"id":"pdfd1_25","name":"Salmonellosis","source":"Rabbits · p. 24"}]},{"id":"pdfcat1_rabbits_resp","group":"rabbits","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_9","name":"Snuffles (rhinitis)","source":"Rabbits · p. 15"},{"id":"pdfd1_10","name":"Pneumonia","source":"Rabbits · p. 16"}]},{"id":"pdfcat1_rabbits_repro","group":"rabbits","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_12","name":"Metritis / pyometra","source":"Rabbits · p. 17"},{"id":"pdfd1_13","name":"Orchitis","source":"Rabbits · p. 17"}]},{"id":"pdfcat1_rabbits_eye","group":"rabbits","key":"disRef_eye","name":"Eye","items":[{"id":"pdfd1_14","name":"Conjunctivitis (weepy eye)","source":"Rabbits · p. 18"}]},{"id":"pdfcat1_rabbits_other","group":"rabbits","key":"disRef_other","name":"Other","items":[{"id":"pdfd1_18","name":"Heat stress","source":"Rabbits · p. 20"}]},{"id":"pdfcat1_rabbits_skin","group":"rabbits","key":"disRef_skin","name":"Skin","items":[{"id":"pdfd1_19","name":"Hutch burn","source":"Rabbits · pp. 20–21"}]},{"id":"pdfcat1_rabbits_dental","group":"rabbits","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_21","name":"Malocclusion","source":"Rabbits · p. 21"}]},{"id":"pdfcat1_rabbits_virus","group":"rabbits","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_23","name":"Myxomatosis","source":"Rabbits · p. 22"},{"id":"pdfd1_24","name":"Rabbit hemorrhagic disease (RHD)","source":"Rabbits · pp. 6, 23"}]},{"id":"pdfcat1_cattle_git","group":"cattle","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_26","name":"Simple indigestion (fattening steers)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_28","name":"Abomasal impaction (cattle)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_horses_git","group":"horses","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_27","name":"Glandular stomach impaction (horse)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_unsorted_git","group":"allSpecies","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_29","name":"Esophagitis","source":"G.I.T. large · p. 1"},{"id":"pdfd1_30","name":"Oral ulceration","source":"G.I.T. large · p. 1"},{"id":"pdfd1_31","name":"Esophageal obstruction (choke)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_32","name":"Abomasal ulcer","source":"G.I.T. large · p. 3"},{"id":"pdfd1_33","name":"Abomasal displacement","source":"G.I.T. large · p. 3"},{"id":"pdfd1_42","name":"Recurrent bloat","source":"G.I.T. large · p. 10"},{"id":"pdfd1_43","name":"Acidosis","source":"G.I.T. large · p. 10"},{"id":"pdfd1_44","name":"Ruminal tympany","source":"G.I.T. large · p. 10"},{"id":"pdfd1_49","name":"Diaphragmatic hernia","source":"G.I.T. large · p. 14"},{"id":"pdfd1_50","name":"Vagal indigestion","source":"G.I.T. large · p. 14"},{"id":"pdfd1_51","name":"Peritonitis after perforation","source":"G.I.T. large · p. 14"}]},{"id":"pdfcat1_cattle_met","group":"cattle","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_34","name":"Milk fever (hypocalcemia)","source":"G.I.T. large · p. 4"},{"id":"pdfd1_35","name":"Downer cow syndrome","source":"G.I.T. large · pp. 4–5"},{"id":"pdfd1_36","name":"Hypophosphatemia (downer cow notes)","source":"G.I.T. large · p. 5"}]},{"id":"pdfcat1_unsorted_met","group":"allSpecies","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_37","name":"Hypomagnesemia","source":"G.I.T. large · p. 5"},{"id":"pdfd1_38","name":"Hypokalemia","source":"G.I.T. large · p. 6"},{"id":"pdfd1_40","name":"Ketosis","source":"G.I.T. large · p. 8"},{"id":"pdfd1_41","name":"Postparturient hemoglobinuria","source":"G.I.T. large · p. 9"},{"id":"pdfd1_48","name":"Vitamin E / selenium deficiency (white muscle disease)","source":"G.I.T. large · p. 13"}]},{"id":"pdfcat1_sheepGoat_met","group":"sheepGoat","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_39","name":"Pregnancy toxemia (sheep and goats)","source":"G.I.T. large · p. 7"}]},{"id":"pdfcat1_unsorted_repro","group":"allSpecies","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_45","name":"Retained placenta","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_unsorted_dental","group":"allSpecies","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_46","name":"Sharp teeth","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_cattle_resp","group":"cattle","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_47","name":"Bovine respiratory disease (BRD)","source":"G.I.T. large · p. 12"},{"id":"pdfd1_59","name":"Catarrhal rhinitis (bovine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_unsorted_liver","group":"allSpecies","key":"disRef_liver","name":"Liver & flukes","items":[{"id":"pdfd1_52","name":"Liver disease (general notes)","source":"Liver dis. & faciolla · p. 1"},{"id":"pdfd1_53","name":"Fasciolosis","source":"Liver dis. & faciolla · p. 2"}]},{"id":"pdfcat1_unsorted_resp","group":"allSpecies","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_54","name":"Drenching pneumonia","source":"Liver dis. & faciolla · p. 3"},{"id":"pdfd1_55","name":"Acute rhinitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_56","name":"Laryngitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_57","name":"Bronchitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_61","name":"Epistaxis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_62","name":"Sinusitis","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_63","name":"Nasal obstruction","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_64","name":"Upper airway obstruction","source":"Liver dis. & faciolla · p. 5"}]},{"id":"pdfcat1_horses_resp","group":"horses","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_58","name":"Catarrhal rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_60","name":"Follicular rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_cattle_bacteria","group":"cattle","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_65","name":"Neonatal calf diarrhea (E. coli)","source":"Bacterial diseases large · p. 1"},{"id":"pdfd1_66","name":"Blackleg (cattle)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_70","name":"Bacillary hemoglobinuria (cattle)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_73","name":"Black disease / infectious necrotic hepatitis (cattle, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_76","name":"Wooden tongue (actinobacillosis, cattle)","source":"Bacterial diseases large · pp. 6–7"}]},{"id":"pdfcat1_sheepGoat_bacteria","group":"sheepGoat","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_67","name":"Blackleg (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_68","name":"Braxy (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_71","name":"Bacillary hemoglobinuria (sheep, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_72","name":"Black disease / infectious necrotic hepatitis (sheep)","source":"Bacterial diseases large · pp. 2–3"}]},{"id":"pdfcat1_unsorted_bacteria","group":"allSpecies","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_69","name":"Malignant edema (species notes conflict)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_75","name":"Salmonellosis","source":"Bacterial diseases large · p. 6"},{"id":"pdfd1_77","name":"Tetanus","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_78","name":"Botulism","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_79","name":"Listeriosis","source":"Bacterial diseases large · p. 8"},{"id":"pdfd1_81","name":"Leptospirosis","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_unsorted_parasite","group":"allSpecies","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_74","name":"Coccidiosis","source":"Bacterial diseases large · p. 4"},{"id":"pdfd1_80","name":"Cerebral coenurosis (Coenurus cerebralis)","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_cattle_virus","group":"cattle","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_82","name":"Neonatal calf diarrhea (rotavirus / coronavirus)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_84","name":"Foot-and-mouth disease (FMD, cattle notes)","source":"Viral diseases large · p. 2"},{"id":"pdfd1_85","name":"Bovine ephemeral fever (BEF)","source":"Viral diseases large · p. 3"},{"id":"pdfd1_88","name":"Bovine viral diarrhea (BVD)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_virus","group":"allSpecies","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_83","name":"Lumpy skin disease (LSD)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_86","name":"Rabies","source":"Viral diseases large · p. 4"},{"id":"pdfd1_87","name":"Malignant catarrhal fever (MCF)","source":"Viral diseases large · p. 4"},{"id":"pdfd1_89","name":"Rift Valley fever (RVF)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_blood","group":"allSpecies","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_90","name":"Babesiosis","source":"Blood parasites large · p. 1"},{"id":"pdfd1_91","name":"Anaplasmosis","source":"Blood parasites large · p. 2"},{"id":"pdfd1_93","name":"Theileriosis (general notes)","source":"Blood parasites large · pp. 2–3"}]},{"id":"pdfcat1_buffalo_blood","group":"buffalo","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_92","name":"Theileriosis (buffalo note)","source":"Blood parasites large · p. 2"},{"id":"pdfd1_97","name":"Trypanosomiasis (buffalo)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_horses_blood","group":"horses","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_94","name":"Trypanosomiasis (horses)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_cattle_blood","group":"cattle","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_95","name":"Trypanosomiasis (cattle)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_sheepGoat_blood","group":"sheepGoat","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_96","name":"Trypanosomiasis (sheep and goats)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_camels_blood","group":"camels","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_98","name":"Trypanosomiasis (camels)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_pigs_blood","group":"pigs","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_99","name":"Trypanosomiasis (pigs)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_unsorted_cardio","group":"allSpecies","key":"disRef_cardio","name":"Cardiovascular","items":[{"id":"pdfd1_100","name":"Pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_101","name":"Septic pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_102","name":"Myocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_103","name":"Endocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_104","name":"Congestive heart failure (CHF)","source":"Cardio large · pp. 3–4"}]}].forEach(function(c){if(!cats.some(function(x){return x.id===c.id;})) cats.push(c);});
+    if(importPDF) [{"id":"pdfcat1_rabbits_git","group":"rabbits","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_1","name":"Enterotoxemia","source":"Rabbits · p. 9"},{"id":"pdfd1_2","name":"Mucoid enteropathy","source":"Rabbits · p. 10"},{"id":"pdfd1_3","name":"Epizootic rabbit enteropathy (ERE)","source":"Rabbits · p. 11"}]},{"id":"pdfcat1_rabbits_parasite","group":"rabbits","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_4","name":"Hepatic coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_5","name":"Intestinal coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_16","name":"Ear mites (ear canker)","source":"Rabbits · p. 19"},{"id":"pdfd1_17","name":"Encephalitozoonosis","source":"Rabbits · p. 19"},{"id":"pdfd1_22","name":"Mange","source":"Rabbits · p. 22"}]},{"id":"pdfcat1_rabbits_bacteria","group":"rabbits","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_6","name":"Tyzzer's disease","source":"Rabbits · pp. 13, 24"},{"id":"pdfd1_7","name":"Mastitis","source":"Rabbits · pp. 13–14"},{"id":"pdfd1_8","name":"Pasteurellosis","source":"Rabbits · pp. 15–18"},{"id":"pdfd1_11","name":"Abscesses","source":"Rabbits · p. 16"},{"id":"pdfd1_15","name":"Colibacillosis","source":"Rabbits · p. 18"},{"id":"pdfd1_20","name":"Listeriosis","source":"Rabbits · p. 21"},{"id":"pdfd1_25","name":"Salmonellosis","source":"Rabbits · p. 24"}]},{"id":"pdfcat1_rabbits_resp","group":"rabbits","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_9","name":"Snuffles (rhinitis)","source":"Rabbits · p. 15"},{"id":"pdfd1_10","name":"Pneumonia","source":"Rabbits · p. 16"}]},{"id":"pdfcat1_rabbits_repro","group":"rabbits","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_12","name":"Metritis / pyometra","source":"Rabbits · p. 17"},{"id":"pdfd1_13","name":"Orchitis","source":"Rabbits · p. 17"}]},{"id":"pdfcat1_rabbits_eye","group":"rabbits","key":"disRef_eye","name":"Eye","items":[{"id":"pdfd1_14","name":"Conjunctivitis (weepy eye)","source":"Rabbits · p. 18"}]},{"id":"pdfcat1_rabbits_other","group":"rabbits","key":"disRef_other","name":"Other","items":[{"id":"pdfd1_18","name":"Heat stress","source":"Rabbits · p. 20"}]},{"id":"pdfcat1_rabbits_skin","group":"rabbits","key":"disRef_skin","name":"Skin","items":[{"id":"pdfd1_19","name":"Hutch burn","source":"Rabbits · pp. 20–21"}]},{"id":"pdfcat1_rabbits_dental","group":"rabbits","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_21","name":"Malocclusion","source":"Rabbits · p. 21"}]},{"id":"pdfcat1_rabbits_virus","group":"rabbits","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_23","name":"Myxomatosis","source":"Rabbits · p. 22"},{"id":"pdfd1_24","name":"Rabbit hemorrhagic disease (RHD)","source":"Rabbits · pp. 6, 23"}]},{"id":"pdfcat1_cattle_git","group":"cattle","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_26","name":"Simple indigestion (fattening steers)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_28","name":"Abomasal impaction (cattle)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_horses_git","group":"horses","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_27","name":"Glandular stomach impaction (horse)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_unsorted_git","group":"allSpecies","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_29","name":"Esophagitis","source":"G.I.T. large · p. 1"},{"id":"pdfd1_30","name":"Oral ulceration","source":"G.I.T. large · p. 1"},{"id":"pdfd1_31","name":"Esophageal obstruction (choke)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_32","name":"Abomasal ulcer","source":"G.I.T. large · p. 3"},{"id":"pdfd1_33","name":"Abomasal displacement","source":"G.I.T. large · p. 3"},{"id":"pdfd1_42","name":"Recurrent bloat","source":"G.I.T. large · p. 10"},{"id":"pdfd1_43","name":"Acidosis","source":"G.I.T. large · p. 10"},{"id":"pdfd1_44","name":"Ruminal tympany","source":"G.I.T. large · p. 10"},{"id":"pdfd1_49","name":"Diaphragmatic hernia","source":"G.I.T. large · p. 14"},{"id":"pdfd1_50","name":"Vagal indigestion","source":"G.I.T. large · p. 14"},{"id":"pdfd1_51","name":"Peritonitis after perforation","source":"G.I.T. large · p. 14"}]},{"id":"pdfcat1_cattle_met","group":"cattle","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_34","name":"Milk fever (hypocalcemia)","source":"G.I.T. large · p. 4"},{"id":"pdfd1_35","name":"Downer cow syndrome","source":"G.I.T. large · pp. 4–5"},{"id":"pdfd1_36","name":"Hypophosphatemia (downer cow notes)","source":"G.I.T. large · p. 5"}]},{"id":"pdfcat1_unsorted_met","group":"allSpecies","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_37","name":"Hypomagnesemia","source":"G.I.T. large · p. 5"},{"id":"pdfd1_38","name":"Hypokalemia","source":"G.I.T. large · p. 6"},{"id":"pdfd1_40","name":"Ketosis","source":"G.I.T. large · p. 8"},{"id":"pdfd1_41","name":"Postparturient hemoglobinuria","source":"G.I.T. large · p. 9"},{"id":"pdfd1_48","name":"Vitamin E / selenium deficiency (white muscle disease)","source":"G.I.T. large · p. 13"}]},{"id":"pdfcat1_sheepGoat_met","group":"sheepGoat","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_39","name":"Pregnancy toxemia (sheep and goats)","source":"G.I.T. large · p. 7"}]},{"id":"pdfcat1_unsorted_repro","group":"allSpecies","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_45","name":"Retained placenta","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_unsorted_dental","group":"allSpecies","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_46","name":"Sharp teeth","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_cattle_resp","group":"cattle","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_47","name":"Bovine respiratory disease (BRD)","source":"G.I.T. large · p. 12"},{"id":"pdfd1_59","name":"Catarrhal rhinitis (bovine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_unsorted_liver","group":"allSpecies","key":"disRef_liver","name":"Liver & flukes","items":[{"id":"pdfd1_52","name":"Liver disease (general notes)","source":"Liver dis. & faciolla · p. 1"},{"id":"pdfd1_53","name":"Fasciolosis","source":"Liver dis. & faciolla · p. 2"}]},{"id":"pdfcat1_unsorted_resp","group":"allSpecies","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_54","name":"Drenching pneumonia","source":"Liver dis. & faciolla · p. 3"},{"id":"pdfd1_55","name":"Acute rhinitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_56","name":"Laryngitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_57","name":"Bronchitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_61","name":"Epistaxis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_62","name":"Sinusitis","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_63","name":"Nasal obstruction","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_64","name":"Upper airway obstruction","source":"Liver dis. & faciolla · p. 5"}]},{"id":"pdfcat1_horses_resp","group":"horses","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_58","name":"Catarrhal rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_60","name":"Follicular rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_cattle_bacteria","group":"cattle","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_65","name":"Neonatal calf diarrhea (E. coli)","source":"Bacterial diseases large · p. 1"},{"id":"pdfd1_66","name":"Blackleg (cattle)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_70","name":"Bacillary hemoglobinuria (cattle)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_73","name":"Black disease / infectious necrotic hepatitis (cattle, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_76","name":"Wooden tongue (actinobacillosis, cattle)","source":"Bacterial diseases large · pp. 6–7"}]},{"id":"pdfcat1_sheepGoat_bacteria","group":"sheepGoat","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_67","name":"Blackleg (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_68","name":"Braxy (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_71","name":"Bacillary hemoglobinuria (sheep, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_72","name":"Black disease / infectious necrotic hepatitis (sheep)","source":"Bacterial diseases large · pp. 2–3"}]},{"id":"pdfcat1_unsorted_bacteria","group":"allSpecies","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_69","name":"Malignant edema (species notes conflict)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_75","name":"Salmonellosis","source":"Bacterial diseases large · p. 6"},{"id":"pdfd1_77","name":"Tetanus","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_78","name":"Botulism","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_79","name":"Listeriosis","source":"Bacterial diseases large · p. 8"},{"id":"pdfd1_81","name":"Leptospirosis","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_unsorted_parasite","group":"allSpecies","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_74","name":"Coccidiosis","source":"Bacterial diseases large · p. 4"},{"id":"pdfd1_80","name":"Cerebral coenurosis (Coenurus cerebralis)","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_cattle_virus","group":"cattle","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_82","name":"Neonatal calf diarrhea (rotavirus / coronavirus)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_84","name":"Foot-and-mouth disease (FMD, cattle notes)","source":"Viral diseases large · p. 2"},{"id":"pdfd1_85","name":"Bovine ephemeral fever (BEF)","source":"Viral diseases large · p. 3"},{"id":"pdfd1_88","name":"Bovine viral diarrhea (BVD)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_virus","group":"allSpecies","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_83","name":"Lumpy skin disease (LSD)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_86","name":"Rabies","source":"Viral diseases large · p. 4"},{"id":"pdfd1_87","name":"Malignant catarrhal fever (MCF)","source":"Viral diseases large · p. 4"},{"id":"pdfd1_89","name":"Rift Valley fever (RVF)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_blood","group":"allSpecies","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_90","name":"Babesiosis","source":"Blood parasites large · p. 1"},{"id":"pdfd1_91","name":"Anaplasmosis","source":"Blood parasites large · p. 2"},{"id":"pdfd1_93","name":"Theileriosis (general notes)","source":"Blood parasites large · pp. 2–3"}]},{"id":"pdfcat1_buffalo_blood","group":"buffalo","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_92","name":"Theileriosis (buffalo note)","source":"Blood parasites large · p. 2"},{"id":"pdfd1_97","name":"Trypanosomiasis (buffalo)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_horses_blood","group":"horses","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_94","name":"Trypanosomiasis (horses)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_cattle_blood","group":"cattle","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_95","name":"Trypanosomiasis (cattle)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_sheepGoat_blood","group":"sheepGoat","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_96","name":"Trypanosomiasis (sheep and goats)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_camels_blood","group":"camels","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_98","name":"Trypanosomiasis (camels)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_pigs_blood","group":"pigs","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_99","name":"Trypanosomiasis (pigs)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_unsorted_cardio","group":"allSpecies","key":"disRef_cardio","name":"Cardiovascular","items":[{"id":"pdfd1_100","name":"Pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_101","name":"Septic pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_102","name":"Myocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_103","name":"Endocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_104","name":"Congestive heart failure (CHF)","source":"Cardio large · pp. 3–4"}]},{"id":"pdfcat1_allspecies_necro","group":"allSpecies","key":"disNecropsy","name":"Necropsy","items":[]}].forEach(function(c){if(!cats.some(function(x){return x.id===c.id;})) cats.push(c);});
     if(rd.petCategories!==1){
       [{id:"petbase1_bacteria",key:"disRef_bacteria",name:"Bacterial",ar:"بكتيرية"},
        {id:"petbase1_virus",key:"disRef_virus",name:"Viral",ar:"فيروسية"},
@@ -3220,12 +3226,16 @@ function normalize(raw){
         if(hit&&hit.group) k.group=hit.group;
       });
     }
+    if(rd.necro!==1){
+      if(!cats.some(function(c){ return c.key==="disNecropsy"; })) cats.push({id:"pdfcat1_allspecies_necro",group:"allSpecies",key:"disNecropsy",name:"Necropsy",items:[]});
+      rd.necro=1;
+    }
     cases.forEach(function(k){
       var groupCats=cats.filter(function(c){return c.group===k.group;});
       var link=k.dis&&groupCats.find(function(c){return c.items.some(function(x){return x.id===k.dis;});});
       k.cat=link?link.id:(groupCats.some(function(c){return c.id===k.cat;})?k.cat:"");
     });
-    return {groups:groups,cats:cats,cases:cases,pdfCatalog:1,petCategories:1,allSpecies:1};
+    return {groups:groups,cats:cats,cases:cases,pdfCatalog:1,petCategories:1,allSpecies:1,necro:1};
   })();
   out.consts=(function(){
     var rc=(raw&&Array.isArray(raw.consts))?raw.consts:null;
@@ -3647,7 +3657,7 @@ function load(){
     if(!raw){ state=normalize(SEED); save(); return; }
     var parsed=JSON.parse(raw);
     state=normalize(parsed);
-    if(state.codesFixed||!parsed||!parsed.dis||parsed.dis.pdfCatalog!==1||parsed.dis.petCategories!==1||parsed.dis.allSpecies!==1){ delete state.codesFixed; try{ save(); }catch(eCF){} }
+    if(state.codesFixed||!parsed||!parsed.dis||parsed.dis.pdfCatalog!==1||parsed.dis.petCategories!==1||parsed.dis.allSpecies!==1||parsed.dis.necro!==1){ delete state.codesFixed; try{ save(); }catch(eCF){} }
     if(!toNum(state.lastSaved)) state.lastSaved=Date.now();
     lastPayload=JSON.stringify(state);
     loadFailed=false;
@@ -3691,7 +3701,7 @@ function paintWarn(){
    is taken first, in its own storage key, so every repair can be undone.
    ===================================================================== */
 var SNAP_KEY="clinic.v1.snapshots";
-var SW_CACHE_NAME="clinic-v282";
+var SW_CACHE_NAME="clinic-v285";
 var REP_FIXED=[], REP_PENDING=[], REP_SCANNED=false, REP_ATTN=false;
 
 function autoCheckOn(){ return !(state&&state.settings&&state.settings.autoCheck===false); }
@@ -4128,6 +4138,7 @@ function repairSectionHtml(){
   en.disRef_liver="Liver & flukes"; ar.disRef_liver="الكبد والديدان الكبدية";
   en.disRef_blood="Blood parasites"; ar.disRef_blood="طفيليات الدم";
   en.disRef_cardio="Cardiovascular"; ar.disRef_cardio="القلب والأوعية";
+  en.disNecropsy="Necropsy"; ar.disNecropsy="تشريح";
   en.disPoultry="Poultry & Rabbits"; ar.disPoultry="الدواجن والأرانب";
   en.disQuail="Quail"; ar.disQuail="السمان";
   en.disRabbits="Rabbits"; ar.disRabbits="الأرانب";
@@ -5455,6 +5466,39 @@ function simpleRow(title,badge,meta,extra){
   return '<div class="item"><div class="item-top"><span class="item-name">'+esc(title)+'</span>'+(badge||'')+'</div>'
     +'<div class="item-meta">'+meta+'</div>'+(extra||'')+'</div>';
 }
+var pgSlideNext=0;
+function swipePages(){ var ps=pinFirst("client",applyOrder("clients",visiblePatients())); var ppg=cliPerPage(); if(!ppg) return 0; return Math.max(1,Math.ceil(ps.length/ppg)); }
+function swipePage(dir){
+  if(ui.view!=="patients") return;
+  var pages=swipePages(); if(pages<2) return;
+  var cur=Math.min(Math.max(0,ui.cliPg||0),pages-1), nxt;
+  if(pages===2){ nxt=cur===0?1:0; }
+  else { nxt=Math.min(pages-1,Math.max(0,cur+dir)); }
+  if(nxt===cur) return;
+  ui.cliPg=nxt; pgSlideNext=nxt>cur?1:-1; paint();
+}
+function bindListSwipe(list){
+  if(!list||list.__swipeOn) return; list.__swipeOn=1;
+  var sx=0,sy=0,st=0,act=false;
+  function pt(e){ if(e.touches&&e.touches[0]) return e.touches[0]; if(e.changedTouches&&e.changedTouches[0]) return e.changedTouches[0]; return e; }
+  function fire(dx,dy,dt){
+    if(dt>1000) return; if(Math.abs(dx)<46) return; if(Math.abs(dx)<Math.abs(dy)*1.3) return;
+    list.__swallowUntil=Date.now()+500;
+    swipePage(dx<0?1:-1);
+  }
+  list.addEventListener("touchstart",function(e){ var p=pt(e); sx=p.clientX; sy=p.clientY; st=Date.now(); act=true; },{passive:true});
+  list.addEventListener("touchmove",function(e){ if(!act) return; var p=pt(e); var dy=p.clientY-sy; if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(p.clientX-sx)) act=false; },{passive:true});
+  list.addEventListener("touchend",function(e){ if(!act) return; act=false; var p=pt(e); fire(p.clientX-sx,p.clientY-sy,Date.now()-st); });
+  list.addEventListener("touchcancel",function(){ act=false; });
+  list.addEventListener("click",function(e){ if(list.__swallowUntil&&Date.now()<list.__swallowUntil){ list.__swallowUntil=0; e.stopPropagation(); e.preventDefault(); } },true);
+  list.addEventListener("mousedown",function(e){
+    if(e.button!==0) return;
+    var x0=e.clientX,y0=e.clientY,t0=Date.now(),moved=false;
+    function mv(ev){ if(Math.abs(ev.clientX-x0)>8||Math.abs(ev.clientY-y0)>8) moved=true; }
+    function up(ev){ document.removeEventListener("mousemove",mv); document.removeEventListener("mouseup",up); if(moved) fire(ev.clientX-x0,ev.clientY-y0,Date.now()-t0); }
+    document.addEventListener("mousemove",mv); document.addEventListener("mouseup",up);
+  });
+}
 function paint(){
   if(ui.view==="patients"){
     var list=document.getElementById("list");
@@ -5466,6 +5510,7 @@ function paint(){
       ui.cliPg=Math.min(Math.max(0,ui.cliPg||0),pages-1);
       var from=ui.cliPg*ppg;
       list.innerHTML=ps.slice(from,from+ppg).map(patientRow).join("");
+      if(pgSlideNext){ try{ list.classList.remove("pgslL","pgslR"); void list.offsetWidth; list.classList.add(pgSlideNext>0?"pgslL":"pgslR"); setTimeout(function(){ try{ list.classList.remove("pgslL","pgslR"); }catch(e){} },260); }catch(e){} pgSlideNext=0; }
       if(pager){
         pager.hidden=false;
         pager.innerHTML='<button class="pgbtn" type="button" data-pg="prev"'+(ui.cliPg<=0?" disabled":"")+'>&#8249;</button>'
@@ -5491,6 +5536,7 @@ function paint(){
     }
     var sb=document.getElementById("sortBtn");
     if(sb) sb.textContent=t(ui.sort==="old"?"sortOld":"sortNew");
+    try{ bindListSwipe(list); }catch(e){}
     try{ requestAnimationFrame(function(){ try{ applyPhonePaging(); }catch(e){} }); }catch(e){ applyPhonePaging(); }
     setTimeout(function(){ try{ applyPhonePaging(); }catch(e){} },90);
     return;
@@ -6637,7 +6683,7 @@ function calcRsEnd(){
 function calcDragStart(ev){
   var d=document.getElementById("calcPop"); if(!d) return;
   var tg=ev.target;
-  if(tg&&tg.closest&&tg.closest("#calcX")) return;
+  if(tg&&tg.closest&&tg.closest("button")) return;
   var r=d.getBoundingClientRect();
   CALC_DRAG={dx:ev.clientX-r.left,dy:ev.clientY-r.top,sx:ev.clientX,sy:ev.clientY,on:false};
   window.addEventListener("pointermove",calcDragMove,{passive:false});
@@ -6685,13 +6731,13 @@ function calcToggle(){
     return '<button type="button" class="'+cls+'" data-ck="'+k+'">'+k+'</button>';
   }).join("");
   var isDose=(CALC.mode==="dose");
-  d.innerHTML='<div class="calchead"><span class="calcgrip"><i></i><i></i><i></i></span><span class="calcheadsp"></span><button type="button" class="calcsz" id="calcSz" data-csz="1" aria-label="size">\u2921</button><button type="button" class="calcadv'+(CALC.adv?" on":"")+'" id="calcAdv" data-cadv="1" aria-label="'+esc(t("calcLbl"))+'"><span class="iwcv">\u25BE</span></button><button type="button" class="calcx" id="calcX" aria-label="'+esc(t("close"))+'">&#10005;</button></div>'
+  d.innerHTML='<div class="calchead"><span class="calcgrip"><i></i><i></i><i></i></span><span class="calcheadsp"></span><button type="button" class="calcx" id="calcX" aria-label="'+esc(t("close"))+'">&#10005;</button></div>'
     +'<div class="calctabsrow"><div class="calctabs">'
       +'<button type="button" class="calctab'+(isDose?"":" on")+'" data-cmode="calc">'+esc(t("calcLbl"))+'</button>'
       +'<button type="button" class="calctab'+(isDose?" on":"")+'" data-cmode="dose">'+esc(t("doseLbl"))+'</button>'
       +'</div></div>'
     +'<div class="calcpane" id="calcPane"'+(isDose?" hidden":"")+'><div class="calcexpr" id="calcExpr">'+esc(CALC.line||CALC.expr||"")+'</div><div class="calcdisp"><span id="calcDisp">'+esc(CALC.cur)+'</span></div>'
-    +'<div class="calcfns" id="calcFns"'+(CALC.adv?"":" hidden")+'>'
+    +'<div class="calcfns" id="calcFns">'
       +'<button type="button" class="calck fn" data-cfn="sqrt" aria-label="sqrt">\u221a</button>'
       +'<button type="button" class="calck fn" data-cfn="lp" aria-label="open bracket">(</button>'
       +'<button type="button" class="calck fn" data-cfn="rp" aria-label="close bracket">)</button>'
@@ -6712,10 +6758,6 @@ function calcToggle(){
     if(t2&&t2.id==="calcX"){ calcClose(); return; }
     var m2=t2&&t2.getAttribute?t2.getAttribute("data-cmode"):null;
     if(m2){ calcMode(m2); return; }
-    var ad=t2&&t2.getAttribute?t2.getAttribute("data-cadv"):null;
-    if(ad){ calcAdvToggle(); return; }
-    var sz=t2&&t2.getAttribute?t2.getAttribute("data-csz"):null;
-    if(sz){ calcSizeCycle(); return; }
     var fn=t2&&t2.getAttribute?t2.getAttribute("data-cfn"):null;
     if(fn==="lp"){ calcOpenParen(); return; }
     if(fn==="rp"){ calcCloseParen(); return; }
@@ -6730,7 +6772,7 @@ function calcToggle(){
     else if(id==="doseD"){ DOSE.d=ev.target.value; dosePaint(); }
     else if(id==="doseC"){ DOSE.c=ev.target.value; dosePaint(); }
   });
-  var hdEl=d.querySelector(".calchead");
+  var hdEl=d.querySelector("#calcPop .calcgrip");
   if(hdEl) hdEl.addEventListener("pointerdown",calcDragStart);
   var rsEl=d.querySelector("#calcRs");
   if(rsEl) rsEl.addEventListener("pointerdown",calcRsStart);
@@ -9478,21 +9520,24 @@ function constGroupName(g){
 function constsSectionHtml(){
   var gs=constsGroups(), h='<div class="authsub" style="margin:0 2px 12px">'+esc(t("constHint"))+'</div>';
   if(!gs.length) h+='<p class="muted" style="margin:0 2px 12px">'+esc(t("constEmpty"))+'</p>';
+  var box='';
   for(var i=0;i<gs.length;i++){
     var g=gs[i], its=Array.isArray(g.items)?g.items:[];
-    h+='<div class="sec-h consthead"><span class="consthname">'+esc(constGroupName(g))+'</span>'
+    var inner='<div class="constacts">'
       +'<button class="chip-btn sqbtn" type="button" data-constgname="'+esc(g.id)+'" aria-label="'+esc(t("constRename"))+'" title="'+esc(t("constRename"))+'">&#9998;</button>'
       +'<button class="chip-btn sqbtn" type="button" data-constgdel="'+esc(g.id)+'" aria-label="'+esc(t("constDelGroup"))+'" title="'+esc(t("constDelGroup"))+'">&#215;</button>'
       +'</div>';
-    if(!its.length) h+='<p class="muted constnone">'+esc(t("constGroupEmpty"))+'</p>';
-    else h+='<div class="constlist">'+its.map(function(it){
+    if(!its.length) inner+='<p class="muted constnone">'+esc(t("constGroupEmpty"))+'</p>';
+    else inner+='<div class="constlist">'+its.map(function(it){
       return '<div class="cstrow" role="button" tabindex="0" data-constrow="'+esc(g.id+"|"+it.id)+'">'
         +'<span class="item-name" dir="auto">'+esc(String(it.name||""))+'</span>'
         +'<span class="nact"><span class="cstval" dir="auto">'+esc(String(it.value||"")+(it.unit?(" "+it.unit):""))+'</span>'
         +'<button class="nbtn" type="button" data-constdel="'+esc(g.id+"|"+it.id)+'" aria-label="'+esc(t("constDel"))+'" title="'+esc(t("constDel"))+'">&#215;</button></span></div>';
     }).join("")+'</div>';
-    h+='<button class="btn block" type="button" data-constadd="'+esc(g.id)+'" style="margin-top:8px">+ '+esc(t("constAdd"))+'</button>';
+    inner+='<button class="btn block" type="button" data-constadd="'+esc(g.id)+'" style="margin-top:8px">+ '+esc(t("constAdd"))+'</button>';
+    box+=ratSecHtml("cn-"+g.id,constGroupName(g),inner,false);
   }
+  h+='<div class="constsecs">'+box+'</div>';
   h+='<button class="btn block" type="button" data-constnewgroup="1" style="margin-top:16px">+ '+esc(t("constAddGroup"))+'</button>';
   return h;
 }
@@ -9839,7 +9884,7 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
-var APP_BUILD="2026-12-11 22:15 \u00b7 v6r205";
+var APP_BUILD="2026-12-11 23:25 \u00b7 v6r208";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
@@ -11365,7 +11410,7 @@ function wire(){
       if(box0&&box0.querySelectorAll){ var sib0=Array.prototype.filter.call(box0.children,function(x){return x.classList.contains("ratsec");}); for(var sj=0;sj<sib0.length;sj++){ if(sib0[sj]!==fw0){ sib0[sj].classList.add("closed"); var hb0=sib0[sj].querySelector("[data-rsec]"); if(hb0){ hb0.setAttribute("aria-expanded","false"); var kb0=String(hb0.getAttribute("data-rsec")||""); if(kb0) RAT_SECS[kb0]=false; } } } }
       if(was0){ fw0.classList.remove("closed"); } else { fw0.classList.add("closed"); }
       c.setAttribute("aria-expanded",String(was0));
-      if(sid0) RAT_SECS[sid0]=!fw0.classList.contains("closed");
+      if(sid0){ RAT_SECS[sid0]=!fw0.classList.contains("closed"); saveRATSecs(); }
     } return; }
     if((c=closest("[data-fsec]"))!==null&&c){
       var fw=c.parentNode; if(!fw||!fw.classList) return;
@@ -14286,7 +14331,8 @@ document.addEventListener("click",function(e){
   }
 });
 
-var RAT_SECS={};
+var RAT_SECS=(function(){ try{ var v=JSON.parse(localStorage.getItem("clinic.secs.v1")||"{}"); return (v&&typeof v==="object")?v:{}; }catch(e){ return {}; } })();
+function saveRATSecs(){ try{ localStorage.setItem("clinic.secs.v1", JSON.stringify(RAT_SECS)); }catch(e){} }
 function ratSecHtml(id,title,inner,openDefault){
   var open=RAT_SECS.hasOwnProperty(id)?!!RAT_SECS[id]:!!openDefault;
   return '<div class="fsec ratsec'+(open?"":" closed")+'">'
