@@ -160,14 +160,14 @@ html[data-theme="dark"] .icon-btn{background:var(--surface-2)}
 }
 html[data-theme="dark"] .chip-btn{background:var(--surface-2)}
 .chip-btn:active,.icon-btn:active{transform:scale(.97)}
-#cliBtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;overflow:hidden}
-html[data-theme="dark"] #cliBtn{background:var(--surface-2)}
-#cliBtn svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px;stroke:currentColor}
-#cliBtn .clin{font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.1px;font-variant-numeric:tabular-nums;max-width:32px;overflow:hidden;text-overflow:ellipsis;color:inherit}
-#cliBtn.on{color:var(--accent-text)}
-#cliBtn.on svg{stroke-width:2.3}
-#cliBtn:active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-@media (max-width:400px){ #cliBtn svg{width:15px;height:15px} #cliBtn .clin{font-size:9px;max-width:28px} }
+#cliBtn,#resBtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;overflow:hidden}
+html[data-theme="dark"] #cliBtn,html[data-theme="dark"] #resBtn{background:var(--surface-2)}
+#cliBtn svg,#resBtn svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px;stroke:currentColor}
+#cliBtn .clin,#resBtn .clin{font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.1px;font-variant-numeric:tabular-nums;max-width:32px;overflow:hidden;text-overflow:ellipsis;color:inherit}
+#cliBtn.on,#resBtn.on{color:var(--accent-text)}
+#cliBtn.on svg,#resBtn.on svg{stroke-width:2.3}
+#cliBtn:active,#resBtn:active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:400px){ #cliBtn svg,#resBtn svg{width:15px;height:15px} #cliBtn .clin,#resBtn .clin{font-size:9px;max-width:28px} }
 .cliwrap{position:relative;display:inline-flex;flex:0 0 auto}
 #acctBtn{display:inline-flex;align-items:center;gap:4px;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);font:inherit;font-size:12.5px;max-width:40vw;overflow:visible;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
 #sheetHeadExtra{display:flex;align-items:center;gap:4px;flex:0 0 auto}
@@ -764,9 +764,9 @@ body[data-billiw="2"] .sec-bill .srow.shead>*{padding:5px 2px;font-size:7.5px}
 .ratsec .fsech{background:var(--paper);color:var(--ink);padding:13px 14px;min-height:48px;font-size:14px;font-weight:800;line-height:1.3;gap:10px;align-items:center}
 .ratsec .fsech>span:first-child{flex:1 1 auto;min-width:0;text-align:start;overflow-wrap:break-word}
 .ratsec .fsechv{flex:0 0 auto;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:var(--muted);transform:none}
-.ratsec.closed .fsechv{transform:none}
-.ratsec:not(.closed) .fsechv{transform:rotate(180deg)}
-.ratsec:not(.closed) .fsech{border-bottom:1px solid var(--line)}
+.ratsec.closed > .fsech .fsechv{transform:none}
+.ratsec:not(.closed) > .fsech .fsechv{transform:rotate(180deg)}
+.ratsec:not(.closed) > .fsech{border-bottom:1px solid var(--line)}
 .ratsec .rsecb{padding:12px 14px 14px}
 
 .dselbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:3px 6px 3px 8px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);min-height:34px}
@@ -1409,6 +1409,20 @@ html[dir="rtl"] .sec-h{letter-spacing:0;font-size:12.5px}
 .noteslist.grid2 .noterow .item-top{flex-direction:column;align-items:flex-start;gap:6px}
 .noteslist.grid2 .noterow .item-name{white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.3}
 .noteslist.grid2 .noterow .nact{margin-inline-start:0;flex-wrap:wrap;gap:6px}
+.noteslist.gridalt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.noteslist.gridalt .noterow{min-width:0;grid-column:auto;display:flex;flex-direction:column}
+.noteslist.gridalt .noterow:nth-child(3n+3){grid-column:1/-1}
+.noteslist.gridalt .noterow .item-top{flex-direction:column;align-items:flex-start;gap:6px}
+.noteslist.gridalt .noterow .item-name{white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:13px;line-height:1.3}
+.noteslist.gridalt .noterow .nact{margin-inline-start:0;flex-wrap:wrap;gap:6px;margin-top:auto}
+.noteslist.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.noteslist.grid3 .noterow{min-width:0;grid-column:auto;display:flex;flex-direction:column;padding:10px 11px}
+.noteslist.grid3 .noterow .item-top{flex-direction:column;align-items:flex-start;gap:6px}
+.noteslist.grid3 .noterow .item-name{white-space:normal;overflow-wrap:break-word;word-break:normal;font-size:12.5px;line-height:1.3}
+.noteslist.grid3 .noterow .nact{margin-inline-start:0;flex-wrap:wrap;gap:4px;margin-top:auto}
+.noteslist.grid3 .noterow .nbtn{width:26px;height:26px;font-size:14px}
+.noteslist.grid3 .noterow .badge{padding:1px 6px;font-size:11.5px}
+@media (max-width:374px){ .noteslist.grid3 .noterow{padding:9px 8px} .noteslist.grid3 .noterow .nact{gap:3px} .noteslist.grid3 .noterow .nbtn{width:22px;height:22px;font-size:13px} .noteslist.grid3 .noterow .badge{padding:0 5px;font-size:11px} }
 #drugList .dtop,#vacList .dtop{display:block}
 #drugList .dthumb,#vacList .dthumb{width:40px;height:40px;flex:0 0 40px;margin-bottom:8px;border-radius:10px}
 #drugList .dmain,#vacList .dmain{width:100%;min-width:0}
@@ -2191,6 +2205,64 @@ html.is-big-touch .tab svg{width:28px;height:28px}
   .tab{min-height:88px;font-size:13.6px;gap:6px;padding:13px 4px 12px}
   .tab svg{width:30px;height:30px}
 }
+
+/* --- settings: constants (ثوابت) --- */
+.consthead{display:flex!important;align-items:center!important;gap:8px!important;margin:16px 2px 8px!important}
+.consthead .consthname{flex:1 1 auto;min-width:0;font-weight:750}
+.constlist{display:flex;flex-direction:column;gap:6px}
+.abxpick{width:100%;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);padding:12px 14px;min-height:46px;font-size:14px;font-weight:700;text-align:start}
+.abxpick>span:first-child{flex:1 1 auto;min-width:0}
+.abxpick .abxcnt{flex:0 0 auto;min-width:22px;text-align:center;font-weight:800;color:var(--accent-text)}
+.abxpick .fsechv{flex:0 0 auto;font-size:11px;color:var(--muted)}
+.abxpick.open .fsechv{transform:rotate(180deg)}
+.abxslide{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s ease,visibility 0s linear .2s}
+.abxslide.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .2s ease}
+.abxslide>div{min-height:0;overflow:hidden}
+.abxlist{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.abxslide,.abxslide.open{transition:none}}
+.abxlist{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.abxchk{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;color:var(--ink)}
+.abxchk input{width:18px;height:18px;flex:0 0 auto}
+.discase{gap:8px}.disth{width:34px;height:34px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.disprev{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px;display:block}
+.setgrid .setrow{margin-top:0}
+.cstrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.cstrow .item-name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650;font-size:13.5px}
+.cstrow[data-disedit] .item-name{white-space:normal;overflow-wrap:anywhere}
+.cstrow .nact{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.cstrow .cstval{font-weight:750;font-size:13px;color:var(--ink)}
+.cstrow .nbtn{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.constnone{margin:0 2px 8px;font-size:12.5px}
+/* --- notes: compact line rows (thin list lines, all layouts) --- */
+.noteslist{gap:6px!important}
+.noteslist.grid2,.noteslist.gridalt,.noteslist.grid3{gap:8px!important;align-items:start!important}
+.noterow{padding:6px 10px!important;border-radius:10px!important;display:block!important}
+.noterow .item-top{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important}
+.noterow .item-name{flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13px!important;line-height:1.25!important;font-weight:650!important}
+.noterow .nact{margin:0!important;margin-inline-start:auto!important;flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;gap:6px!important;align-items:center!important}
+.noterow .nbtn{width:24px!important;height:24px!important;font-size:13px!important}
+.noterow .badge{padding:1px 8px!important;font-size:11.5px!important;line-height:1.45!important}
+.notetxt{margin-top:2px!important;font-size:12px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.noteslist.grid3 .noterow{padding:4px 7px!important}
+.noteslist.grid3 .noterow .nbtn{width:20px!important;height:20px!important;font-size:12px!important}
+.noteslist.grid3 .noterow .badge{padding:0 6px!important;font-size:11px!important}
+.noteslist.grid2 .noterow .item-name,.noteslist.gridalt .noterow .item-name{font-size:12.5px!important}
+.noteslist.grid2 .noterow .nact,.noteslist.gridalt .noterow .nact{gap:4px!important}
+.noteslist.grid2 .noterow,.noteslist.gridalt .noterow{padding:5px 8px!important}
+.noteslist.grid2 .noterow .nbtn,.noteslist.gridalt .noterow .nbtn{width:20px!important;height:20px!important;font-size:12px!important}
+.noteslist.grid2 .noterow .badge,.noteslist.gridalt .noterow .badge{padding:0 6px!important;font-size:11px!important}
+.noteslist.grid1{gap:5px!important}
+.noteslist.grid1 .noterow{padding:3px 8px!important;border-radius:8px!important}
+.noteslist.grid1 .noterow .item-name{font-size:12.5px!important}
+.noteslist.grid1 .noterow .nbtn{width:20px!important;height:20px!important;font-size:12px!important}
+.noteslist.grid1 .noterow .badge{padding:0 7px!important;font-size:11px!important;line-height:1.4!important}
+/* multi-column notes: readable names (wrap to two lines) instead of a tiny ellipsis */
+.noteslist.grid2 .noterow .item-name,.noteslist.gridalt .noterow .item-name{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;line-height:1.22!important;word-break:break-word!important}
+.noteslist.grid3{align-items:stretch!important}
+.noteslist.grid3 .noterow{display:flex!important;flex-direction:column!important;gap:4px!important}
+.noteslist.grid3 .noterow .item-top{flex-direction:column!important;align-items:stretch!important;gap:4px!important}
+.noteslist.grid3 .noterow .item-name{flex:0 0 auto!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;font-size:11.5px!important;line-height:1.22!important;word-break:break-word!important}
+.noteslist.grid3 .noterow .nact{margin-top:auto!important;margin-inline-start:0!important;justify-content:flex-start!important;gap:5px!important}
 </style>
 </head>
 <body>
@@ -2213,6 +2285,7 @@ html.is-big-touch .tab svg{width:28px;height:28px}
   <div class="brand"><img id="brandLogo" class="logo" alt="" hidden><span class="dot" id="brandDot"></span><span id="brandName">Clinic</span></div>
   <div class="hdr-actions">
     <span class="cliwrap" id="cliWrap" hidden><button id="cliBtn" class="icon-btn" type="button"></button></span>
+    <span class="cliwrap" id="resWrap" hidden><button id="resBtn" class="icon-btn" type="button"></button></span>
     <button id="setBtn" class="icon-btn" type="button"></button>
   </div>
 </header>
@@ -2243,6 +2316,7 @@ html.is-big-touch .tab svg{width:28px;height:28px}
 
 /* ============================ icons ============================ */
 var IC={
+  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 8 4.6 4.5 4.8v13c3.5-.2 5.8.4 7.5 1.7 1.7-1.3 4-1.9 7.5-1.7v-13c-3.5-.2-5.8.4-7.5 1.7z"/><path d="M12 6.5v13"/></svg>',
   plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>',
   printer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 16h10v4.5H7z"/></svg>',
@@ -3093,10 +3167,76 @@ function byDateAsc(a,b){
 }
 
 /* ============================ storage ============================ */
-var COLS_KEYS=["cardCols","drugCols","resCols","vacCols","protoCols","noteCols","catCols","invCols","matCols","ratCols","totCols"];
+var COLS_KEYS=["cardCols","drugCols","resCols","vacCols","protoCols","catCols","invCols","matCols","ratCols","totCols"];
 function normalize(raw){
   var out={patients:[],visits:[],reservations:[],drugs:[],vaccines:[],protocols:[],resources:[],factors:[],materials:[],rations:[],vacForms:["vial","ampoule"],matTypes:["bottle","drinker","feeder"],drugFields:[],noteDone:{},noteHide:{},categories:[],sales:[],bills:[],active:"",bill:[],log:[],codeBook:{d:{},v:{}},signOpts:{diarrhea:SIGN_DEF.slice()},labOpts:{tests:labDefClone()},settings:{lang:"en",theme:"auto",sort:"new"}};
   out.pm={photos:[],blobs:{}};
+  out.abx=(function(){
+    var ra=(raw&&Array.isArray(raw.abx))?raw.abx:[{"id": "abxs1", "name": "β-lactam", "ind": "Penicillin: endometritis, edematous skin disease, wooden tongue (actinomycosis), listeriosis, lepto, UTI, NCD, abscess, hemophilus\nPenicillin: peritonitis, strangles, tetanus, acute and subacute lymphadenitis\nCephalosporin: metritis, NCD, foot rot, skin, neonatal meningitis, septic arthritis\nNot for mastitis or BRD (penicillins excluded)", "subs": ["Penicillins", "Cephalosporins (3rd and 4th generation)"], "drugIds": [], "more": "Penicillin G\nAmoxicillin\nAmpicillin\nCeftiofur (Excede) - 3rd generation (HCl 5% / Na 1 gm crystalline)\nCefquinome (Cobactan) - 4th generation", "notes": "MoA: inhibits bacterial transpeptidation, which weakens the cell wall and causes shrinkage. NB: rupture of the cell wall releases lipid A (peptidoglycan), endotoxin.\nKinetics: amoxicillin is absorbed better than ampicillin (70% : 30%); amoxicillin = ampicillin + OH group. Metabolised by the liver, excreted by kidney and mammary gland.\nSide effects: lower milk production (mild hepatitis); neurotoxicity (amoxicillin IV, especially in calves); hypersensitivity; super-infection after oral doses (monogastric animals).\nCeftiofur (local and systemic): both mechanisms together in NCD. Intramammary: 3 ml, DC injector."}, {"id": "abxs2", "name": "Tetracyclines", "ind": "Metritis, wooden tongue (actinomycosis), listeriosis, skin, eye\nAnaplasma control\nOvine abortion\nWith gentamicin: tetanus and neck / lymph node abscess in equine\nDermatophilosis, atypical bacteria", "subs": [], "drugIds": [], "more": "Oxytetracycline (OTC)\nDoxycycline\nChlortetracycline\nOxy short acting 5% (24 h)\nOxy long acting 10% / 20% (72 h) / 30% (5 d)\nOxy 500 mg tablets", "notes": "Time and dose dependent. MoA: 30S ribosomal subunit, bacteriostatic.\nKinetics: doxycycline is absorbed better than the others. Affected by calcium (and other elements), but owners use it in NCD.\nIn ovine abortion: in goat from the 2nd month until parturition, in sheep from 2.5 months of pregnancy until parturition.\nIV can cause pulmonary collapse, especially in equine. In cattle it can be used diluted, and stop if the animal starts to cough.\nToxicity margin in ovine is narrow, so keep away from IV injection."}, {"id": "abxs3", "name": "Macrolides", "ind": "Mastitis: summer mastitis and gangrenous mastitis\nWooden tongue (actinomycosis)\nMycoplasma\nFoot rot\nAbscess", "subs": [], "drugIds": [], "more": "Spiramycin 600,000 IU (24-48 h)\nDraxin\nTelmoject (tylosin) - S/C, 2-3 days\nTelmecosin - S/C, 72 h", "notes": "MoA: 50S ribosomal subunit (bacteriostatic). Tropism: lung and udder (75x plasma concentration in one, 100x in the other).\nSpectrum: 1st generation: G+ve and G-ve anaerobic bacteria. 2nd generation: G+ve (staph, strep) and G-ve aerobic bacteria.\nKinetics: absorbable, so no effect on enteric pathogens. Excreted by the kidney.\nNon-antibiotic effects: prokinetic (intestinal motility), raises immunity, mild anti-inflammatory (same as ivermectin).\nDisadvantages: contraindicated in equines; cumulative effect, especially in adipose tissue like ivermectin; low effect in acute infection.\nTelmoject (tylosin): continuous dose for more than 3 days causes indigestion and lower milk. Telmecosin: highly toxic and contraindicated in goat."}, {"id": "abxs4", "name": "Aminoglycosides", "ind": "Mastitis: staph, strep\nLepto\nUTI, cystitis (good)\nNCD\nNot for BRD", "subs": [], "drugIds": [], "more": "Streptomycin\nNeomycin\nGentamicin (gentamycin)\nAmikacin\nGentamicin 10% 5 ml + 2-3 ml dexa - DC injector", "notes": "Concentration dependent, like quinolones. Spectrum: G-ve aerobic bacteria. MoA: 30S ribosomal subunit, bactericidal, oxygen dependent.\nKinetics: low absorbability, rapid excretion by the kidney.\nDisadvantages: causes muscle paralysis, so contraindicated in recumbent or anaesthetised animals; last choice in food animals (long half-life); cannot pass biological barriers (intestinal, milk, BBB); no effect on anaerobic bacteria; gentamicin for more than 3 days causes renal failure; neomycin causes deafness and is toxic.\nSynergism with NSAIDs and dexa."}, {"id": "abxs5", "name": "Lincosamides", "ind": "Metritis\nMycoplasma\nFoot rot", "subs": ["Lincomycin"], "drugIds": [], "more": "Lincomycin\nLincomycin 5 ml + 2-3 ml dexa - DC injector", "notes": "Spectrum: G+ve > G-ve. MoA: left blank in the notes.\nNo problem from injection more than one time (safer than tylosin)."}, {"id": "abxs6", "name": "Florfenicol (amphenicols)", "ind": "Salmonella\nEye\nHemophilus", "subs": [], "drugIds": [], "more": "Florfenicol 30%\nFlorfenicol 45%\nChloramphenicol - the ancestor of florfenicol\nThiamphenicol (+ F2) -> florfenicol", "notes": "Concentration dependent. MoA (as written in the notes): 30S ribosomal subunit.\nSpectrum: G+ve, Chlamydia and Rickettsia (Q fever, ...).\nLipid soluble, so highly absorbed into tissue, especially the eye."}, {"id": "abxs7", "name": "Fluoroquinolones", "ind": "NCD\nBRD (all antibiotics except penicillin and aminoglycosides)\nMastitis: coliform", "subs": [], "drugIds": [], "more": "Danocin (danofloxacin, 2nd generation) 18%\nMarbocyl (marbofloxacin, 3rd generation) 10%\nForcyl (marbofloxacin)\nMarbofloxacin 10% in BRD", "notes": "Chemotherapeutic, rapid bactericidal (20 min). Spectrum: G-ve aerobic bacteria, like aminoglycosides.\nMoA: inhibits topoisomerase II (DNA gyrase), which stops supercoiling, so bacterial replication is inhibited.\nAdvantages: no bacterial fragmentation, only shrinkage, so no endotoxin release; has a post-antibiotic effect."}, {"id": "abxs8", "name": "Sulphonamides", "ind": "Endometritis, edematous skin disease, wooden tongue, listeriosis\nSalmonella\nNCD, foot rot\nMastitis: coliform and staph in small ruminants", "subs": [], "drugIds": [], "more": "Sulfadimidine 33.3% - first dose 30 ml/100 kg, then 15 ml/100 kg IM\nSulfadoxine (48 h, long acting) + trimethoprim\nSulfadiazine (24 h, short acting) + trimethoprim\nMethodoxin\nColitrim\nPowder and tablets", "notes": "Do not give for more than 5 days; rest each 2 days.\nNormal bacterial cycle: PABA + pteridine -> tetrahydrofolic acid -> purine -> DNA and RNA. Sulpha blocks dihydropteroate synthase; trimethoprim blocks the reductase.\nSulpha does not work until the bacteria use up all their PABA stores (lag effect). So the first dose is recommended IV to avoid the lag effect.\nSulpha inhibits the vitamin K synthesis enzyme: appears with owners who use sulpha daily without rest, or a right dose that easily causes haematoma. Treat with vitamin K."}, {"id": "abxs9", "name": "Oral antibiotics in adult ruminants", "ind": "", "subs": [], "drugIds": [], "more": "", "notes": "G-ve microflora work on cellulose (roughage); G+ve microflora work on concentrate (starch). Antibiotics kill this microflora, either -ve or +ve.\nSafe: penicillin, aminoglycosides, sulphonamides, colistin; fluoroquinolones in suckling animals.\nSafe within therapeutic dose: chlortetracycline, OTC, tylosin.\nContraindicated: all macrolides and florfenicol.\nIf the microflora is killed: signs are indigestion, bloat, dullness, diarrhoea. Treatment: stomach support, vitamin B complex, antihistaminic, liver support, molasses + yeast (if there is no bloat), or ruminal fluid transfer."}];
+    return ra.filter(function(f){ return f&&typeof f==="object"; }).map(function(f){
+      return {id:String(f.id||uid()),name:String(f.name||""),ind:String(f.ind||""),
+        subs:(Array.isArray(f.subs)?f.subs:[]).map(function(x){ return String(x||""); }).filter(Boolean),
+        drugIds:(Array.isArray(f.drugIds)?f.drugIds:[]).map(String),more:String(f.more||""),notes:String(f.notes||"")};
+    });
+  })();
+  out.dis=(function(){
+    var rd=(raw&&raw.dis&&typeof raw.dis==="object")?raw.dis:{};
+    var groups=(Array.isArray(rd.groups)?rd.groups:[{id:"horses",key:"disHorses"},{id:"sheepGoat",key:"disSheepGoat"},{id:"cattle",key:"disCattle"}]).filter(function(g){ return g&&typeof g==="object"; }).map(function(g){ return {id:String(g.id||uid()),key:["disHorses","disSheepGoat","disCattle","disRabbits","disQuail","disBuffalo","disCamels","disPigs","disAllSpecies"].indexOf(g.key)>=0?g.key:"",name:String(g.name||""),family:g.family==="poultry"?"poultry":"large"}; });
+    var importPDF = rd.pdfCatalog !== 1;
+    if(importPDF) [{"id":"rabbits","key":"disRabbits","name":"","family":"poultry"},{"id":"quail","key":"disQuail","name":"","family":"poultry"},{"id":"buffalo","key":"disBuffalo","name":"","family":"large"},{"id":"camels","key":"disCamels","name":"","family":"large"},{"id":"pigs","key":"disPigs","name":"","family":"large"}].forEach(function(g){if(!groups.some(function(x){return x.id===g.id;})) groups.push(g);});
+    if(!groups.some(function(x){return x.id==="allSpecies";})) groups.unshift({id:"allSpecies",key:"disAllSpecies",name:"",family:"large"});
+    function group(v){ v=String(v||""); return v==="pets"||groups.some(function(g){return g.id===v;})?v:""; }
+    var cats=(Array.isArray(rd.cats)?rd.cats:[]).filter(function(c){ return c&&typeof c==="object"; }).map(function(c){
+      return {id:String(c.id||uid()),name:String(c.name||""),key:["disRef_git","disRef_parasite","disRef_bacteria","disRef_resp","disRef_repro","disRef_eye","disRef_other","disRef_skin","disRef_dental","disRef_virus","disRef_met","disRef_liver","disRef_blood","disRef_cardio"].indexOf(c.key)>=0?c.key:"",group:group(c.group),items:(Array.isArray(c.items)?c.items:[]).filter(function(x){ return x&&typeof x==="object"; }).map(function(x){ return {id:String(x.id||uid()),name:String(x.name||""),source:String(x.source||"")}; })};
+    });
+    var cases=(Array.isArray(rd.cases)?rd.cases:[]).filter(function(c){ return c&&typeof c==="object"; }).map(function(c){
+      return {id:String(c.id||uid()),text:String(c.text||""),date:String(c.date||""),photo:String(c.photo||""),dis:String(c.dis||""),group:group(c.group),cat:String(c.cat||""),source:String(c.source||"")};
+    });
+    if(importPDF) [{"id":"pdfcat1_rabbits_git","group":"rabbits","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_1","name":"Enterotoxemia","source":"Rabbits · p. 9"},{"id":"pdfd1_2","name":"Mucoid enteropathy","source":"Rabbits · p. 10"},{"id":"pdfd1_3","name":"Epizootic rabbit enteropathy (ERE)","source":"Rabbits · p. 11"}]},{"id":"pdfcat1_rabbits_parasite","group":"rabbits","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_4","name":"Hepatic coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_5","name":"Intestinal coccidiosis","source":"Rabbits · p. 12"},{"id":"pdfd1_16","name":"Ear mites (ear canker)","source":"Rabbits · p. 19"},{"id":"pdfd1_17","name":"Encephalitozoonosis","source":"Rabbits · p. 19"},{"id":"pdfd1_22","name":"Mange","source":"Rabbits · p. 22"}]},{"id":"pdfcat1_rabbits_bacteria","group":"rabbits","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_6","name":"Tyzzer's disease","source":"Rabbits · pp. 13, 24"},{"id":"pdfd1_7","name":"Mastitis","source":"Rabbits · pp. 13–14"},{"id":"pdfd1_8","name":"Pasteurellosis","source":"Rabbits · pp. 15–18"},{"id":"pdfd1_11","name":"Abscesses","source":"Rabbits · p. 16"},{"id":"pdfd1_15","name":"Colibacillosis","source":"Rabbits · p. 18"},{"id":"pdfd1_20","name":"Listeriosis","source":"Rabbits · p. 21"},{"id":"pdfd1_25","name":"Salmonellosis","source":"Rabbits · p. 24"}]},{"id":"pdfcat1_rabbits_resp","group":"rabbits","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_9","name":"Snuffles (rhinitis)","source":"Rabbits · p. 15"},{"id":"pdfd1_10","name":"Pneumonia","source":"Rabbits · p. 16"}]},{"id":"pdfcat1_rabbits_repro","group":"rabbits","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_12","name":"Metritis / pyometra","source":"Rabbits · p. 17"},{"id":"pdfd1_13","name":"Orchitis","source":"Rabbits · p. 17"}]},{"id":"pdfcat1_rabbits_eye","group":"rabbits","key":"disRef_eye","name":"Eye","items":[{"id":"pdfd1_14","name":"Conjunctivitis (weepy eye)","source":"Rabbits · p. 18"}]},{"id":"pdfcat1_rabbits_other","group":"rabbits","key":"disRef_other","name":"Other","items":[{"id":"pdfd1_18","name":"Heat stress","source":"Rabbits · p. 20"}]},{"id":"pdfcat1_rabbits_skin","group":"rabbits","key":"disRef_skin","name":"Skin","items":[{"id":"pdfd1_19","name":"Hutch burn","source":"Rabbits · pp. 20–21"}]},{"id":"pdfcat1_rabbits_dental","group":"rabbits","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_21","name":"Malocclusion","source":"Rabbits · p. 21"}]},{"id":"pdfcat1_rabbits_virus","group":"rabbits","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_23","name":"Myxomatosis","source":"Rabbits · p. 22"},{"id":"pdfd1_24","name":"Rabbit hemorrhagic disease (RHD)","source":"Rabbits · pp. 6, 23"}]},{"id":"pdfcat1_cattle_git","group":"cattle","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_26","name":"Simple indigestion (fattening steers)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_28","name":"Abomasal impaction (cattle)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_horses_git","group":"horses","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_27","name":"Glandular stomach impaction (horse)","source":"G.I.T. large · p. 2"}]},{"id":"pdfcat1_unsorted_git","group":"allSpecies","key":"disRef_git","name":"Gastrointestinal (GIT)","items":[{"id":"pdfd1_29","name":"Esophagitis","source":"G.I.T. large · p. 1"},{"id":"pdfd1_30","name":"Oral ulceration","source":"G.I.T. large · p. 1"},{"id":"pdfd1_31","name":"Esophageal obstruction (choke)","source":"G.I.T. large · p. 1"},{"id":"pdfd1_32","name":"Abomasal ulcer","source":"G.I.T. large · p. 3"},{"id":"pdfd1_33","name":"Abomasal displacement","source":"G.I.T. large · p. 3"},{"id":"pdfd1_42","name":"Recurrent bloat","source":"G.I.T. large · p. 10"},{"id":"pdfd1_43","name":"Acidosis","source":"G.I.T. large · p. 10"},{"id":"pdfd1_44","name":"Ruminal tympany","source":"G.I.T. large · p. 10"},{"id":"pdfd1_49","name":"Diaphragmatic hernia","source":"G.I.T. large · p. 14"},{"id":"pdfd1_50","name":"Vagal indigestion","source":"G.I.T. large · p. 14"},{"id":"pdfd1_51","name":"Peritonitis after perforation","source":"G.I.T. large · p. 14"}]},{"id":"pdfcat1_cattle_met","group":"cattle","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_34","name":"Milk fever (hypocalcemia)","source":"G.I.T. large · p. 4"},{"id":"pdfd1_35","name":"Downer cow syndrome","source":"G.I.T. large · pp. 4–5"},{"id":"pdfd1_36","name":"Hypophosphatemia (downer cow notes)","source":"G.I.T. large · p. 5"}]},{"id":"pdfcat1_unsorted_met","group":"allSpecies","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_37","name":"Hypomagnesemia","source":"G.I.T. large · p. 5"},{"id":"pdfd1_38","name":"Hypokalemia","source":"G.I.T. large · p. 6"},{"id":"pdfd1_40","name":"Ketosis","source":"G.I.T. large · p. 8"},{"id":"pdfd1_41","name":"Postparturient hemoglobinuria","source":"G.I.T. large · p. 9"},{"id":"pdfd1_48","name":"Vitamin E / selenium deficiency (white muscle disease)","source":"G.I.T. large · p. 13"}]},{"id":"pdfcat1_sheepGoat_met","group":"sheepGoat","key":"disRef_met","name":"Metabolic & nutritional","items":[{"id":"pdfd1_39","name":"Pregnancy toxemia (sheep and goats)","source":"G.I.T. large · p. 7"}]},{"id":"pdfcat1_unsorted_repro","group":"allSpecies","key":"disRef_repro","name":"Reproductive","items":[{"id":"pdfd1_45","name":"Retained placenta","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_unsorted_dental","group":"allSpecies","key":"disRef_dental","name":"Dental","items":[{"id":"pdfd1_46","name":"Sharp teeth","source":"G.I.T. large · p. 12"}]},{"id":"pdfcat1_cattle_resp","group":"cattle","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_47","name":"Bovine respiratory disease (BRD)","source":"G.I.T. large · p. 12"},{"id":"pdfd1_59","name":"Catarrhal rhinitis (bovine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_unsorted_liver","group":"allSpecies","key":"disRef_liver","name":"Liver & flukes","items":[{"id":"pdfd1_52","name":"Liver disease (general notes)","source":"Liver dis. & faciolla · p. 1"},{"id":"pdfd1_53","name":"Fasciolosis","source":"Liver dis. & faciolla · p. 2"}]},{"id":"pdfcat1_unsorted_resp","group":"allSpecies","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_54","name":"Drenching pneumonia","source":"Liver dis. & faciolla · p. 3"},{"id":"pdfd1_55","name":"Acute rhinitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_56","name":"Laryngitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_57","name":"Bronchitis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_61","name":"Epistaxis","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_62","name":"Sinusitis","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_63","name":"Nasal obstruction","source":"Liver dis. & faciolla · p. 5"},{"id":"pdfd1_64","name":"Upper airway obstruction","source":"Liver dis. & faciolla · p. 5"}]},{"id":"pdfcat1_horses_resp","group":"horses","key":"disRef_resp","name":"Respiratory","items":[{"id":"pdfd1_58","name":"Catarrhal rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"},{"id":"pdfd1_60","name":"Follicular rhinitis (equine)","source":"Liver dis. & faciolla · p. 4"}]},{"id":"pdfcat1_cattle_bacteria","group":"cattle","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_65","name":"Neonatal calf diarrhea (E. coli)","source":"Bacterial diseases large · p. 1"},{"id":"pdfd1_66","name":"Blackleg (cattle)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_70","name":"Bacillary hemoglobinuria (cattle)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_73","name":"Black disease / infectious necrotic hepatitis (cattle, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_76","name":"Wooden tongue (actinobacillosis, cattle)","source":"Bacterial diseases large · pp. 6–7"}]},{"id":"pdfcat1_sheepGoat_bacteria","group":"sheepGoat","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_67","name":"Blackleg (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_68","name":"Braxy (sheep)","source":"Bacterial diseases large · p. 2"},{"id":"pdfd1_71","name":"Bacillary hemoglobinuria (sheep, noted as rare)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_72","name":"Black disease / infectious necrotic hepatitis (sheep)","source":"Bacterial diseases large · pp. 2–3"}]},{"id":"pdfcat1_unsorted_bacteria","group":"allSpecies","key":"disRef_bacteria","name":"Bacterial","items":[{"id":"pdfd1_69","name":"Malignant edema (species notes conflict)","source":"Bacterial diseases large · pp. 2–3"},{"id":"pdfd1_75","name":"Salmonellosis","source":"Bacterial diseases large · p. 6"},{"id":"pdfd1_77","name":"Tetanus","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_78","name":"Botulism","source":"Bacterial diseases large · p. 7"},{"id":"pdfd1_79","name":"Listeriosis","source":"Bacterial diseases large · p. 8"},{"id":"pdfd1_81","name":"Leptospirosis","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_unsorted_parasite","group":"allSpecies","key":"disRef_parasite","name":"Parasitic","items":[{"id":"pdfd1_74","name":"Coccidiosis","source":"Bacterial diseases large · p. 4"},{"id":"pdfd1_80","name":"Cerebral coenurosis (Coenurus cerebralis)","source":"Bacterial diseases large · p. 8"}]},{"id":"pdfcat1_cattle_virus","group":"cattle","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_82","name":"Neonatal calf diarrhea (rotavirus / coronavirus)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_84","name":"Foot-and-mouth disease (FMD, cattle notes)","source":"Viral diseases large · p. 2"},{"id":"pdfd1_85","name":"Bovine ephemeral fever (BEF)","source":"Viral diseases large · p. 3"},{"id":"pdfd1_88","name":"Bovine viral diarrhea (BVD)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_virus","group":"allSpecies","key":"disRef_virus","name":"Viral","items":[{"id":"pdfd1_83","name":"Lumpy skin disease (LSD)","source":"Viral diseases large · p. 1"},{"id":"pdfd1_86","name":"Rabies","source":"Viral diseases large · p. 4"},{"id":"pdfd1_87","name":"Malignant catarrhal fever (MCF)","source":"Viral diseases large · p. 4"},{"id":"pdfd1_89","name":"Rift Valley fever (RVF)","source":"Viral diseases large · p. 5"}]},{"id":"pdfcat1_unsorted_blood","group":"allSpecies","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_90","name":"Babesiosis","source":"Blood parasites large · p. 1"},{"id":"pdfd1_91","name":"Anaplasmosis","source":"Blood parasites large · p. 2"},{"id":"pdfd1_93","name":"Theileriosis (general notes)","source":"Blood parasites large · pp. 2–3"}]},{"id":"pdfcat1_buffalo_blood","group":"buffalo","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_92","name":"Theileriosis (buffalo note)","source":"Blood parasites large · p. 2"},{"id":"pdfd1_97","name":"Trypanosomiasis (buffalo)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_horses_blood","group":"horses","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_94","name":"Trypanosomiasis (horses)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_cattle_blood","group":"cattle","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_95","name":"Trypanosomiasis (cattle)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_sheepGoat_blood","group":"sheepGoat","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_96","name":"Trypanosomiasis (sheep and goats)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_camels_blood","group":"camels","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_98","name":"Trypanosomiasis (camels)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_pigs_blood","group":"pigs","key":"disRef_blood","name":"Blood parasites","items":[{"id":"pdfd1_99","name":"Trypanosomiasis (pigs)","source":"Blood parasites large · p. 3"}]},{"id":"pdfcat1_unsorted_cardio","group":"allSpecies","key":"disRef_cardio","name":"Cardiovascular","items":[{"id":"pdfd1_100","name":"Pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_101","name":"Septic pericarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_102","name":"Myocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_103","name":"Endocarditis","source":"Cardio large · p. 3"},{"id":"pdfd1_104","name":"Congestive heart failure (CHF)","source":"Cardio large · pp. 3–4"}]}].forEach(function(c){if(!cats.some(function(x){return x.id===c.id;})) cats.push(c);});
+    if(rd.petCategories!==1){
+      [{id:"petbase1_bacteria",key:"disRef_bacteria",name:"Bacterial",ar:"بكتيرية"},
+       {id:"petbase1_virus",key:"disRef_virus",name:"Viral",ar:"فيروسية"},
+       {id:"petbase1_git",key:"disRef_git",name:"Gastrointestinal (GIT)",ar:"الجهاز الهضمي"},
+       {id:"petbase1_skin",key:"disRef_skin",name:"Dermatology",ar:"الأمراض الجلدية"}].forEach(function(c){
+         var aliases=[c.name.toLowerCase(),c.ar]; if(c.key==="disRef_git") aliases.push("git","gastrointestinal"); if(c.key==="disRef_skin") aliases.push("skin","الجلد");
+         if(!cats.some(function(x){return x.group==="pets"&&(x.id===c.id||x.key===c.key||aliases.indexOf(x.name.trim().toLowerCase())>=0);})) cats.push({id:c.id,key:c.key,name:c.name,group:"pets",items:[]});
+       });
+    }
+    if(rd.allSpecies!==1){
+      cats.forEach(function(c){ if(!c.group&&/^pdfcat1_unsorted_/.test(String(c.id))) c.group="allSpecies"; });
+      (function(){
+        var owner=null,it=null;
+        cats.forEach(function(c){ c.items.forEach(function(x){ if(String(x.id)==="pdfd1_76"){ owner=c; it=x; } }); });
+        if(!owner||owner.group==="cattle") return;
+        var to=cats.filter(function(c){ return c.group==="cattle"&&c.key==="disRef_bacteria"; })[0];
+        if(!to||to.items.some(function(x){ return String(x.id)==="pdfd1_76"; })) return;
+        owner.items=owner.items.filter(function(x){ return String(x.id)!=="pdfd1_76"; });
+        to.items.push(it);
+      })();
+      cases.forEach(function(k){
+        if(k.group||!k.dis) return;
+        var hit=null;
+        cats.forEach(function(c){ if(c.items.some(function(x){ return String(x.id)===String(k.dis); })) hit=c; });
+        if(hit&&hit.group) k.group=hit.group;
+      });
+    }
+    cases.forEach(function(k){
+      var groupCats=cats.filter(function(c){return c.group===k.group;});
+      var link=k.dis&&groupCats.find(function(c){return c.items.some(function(x){return x.id===k.dis;});});
+      k.cat=link?link.id:(groupCats.some(function(c){return c.id===k.cat;})?k.cat:"");
+    });
+    return {groups:groups,cats:cats,cases:cases,pdfCatalog:1,petCategories:1,allSpecies:1};
+  })();
+  out.consts=(function(){
+    var rc=(raw&&Array.isArray(raw.consts))?raw.consts:null;
+    function itm(x){ return {id:String((x&&x.id)||uid()),name:String((x&&x.name)||""),value:String((x&&x.value!=null)?x.value:""),unit:String((x&&x.unit)||""),note:String((x&&x.note)||"")}; }
+    if(!rc||!rc.some(function(g){ return g&&Array.isArray(g.items)&&g.items.length; })) return [{"id": "cg_temp", "key": "temp", "name": "", "items": [{"id": "t1", "name": "Cattle", "value": "38 - 39", "unit": "°C", "note": ""}, {"id": "t2", "name": "Calf", "value": "38.5 - 39.5", "unit": "°C", "note": ""}, {"id": "t3", "name": "Horse", "value": "37.2 - 38", "unit": "°C", "note": ""}, {"id": "t4", "name": "Foal", "value": "37.5 - 38.5", "unit": "°C", "note": "In the notebook the top was written 38.5 and 38.6"}, {"id": "t5", "name": "Adult sheep & goat", "value": "38.9 - 40", "unit": "°C", "note": ""}, {"id": "t6", "name": "Lambs & kids", "value": "39.5 - 40.5", "unit": "°C", "note": ""}]}, {"id": "cg_resp", "key": "", "name": "Respiration · التنفس", "items": [{"id": "r1", "name": "Cattle", "value": "10 - 30", "unit": "/min", "note": "Digit overwritten before 30 in the notebook"}, {"id": "r2", "name": "Horse", "value": "10 - 14", "unit": "/min", "note": ""}, {"id": "r3", "name": "Rabbits", "value": "30 - 45", "unit": "/min", "note": "A struck-out number before 30, check it"}, {"id": "r4", "name": "Calf", "value": "30 - 60", "unit": "/min", "note": ""}, {"id": "r5", "name": "Lambs & kids", "value": "30 - 70", "unit": "/min", "note": ""}, {"id": "r6", "name": "Adult sheep & goat", "value": "20 - 40", "unit": "/min", "note": ""}, {"id": "r7", "name": "Any adult animal", "value": "10", "unit": "/min", "note": "Arabic side note in the notebook, no explanation. Check"}, {"id": "r8", "name": "Any young animal", "value": "30", "unit": "/min", "note": "Arabic side note in the notebook, no explanation. Check"}]}, {"id": "cg_pulse", "key": "", "name": "Pulse · النبض", "items": [{"id": "p1", "name": "Cattle", "value": "55 - 80", "unit": "/min", "note": ""}, {"id": "p2", "name": "Calf", "value": "100 - 140", "unit": "/min", "note": ""}, {"id": "p3", "name": "Horse", "value": "28 - 40", "unit": "/min", "note": ""}, {"id": "p4", "name": "Foal, sheep & goat", "value": "70 - 80", "unit": "/min", "note": "An Arabic note next to it (about horse), not clear"}, {"id": "p5", "name": "Rabbits, lambs & kids", "value": "120 - 150", "unit": "/min", "note": "Written (150 or 160), with 130 and 160 circled below. Check"}]}, {"id": "cg_cow", "key": "", "name": "Cow pregnancy by day · تشخيص الحمل في البقر", "items": [{"id": "c1", "name": "Early pregnancy factor (EPF)", "value": "3", "unit": "day", "note": ""}, {"id": "c2", "name": "Amniotic vesicle", "value": "21", "unit": "day", "note": ""}, {"id": "c3", "name": "Progesterone (P4)", "value": "21 - 24", "unit": "day", "note": ""}, {"id": "c4", "name": "Specific protein B (SP.B)", "value": "24 - 28", "unit": "day", "note": ""}, {"id": "c5", "name": "Fetal membrane slipping (FMS)", "value": "33", "unit": "day", "note": ""}, {"id": "c6", "name": "Asymmetry: thinning of uterine wall and fluctuation of the enlarged horn", "value": "35", "unit": "day", "note": ""}, {"id": "c7", "name": "Palpation of fetus", "value": "75", "unit": "day", "note": ""}, {"id": "c8", "name": "Placentome", "value": "80", "unit": "day", "note": ""}, {"id": "c9", "name": "Thrilling of middle uterine artery", "value": "85", "unit": "day", "note": ""}, {"id": "c10", "name": "Oestrone sulfate", "value": "105", "unit": "day", "note": ""}, {"id": "c11", "name": "Most accurate signs in cow and buffalo", "value": "", "unit": "", "note": "Amniotic vesicle, FMS, fetus and placentome"}]}, {"id": "cg_birth", "key": "birth", "name": "", "items": []}];
+    return rc.filter(function(g){ return g&&typeof g==="object"; }).map(function(g){
+      return {id:String(g.id||uid()),key:(g.key==="temp"||g.key==="birth")?String(g.key):"",name:String(g.name||""),
+        items:(Array.isArray(g.items)?g.items:[]).filter(function(x){ return x&&typeof x==="object"; }).map(itm)};
+    });
+  })();
+
   if(raw&&raw.pm&&Array.isArray(raw.pm.photos)){
     out.pm.photos=raw.pm.photos.filter(function(x){ return x&&x.id; }).map(function(x){
       return {id:String(x.id),name:String(x.name||""),group:String(x.group||""),at:toNum(x.at)||0,pin:toNum(x.pin)||0};
@@ -3486,6 +3626,7 @@ function normalize(raw){
       else if(toNum(cv2)===2) out.settings[ck2]=2;
       else delete out.settings[ck2];
     }
+    (function(){ var nc0=(s&&s.noteCols!==undefined&&s.noteCols!==null)?String(s.noteCols):""; out.settings.noteCols=(nc0==="1"||nc0==="2"||nc0==="3"||nc0==="alt")?nc0:"alt"; })();
     out.orders={};
     var ro=(raw&&raw.orders&&typeof raw.orders==="object")?raw.orders:null;
     if(ro){
@@ -3504,8 +3645,9 @@ function load(){
     raw=localStorage.getItem(KEY);
     if(BOOT_RAW===null&&raw) BOOT_RAW=raw;
     if(!raw){ state=normalize(SEED); save(); return; }
-    state=normalize(JSON.parse(raw));
-    if(state.codesFixed){ delete state.codesFixed; try{ save(); }catch(eCF){} }
+    var parsed=JSON.parse(raw);
+    state=normalize(parsed);
+    if(state.codesFixed||!parsed||!parsed.dis||parsed.dis.pdfCatalog!==1||parsed.dis.petCategories!==1||parsed.dis.allSpecies!==1){ delete state.codesFixed; try{ save(); }catch(eCF){} }
     if(!toNum(state.lastSaved)) state.lastSaved=Date.now();
     lastPayload=JSON.stringify(state);
     loadFailed=false;
@@ -3549,7 +3691,7 @@ function paintWarn(){
    is taken first, in its own storage key, so every repair can be undone.
    ===================================================================== */
 var SNAP_KEY="clinic.v1.snapshots";
-var SW_CACHE_NAME="clinic-v267";
+var SW_CACHE_NAME="clinic-v282";
 var REP_FIXED=[], REP_PENDING=[], REP_SCANNED=false, REP_ATTN=false;
 
 function autoCheckOn(){ return !(state&&state.settings&&state.settings.autoCheck===false); }
@@ -3965,6 +4107,42 @@ function repairSectionHtml(){
   en.repDup="Removed {n} duplicated records"; ar.repDup="اتشال {n} سجل مكرر";
   en.repTotals="Recalculated {n} wrong totals from the lines"; ar.repTotals="اتحسب {n} إجمالي غلط من البنود من جديد";
   en.repSettings="Filled {n} missing settings with the default"; ar.repSettings="اتكمل {n} إعداد ناقص بالافتراضي";
+  en.constTitle="Constants"; en.constHint="Reference numbers you keep: temperature, birth and anything you add. Type them from your tables."; en.constEmpty="No groups yet."; en.constGroup="Group"; en.constTemp="Temperature"; en.constBirth="Birth"; en.constGroupEmpty="Nothing in this group yet."; en.constAdd="Add a constant"; en.constAddGroup="New group"; en.constNew="New constant"; en.constEdit="Edit constant"; en.constNewGroup="New group"; en.constGroupTitle="Group name"; en.constName="Name"; en.constNamePh="e.g. Broiler, first week"; en.constValue="Value"; en.constValuePh="e.g. 34"; en.constUnit="Unit"; en.constUnitPh="e.g. °C"; en.constNote="Note (optional)"; en.constItemHint="Nothing here is filled in for you - the numbers come from your tables."; en.constRename="Rename group"; en.constDel="Delete"; en.constDelQ="Delete this constant?"; en.constDelGroup="Delete group"; en.constDelGroupQ="Delete this group and everything in it?"; en.constNameNeeded="Type a name first.";
+  ar.constTitle="ثوابت"; ar.constHint="أرقام مرجعية بتحتفظ بيها: الحرارة، الولادة، وأي حاجة تضيفها. اكتبها من جداولك."; ar.constEmpty="مفيش مجموعات لسه."; ar.constGroup="مجموعة"; ar.constTemp="درجة الحرارة"; ar.constBirth="الولادة"; ar.constGroupEmpty="مفيش ثوابت في المجموعة دي لسه."; ar.constAdd="ضيف ثابت"; ar.constAddGroup="مجموعة جديدة"; ar.constNew="ثابت جديد"; ar.constEdit="تعديل الثابت"; ar.constNewGroup="مجموعة جديدة"; ar.constGroupTitle="اسم المجموعة"; ar.constName="الاسم"; ar.constNamePh="مثال: تسمين أول أسبوع"; ar.constValue="القيمة"; ar.constValuePh="مثال: ٣٤"; ar.constUnit="الوحدة"; ar.constUnitPh="مثال: °C"; ar.constNote="ملاحظة (اختياري)"; ar.constItemHint="مفيش أي أرقام محطوطة من عندي — الأرقام بتيجي من جداولك."; ar.constRename="تعديل اسم المجموعة"; ar.constDel="مسح"; ar.constDelQ="أمسح الثابت ده؟"; ar.constDelGroup="مسح المجموعة"; ar.constDelGroupQ="أمسح المجموعة وكل اللي جواها؟"; ar.constNameNeeded="اكتب الاسم الأول.";
+  en.refsTitle="References"; en.refsHint="Your reference pages. Add and edit your own entries."; en.abxTitle="Antibiotics"; en.abxHint="Families, what they treat, sub-families and well-known drugs. Add them yourself."; en.abxEmpty="No families yet."; en.abxAdd="Add a family"; en.abxNew="New family"; en.abxEdit="Edit family"; en.abxName="Family name"; en.abxInd="Indications"; en.abxSubs="Sub-families (one per line)"; en.abxFromDrugs="Pick from your Drugs"; en.abxMore="Other well-known drugs (one per line)"; en.abxLinePh="One per line"; en.abxNoDrugs="No drugs in the app yet."; en.disTitle="Diseases"; en.disHint="Your categories (bacterial, viral...), the diseases under each, and your cases."; en.disAddCat="Add a category"; en.disAdd="Add a disease"; en.disCatEmpty="No diseases yet."; en.disCases="Cases"; en.disCasesEmpty="No cases yet."; en.disAddCase="Add a case"; en.disCaseEdit="Edit case"; en.disCaseText="Case notes"; en.disDate="Date"; en.disLink="Disease (optional)"; en.disNone="None"; en.disPhoto="Photo (optional)";
+  ar.refsTitle="مراجع"; ar.refsHint="صفحات مرجعية ليك. تقدر تضيف وتعدّل فيها."; ar.abxTitle="Antibiotic"; ar.abxHint="العائلات، بتعالج إيه، العائلات الفرعية والأدوية المعروفة. ضيفها بنفسك."; ar.abxEmpty="مفيش عائلات لسه."; ar.abxAdd="إضافة عائلة"; ar.abxNew="عائلة جديدة"; ar.abxEdit="تعديل العائلة"; ar.abxName="اسم العائلة"; ar.abxInd="الاستخدامات"; ar.abxSubs="العائلات الفرعية (واحدة في كل سطر)"; ar.abxFromDrugs="اختار من الأدوية اللي في التطبيق"; ar.abxMore="أدوية معروفة تانية (واحد في كل سطر)"; ar.abxLinePh="واحد في كل سطر"; ar.abxNoDrugs="مفيش أدوية في التطبيق لسه."; ar.disTitle="الأمراض"; ar.disHint="تصنيفاتك (بكتيرية، فيروسية...)، الأمراض تحت كل تصنيف، وحالاتك."; ar.disAddCat="إضافة تصنيف"; ar.disAdd="إضافة مرض"; ar.disCatEmpty="مفيش أمراض لسه."; ar.disCases="الحالات"; ar.disCasesEmpty="مفيش حالات لسه."; ar.disAddCase="إضافة حالة"; ar.disCaseEdit="تعديل الحالة"; ar.disCaseText="تفاصيل الحالة"; ar.disDate="التاريخ"; ar.disLink="المرض (اختياري)"; ar.disNone="بدون"; ar.disPhoto="صورة (اختياري)";
+  en.abxNotes="Notes (mechanism, kinetics, warnings)"; ar.abxNotes="ملاحظات (آلية العمل، الحركية، تحذيرات)";
+  en.disPets="Pets"; ar.disPets="الحيوانات الأليفة"; en.disLarge="Large animals"; ar.disLarge="الحيوانات الكبيرة";
+  en.disHorses="Horses"; ar.disHorses="الخيول"; en.disSheepGoat="Sheep & goats"; ar.disSheepGoat="الأغنام والماعز"; en.disCattle="Cattle"; ar.disCattle="الأبقار";
+  en.disRef_git="Gastrointestinal (GIT)"; ar.disRef_git="الجهاز الهضمي";
+  en.disRef_parasite="Parasitic"; ar.disRef_parasite="طفيليات";
+  en.disRef_bacteria="Bacterial"; ar.disRef_bacteria="بكتيرية";
+  en.disRef_resp="Respiratory"; ar.disRef_resp="الجهاز التنفسي";
+  en.disRef_repro="Reproductive"; ar.disRef_repro="التناسل";
+  en.disRef_eye="Eye"; ar.disRef_eye="العين";
+  en.disRef_other="Other"; ar.disRef_other="أخرى";
+  en.disRef_skin="Dermatology"; ar.disRef_skin="الأمراض الجلدية";
+  en.disRef_dental="Dental"; ar.disRef_dental="الأسنان";
+  en.disRef_virus="Viral"; ar.disRef_virus="فيروسية";
+  en.disRef_met="Metabolic & nutritional"; ar.disRef_met="تمثيل غذائي وتغذية";
+  en.disRef_liver="Liver & flukes"; ar.disRef_liver="الكبد والديدان الكبدية";
+  en.disRef_blood="Blood parasites"; ar.disRef_blood="طفيليات الدم";
+  en.disRef_cardio="Cardiovascular"; ar.disRef_cardio="القلب والأوعية";
+  en.disPoultry="Poultry & Rabbits"; ar.disPoultry="الدواجن والأرانب";
+  en.disQuail="Quail"; ar.disQuail="السمان";
+  en.disRabbits="Rabbits"; ar.disRabbits="الأرانب";
+  en.disBuffalo="Buffalo"; ar.disBuffalo="الجاموس";
+  en.disCamels="Camels"; ar.disCamels="الإبل";
+  en.disPigs="Pigs"; ar.disPigs="الخنازير";
+  en.disSource="PDF source"; ar.disSource="المصدر في الـPDF";
+  en.disUnsorted="Species not specified"; ar.disUnsorted="النوع الحيواني غير محدد";
+  en.disAllSpecies="Works for all species"; ar.disAllSpecies="ينفع للكل";
+  en.disCaseUnsorted="Cases without a category"; ar.disCaseUnsorted="حالات بدون تصنيف";
+  en.disCaseCat="Category"; ar.disCaseCat="التصنيف"; en.disGroup="Animal group"; ar.disGroup="مجموعة الحيوان";
+  en.disNewGroup="Add an animal group"; ar.disNewGroup="إضافة مجموعة حيوانات"; en.disEditGroup="Rename animal group"; ar.disEditGroup="تغيير اسم مجموعة الحيوانات";
+  en.disEdit="Edit disease"; ar.disEdit="تعديل المرض";
+  en.disEditCat="Edit category"; ar.disEditCat="تعديل الفئة"; en.disSpeciesHint="Pick an animal group, then add categories, diseases or cases."; ar.disSpeciesHint="اختار مجموعة الحيوان، وبعدها ضيف الفئات أو الأمراض أو الحالات.";
+  en.tabRefs="Reference"; ar.tabRefs="مراجع";
   en.repOrders="Cleaned {n} deleted items from the custom order"; ar.repOrders="اتنضّف {n} عنصر متمسح من الترتيب المخصص";
   en.repCache="Cleared {n} old caches"; ar.repCache="اتنضّف {n} كاش قديم";
   en.repDupAsk="Two records share the same ID ({name})"; ar.repDupAsk="سجلين بنفس الـ ID ({name})";
@@ -7112,7 +7290,7 @@ function trySignIn(user,pw){
 
 /* ============================ tabs / router ============================ */
 function paintTabs(){
-  var tabs=[["res","tabRes",IC.book],["sales","tabSales",IC.tag],["drugs","tabDrugs",IC.pill],["rations","tabRations",IC.wheat],["pm","tabPm",IC.cam],["backup","tabBackup",IC.save]];
+  var tabs=[["sales","tabSales",IC.tag],["drugs","tabDrugs",IC.pill],["rations","tabRations",IC.wheat],["pm","tabPm",IC.cam],["refs","tabRefs",IC.lib],["backup","tabBackup",IC.save]];
   if(!isAdmin()) tabs=[["sales","tabSales",IC.tag]];
   var h="";
   for(var i=0;i<tabs.length;i++){
@@ -7128,6 +7306,15 @@ function paintTabs(){
     cb.className="icon-btn"+(ui.view==="patients"?" on":"");
     cb.innerHTML=IC.users+'<span class="clin">'+esc(String(cn))+'</span>';
     cb.setAttribute("aria-label",t("tabPatients")+" - "+t("hdrClientsSub",{n:cn}));
+  }
+  var rb=document.getElementById("resBtn");
+  if(rb){
+    var rw=document.getElementById("resWrap");
+    if(rw) rw.hidden=!isAdmin();
+    var rn=(state.reservations||[]).length;
+    rb.className="icon-btn"+(ui.view==="res"?" on":"");
+    rb.innerHTML=IC.book+'<span class="clin">'+esc(String(rn))+'</span>';
+    rb.setAttribute("aria-label",t("tabRes")+" - "+rn);
   }
   paintAcctChip();
 }
@@ -7213,6 +7400,7 @@ function renderView(){
     : ui.view==="rations"?shellRations()
     : ui.view==="pm"?shellPm()
     : ui.view==="sales"?shellSales()
+    : ui.view==="refs"?shellRefs()
     : shellBackup();
   var diB=document.getElementById("dataInfo"); if(diB) diB.innerHTML=dataInfoHtml();
   paint();
@@ -9148,6 +9336,10 @@ function setRowTitle(k){
   if(k==="clinic") return t("setClinic");
   if(k==="colours") return t("setColours");
   if(k==="cards") return t("setCards");
+  if(k==="consts") return t("constTitle");
+  if(k==="refs") return t("refsTitle");
+  if(k==="abx") return t("abxTitle");
+  if(k==="dis") return t("disTitle");
   if(k==="staff") return t("setStaff");
   if(k==="appear") return t("setAppear");
   if(k==="ai") return t("setAi");
@@ -9246,6 +9438,10 @@ function setSecHtml(k){
       +(state.settings.logo?'<button class="btn" type="button" id="removeLogo">'+esc(t("removeLogo"))+'</button>':'')
       +'</div></div><input id="fileLogo" type="file" accept="image/*" hidden></div>';
   }
+  if(k==="consts") return constsSectionHtml();
+  if(k==="refs") return refsSectionHtml();
+  if(k==="abx") return abxSectionHtml();
+  if(k==="dis") return disSectionHtml();
   if(k==="colours") return colorSectionHtml();
   if(k==="cards") return cardsSectionHtml();
   if(k==="staff"){
@@ -9270,6 +9466,290 @@ function setSecHtml(k){
   if(k==="backup") return backupSectionHtml();
   return moveSectionHtml();
 }
+/* ===================== CONSTANTS (ثوابت) ===================== */
+function constsGroups(){ if(!Array.isArray(state.consts)) state.consts=[]; return state.consts; }
+function constGroup(id){ var gs=constsGroups(); for(var i=0;i<gs.length;i++){ if(String(gs[i].id)===String(id)) return gs[i]; } return null; }
+function constGroupName(g){
+  var nm=String((g&&g.name)||"").trim(); if(nm) return nm;
+  if(g&&g.key==="temp") return t("constTemp");
+  if(g&&g.key==="birth") return t("constBirth");
+  return t("constGroup");
+}
+function constsSectionHtml(){
+  var gs=constsGroups(), h='<div class="authsub" style="margin:0 2px 12px">'+esc(t("constHint"))+'</div>';
+  if(!gs.length) h+='<p class="muted" style="margin:0 2px 12px">'+esc(t("constEmpty"))+'</p>';
+  for(var i=0;i<gs.length;i++){
+    var g=gs[i], its=Array.isArray(g.items)?g.items:[];
+    h+='<div class="sec-h consthead"><span class="consthname">'+esc(constGroupName(g))+'</span>'
+      +'<button class="chip-btn sqbtn" type="button" data-constgname="'+esc(g.id)+'" aria-label="'+esc(t("constRename"))+'" title="'+esc(t("constRename"))+'">&#9998;</button>'
+      +'<button class="chip-btn sqbtn" type="button" data-constgdel="'+esc(g.id)+'" aria-label="'+esc(t("constDelGroup"))+'" title="'+esc(t("constDelGroup"))+'">&#215;</button>'
+      +'</div>';
+    if(!its.length) h+='<p class="muted constnone">'+esc(t("constGroupEmpty"))+'</p>';
+    else h+='<div class="constlist">'+its.map(function(it){
+      return '<div class="cstrow" role="button" tabindex="0" data-constrow="'+esc(g.id+"|"+it.id)+'">'
+        +'<span class="item-name" dir="auto">'+esc(String(it.name||""))+'</span>'
+        +'<span class="nact"><span class="cstval" dir="auto">'+esc(String(it.value||"")+(it.unit?(" "+it.unit):""))+'</span>'
+        +'<button class="nbtn" type="button" data-constdel="'+esc(g.id+"|"+it.id)+'" aria-label="'+esc(t("constDel"))+'" title="'+esc(t("constDel"))+'">&#215;</button></span></div>';
+    }).join("")+'</div>';
+    h+='<button class="btn block" type="button" data-constadd="'+esc(g.id)+'" style="margin-top:8px">+ '+esc(t("constAdd"))+'</button>';
+  }
+  h+='<button class="btn block" type="button" data-constnewgroup="1" style="margin-top:16px">+ '+esc(t("constAddGroup"))+'</button>';
+  return h;
+}
+function constGroupSheet(gid){
+  var g=gid?constGroup(gid):null;
+  if(gid&&!g) return;
+  ui.nextKind="set";
+  openSheetRaw(g?t("constGroupTitle"):t("constNewGroup"),
+    '<div class="field"><label for="cg_name">'+esc(t("constName"))+'</label>'
+    +'<input id="cg_name" type="text" dir="auto" value="'+esc(g?String(g.name||""):"")+'" placeholder="'+esc(g?constGroupName(g):t("constGroup"))+'"></div>',
+    t("save"), function(){
+      var el=document.getElementById("cg_name"), nm=el?String(el.value||"").trim():"";
+      if(g){ g.name=nm; }
+      else { if(!nm){ toast(t("constNameNeeded")); return; } constsGroups().push({id:uid(),key:"",name:nm,items:[]}); }
+      save(); refsBack(); toast(t("saved"));
+    }, false);
+}
+function constItemSheet(gid,iid){
+  var g=constGroup(gid); if(!g) return;
+  var it=null, arr=Array.isArray(g.items)?g.items:[];
+  for(var i=0;i<arr.length;i++){ if(String(arr[i].id)===String(iid)) it=arr[i]; }
+  ui.nextKind="set";
+  openSheetRaw(it?t("constEdit"):t("constNew"),
+    '<div class="field"><label for="ci_name">'+esc(t("constName"))+'</label>'
+    +'<input id="ci_name" type="text" dir="auto" value="'+esc(it?String(it.name||""):"")+'" placeholder="'+esc(t("constNamePh"))+'"></div>'
+    +'<div class="field"><label for="ci_val">'+esc(t("constValue"))+'</label>'
+    +'<input id="ci_val" type="text" dir="auto" value="'+esc(it?String(it.value||""):"")+'" placeholder="'+esc(t("constValuePh"))+'"></div>'
+    +'<div class="field"><label for="ci_unit">'+esc(t("constUnit"))+'</label>'
+    +'<input id="ci_unit" type="text" dir="auto" value="'+esc(it?String(it.unit||""):"")+'" placeholder="'+esc(t("constUnitPh"))+'"></div>'
+    +'<div class="field"><label for="ci_note">'+esc(t("constNote"))+'</label>'
+    +'<textarea id="ci_note" rows="2" dir="auto">'+esc(it?String(it.note||""):"")+'</textarea></div>'
+    +'<div class="authsub">'+esc(t("constItemHint"))+'</div>',
+    t("save"), function(){
+      var nEl=document.getElementById("ci_name"), vEl=document.getElementById("ci_val"), uEl=document.getElementById("ci_unit"), oEl=document.getElementById("ci_note");
+      var nm=nEl?String(nEl.value||"").trim():"";
+      if(!nm){ toast(t("constNameNeeded")); return; }
+      var rec={name:nm,value:vEl?String(vEl.value||"").trim():"",unit:uEl?String(uEl.value||"").trim():"",note:oEl?String(oEl.value||"").trim():""};
+      if(it){ it.name=rec.name; it.value=rec.value; it.unit=rec.unit; it.note=rec.note; }
+      else { if(!Array.isArray(g.items)) g.items=[]; g.items.push({id:uid(),name:rec.name,value:rec.value,unit:rec.unit,note:rec.note}); }
+      save(); refsBack(); toast(t("saved"));
+    }, false);
+}
+
+/* ===================== REFERENCES (refs) ===================== */
+function shellRefs(){
+  return ratSecHtml("refc",t("constTitle"),constsSectionHtml(),false)
+    +ratSecHtml("refd",t("disTitle"),disSectionHtml(),false)
+    +ratSecHtml("refa",t("abxTitle"),abxSectionHtml(),false);
+}
+function refsBack(){ closeSheet(); if(ui.view==="refs"){ renderView(); } else { openSettings("list"); } }
+function refsSectionHtml(){
+  var h='<div class="authsub" style="margin:0 2px 12px">'+esc(t("refsHint"))+'</div><div class="setgrid">';
+  h+=setRowHtml("consts",true)+setRowHtml("dis",true)+setRowHtml("abx",true);
+  return h+'</div>';
+}
+function abxList(){ if(!Array.isArray(state.abx)) state.abx=[]; return state.abx; }
+function abxById(id){ var a=abxList(); for(var i=0;i<a.length;i++) if(String(a[i].id)===String(id)) return a[i]; return null; }
+function abxSectionHtml(){
+  var a=abxList(), h='<div class="authsub" style="margin:0 2px 12px">'+esc(t("abxHint"))+'</div>';
+  if(!a.length) h+='<p class="muted" style="margin:0 2px 12px">'+esc(t("abxEmpty"))+'</p>';
+  else h+='<div class="constlist">'+a.map(function(f){
+    var n=(f.drugIds||[]).length+String(f.more||"").split("\n").filter(function(x){return x.trim();}).length;
+    return '<div class="cstrow" role="button" tabindex="0" data-abxrow="'+esc(f.id)+'"><span class="item-name" dir="auto">'+esc(f.name)+'</span>'
+      +'<span class="nact"><span class="cstval">'+(n?n:"")+'</span><button class="nbtn" type="button" data-abxdel="'+esc(f.id)+'" aria-label="'+esc(t("constDel"))+'">&#215;</button></span></div>';
+  }).join("")+'</div>';
+  return h+'<button class="btn block" type="button" data-abxadd="1" style="margin-top:12px">+ '+esc(t("abxAdd"))+'</button>';
+}
+function abxSheet(id){
+  var f=id?abxById(id):null; if(id&&!f) return;
+  var sel={}; ((f&&f.drugIds)||[]).forEach(function(x){ sel[x]=1; });
+  var dr=state.drugs.slice().sort(function(a,b){ return String(a.drug||"").localeCompare(String(b.drug||"")); });
+  var ch=dr.length?dr.map(function(d){ return '<label class="abxchk"><input type="checkbox" data-abxdrug="'+esc(d.id)+'"'+(sel[String(d.id)]?" checked":"")+'><span dir="auto">'+esc(String(d.drug||""))+'</span></label>'; }).join(""):'<p class="muted">'+esc(t("abxNoDrugs"))+'</p>';
+  ui.nextKind="set";
+  openSheetRaw(f?t("abxEdit"):t("abxNew"),
+    '<div class="field"><label for="ab_name">'+esc(t("abxName"))+'</label><input id="ab_name" type="text" dir="auto" value="'+esc(f?f.name:"")+'"></div>'
+    +'<div class="field"><label for="ab_ind">'+esc(t("abxInd"))+'</label><textarea id="ab_ind" rows="6" dir="auto">'+esc(f?f.ind:"")+'</textarea></div>'
+    +'<div class="field"><label for="ab_subs">'+esc(t("abxSubs"))+'</label><textarea id="ab_subs" rows="3" dir="auto" placeholder="'+esc(t("abxLinePh"))+'">'+esc(f?(f.subs||[]).join("\n"):"")+'</textarea></div>'
+    +'<div class="field"><button class="fsech abxpick" id="abxPick" type="button" aria-controls="abxSlide" aria-expanded="false"><span dir="auto">'+esc(t("abxFromDrugs"))+'</span><span class="abxcnt" id="abxCnt"></span><span class="fsechv">\u25BE</span></button><div class="abxslide" id="abxSlide" inert aria-hidden="true"><div><div class="abxlist" id="abxList">'+ch+'</div></div></div></div>'
+    +'<div class="field"><label for="ab_notes">'+esc(t("abxNotes"))+'</label><textarea id="ab_notes" rows="12" dir="auto">'+esc(f?(f.notes||""):"")+'</textarea></div>'
+    +'<div class="field"><label for="ab_more">'+esc(t("abxMore"))+'</label><textarea id="ab_more" rows="3" dir="auto" placeholder="'+esc(t("abxLinePh"))+'">'+esc(f?f.more:"")+'</textarea></div>',
+    t("save"), function(){
+      var nm=String((document.getElementById("ab_name")||{}).value||"").trim();
+      if(!nm){ toast(t("constNameNeeded")); return; }
+      var ids=[].slice.call(document.querySelectorAll("[data-abxdrug]")).filter(function(x){ return x.checked; }).map(function(x){ return String(x.getAttribute("data-abxdrug")); });
+      var rec={name:nm,ind:String((document.getElementById("ab_ind")||{}).value||"").trim(),
+        subs:String((document.getElementById("ab_subs")||{}).value||"").split("\n").map(function(x){return x.trim();}).filter(Boolean),
+        drugIds:ids,more:String((document.getElementById("ab_more")||{}).value||"").trim(),notes:String((document.getElementById("ab_notes")||{}).value||"").trim()};
+      if(f){ f.name=rec.name; f.ind=rec.ind; f.subs=rec.subs; f.drugIds=rec.drugIds; f.more=rec.more; f.notes=rec.notes; }
+      else { rec.id=uid(); abxList().push(rec); }
+      save(); refsBack(); toast(t("saved"));
+    }, false);
+  (function(){
+    var pb=document.getElementById("abxPick"), lb=document.getElementById("abxSlide"), cn=document.getElementById("abxCnt");
+    function cnt(){ var n=lb?lb.querySelectorAll("[data-abxdrug]:checked").length:0; if(cn) cn.textContent=String(n); }
+    cnt();
+    if(pb&&lb){
+      pb.addEventListener("click",function(){ var o=pb.getAttribute("aria-expanded")!=="true"; pb.setAttribute("aria-expanded",String(o)); lb.setAttribute("aria-hidden",String(!o)); lb.toggleAttribute("inert",!o); pb.classList.toggle("open",o); lb.classList.toggle("open",o); });
+      lb.addEventListener("change",cnt);
+    }
+  })();
+}
+function disData(){ if(!state.dis||typeof state.dis!=="object") state.dis={groups:[],cats:[],cases:[]}; if(!Array.isArray(state.dis.groups)) state.dis.groups=[]; if(!Array.isArray(state.dis.cats)) state.dis.cats=[]; if(!Array.isArray(state.dis.cases)) state.dis.cases=[]; return state.dis; }
+function disFind(id){ var c=disData().cats; for(var i=0;i<c.length;i++){ for(var j=0;j<c[i].items.length;j++){ if(String(c[i].items[j].id)===String(id)) return c[i].items[j]; } } return null; }
+function disGroupLabel(g){ return g.name||t(g.key); }
+function disCatLabel(c){ return c.key?t(c.key):c.name; }
+function disGroupsOf(family){ return disData().groups.filter(function(g){return (g.family||"large")===family;}); }
+function disGroupOpts(v,allowEmpty){
+  function opt(id,n){ return '<option value="'+esc(id)+'"'+(v===id?' selected':'')+'>'+esc(n)+'</option>'; }
+  var h=allowEmpty?opt("",t("disUnsorted")):"";
+  function sub(family,key){ var gs=disGroupsOf(family); return gs.length?'<optgroup label="'+esc(t(key))+'">'+gs.map(function(g){return opt(g.id,disGroupLabel(g));}).join("")+'</optgroup>':""; }
+  return h+opt("pets",t("disPets"))+sub("large","disLarge")+sub("poultry","disPoultry");
+}
+function disSectionHtml(){
+  var d=disData();
+  function familyHtml(family){return '<div class="disnav">'+disGroupsOf(family).map(function(g){
+    var edit='<button class="btn block" type="button" data-disgrename="'+esc(g.id)+'" style="margin-top:14px">'+esc(t("disEditGroup"))+'</button>';
+    return ratSecHtml("dg-"+g.id,disGroupLabel(g),disGroupHtml(g.id)+edit,false);
+  }).join("")+'</div><button class="btn block" type="button" data-disgnew="'+family+'" style="margin-top:12px">+ '+esc(t("disNewGroup"))+'</button>'; }
+  var legacy=d.cats.some(function(c){return !c.group;})||d.cases.some(function(k){return !k.group;});
+  return '<div class="authsub" style="margin:0 2px 12px">'+esc(t("disSpeciesHint"))+'</div><div class="disnav">'
+    +ratSecHtml("dg-pets",t("disPets"),disGroupHtml("pets"),false)
+    +ratSecHtml("dg-large",t("disLarge"),familyHtml("large"),false)
+    +ratSecHtml("dg-poultry",t("disPoultry"),familyHtml("poultry"),false)
+    +(legacy?ratSecHtml("dg-legacy",t("disUnsorted"),disGroupHtml(""),false):"")+'</div>';
+}
+function disGroupHtml(group){
+  var d=disData();
+  var h=d.cats.filter(function(c){return c.group===group;}).map(function(c){
+    var inner='<div class="sec-h consthead"><span class="consthname">'+esc(t("disTitle"))+'</span>' 
+      +'<button class="chip-btn sqbtn" type="button" data-discedit="'+esc(c.id)+'" aria-label="'+esc(t("constRename"))+'">&#9998;</button>'
+      +'<button class="chip-btn sqbtn" type="button" data-disgdel="'+esc(c.id)+'" aria-label="'+esc(t("constDelGroup"))+'">&#215;</button></div>';
+    if(!c.items.length) inner+='<p class="muted constnone">'+esc(t("disCatEmpty"))+'</p>';
+    else inner+='<div class="constlist">'+c.items.map(function(x){
+      var n=d.cases.filter(function(k){ return String(k.dis)===String(x.id); }).length;
+      return '<div class="cstrow" role="button" tabindex="0" data-disedit="'+esc(c.id+"|"+x.id)+'"><span class="item-name" dir="auto">'+esc(x.name)+'</span>'
+        +'<span class="nact"><span class="cstval">'+(n?n:"")+'</span><button class="nbtn" type="button" data-disdel="'+esc(c.id+"|"+x.id)+'" aria-label="'+esc(t("constDel"))+'">&#215;</button></span></div>';
+    }).join("")+'</div>';
+    inner+='<button class="btn block" type="button" data-disadd="'+esc(c.id)+'" style="margin-top:8px">+ '+esc(t("disAdd"))+'</button>';
+    inner+=disCasesHtml(group,c.id);
+    return ratSecHtml("dcat-"+c.id,disCatLabel(c),inner,false);
+  }).join("");
+  return '<div class="disnav">'+h+'</div><button class="btn block" type="button" data-disnewcat="'+esc(group)+'" style="margin-top:16px">+ '+esc(t("disAddCat"))+'</button>'+disCasesHtml(group,"");
+}
+function disCasesHtml(group,cat){
+  var h='<div class="sec-h" style="margin:20px 2px 8px">'+esc(t(cat?"disCases":"disCaseUnsorted"))+'</div>';
+  var cs=disData().cases.filter(function(k){return k.group===group&&(k.cat||"")===cat;}).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+  if(!cs.length) h+='<p class="muted constnone">'+esc(t("disCasesEmpty"))+'</p>';
+  else h+='<div class="constlist">'+cs.map(function(k){
+    var dn=disFind(k.dis);
+    return '<div class="cstrow discase" role="button" tabindex="0" data-discase="'+esc(k.id)+'">'
+      +(k.photo?'<img class="disth" alt="" src="'+esc(k.photo)+'">':'')
+      +'<span class="item-name" dir="auto">'+esc((dn?dn.name+" - ":"")+k.text)+'</span>'
+      +'<span class="nact"><span class="cstval">'+esc(k.date)+'</span><button class="nbtn" type="button" data-discdel="'+esc(k.id)+'" aria-label="'+esc(t("constDel"))+'">&#215;</button></span></div>';
+  }).join("")+'</div>';
+  return h+'<button class="btn block" type="button" data-discnew="'+esc(group)+'" data-disccat="'+esc(cat)+'" style="margin-top:8px">+ '+esc(t("disAddCase"))+'</button>';
+}
+function disNameSheet(title,val,cb,source){
+  ui.nextKind="set";
+  openSheetRaw(title,'<div class="field"><label for="dn_name">'+esc(t("constName"))+'</label><input id="dn_name" type="text" dir="auto" value="'+esc(val||"")+'"></div>'
+    +(source?'<div class="field"><label>'+esc(t("disSource"))+'</label><div class="muted" dir="ltr">'+esc(source)+'</div></div>':""),t("save"),function(){
+    var nm=String((document.getElementById("dn_name")||{}).value||"").trim();
+    if(!nm){ toast(t("constNameNeeded")); return; }
+    cb(nm); save(); refsBack(); toast(t("saved"));
+  },false);
+}
+function disCatSheet(c,group){
+  var d=disData(), edit=!!c;
+  c=c||{id:uid(),name:"",group:group,items:[]};
+  ui.nextKind="set";
+  openSheetRaw(edit?t("disEditCat"):t("disAddCat"),
+    '<div class="field"><label for="dn_name">'+esc(t("constName"))+'</label><input id="dn_name" type="text" dir="auto" value="'+esc(disCatLabel(c))+'"></div>'
+    +'<div class="field"><label for="dc_group">'+esc(t("disGroup"))+'</label><select id="dc_group">'+disGroupOpts(c.group,!c.group)+'</select></div>',t("save"),function(){
+      var nm=document.getElementById("dn_name").value.trim(); if(!nm){toast(t("constNameNeeded")); return;}
+      var dst=document.getElementById("dc_group").value;
+      if(c.group!==dst){
+        var ids=c.items.map(function(x){return String(x.id);});
+        d.cases.forEach(function(k){if(k.cat===c.id||(k.dis&&ids.indexOf(String(k.dis))>=0)){k.cat=c.id; k.group=dst;}});
+      }
+      if(nm!==disCatLabel(c)) c.key="";
+      if(!c.key) c.name=nm;
+      c.group=dst; if(!edit) d.cats.push(c);
+      save(); refsBack(); toast(t("saved"));
+    },false);
+}
+var disPhotoTmp="";
+function disCaseSheet(id,group,cat){
+  var d=disData(), k=null; for(var i=0;i<d.cases.length;i++) if(String(d.cases[i].id)===String(id)) k=d.cases[i];
+  if(id&&!k) return;
+  disPhotoTmp=k?k.photo:"";
+  group=k?(k.group||""):(group||"");
+  cat=k?(k.cat||""):(cat||"");
+  function catsFor(g,selected){
+    return '<option value="">'+esc(t("disNone"))+'</option>'+d.cats.filter(function(c){return c.group===g;}).map(function(c){return '<option value="'+esc(c.id)+'"'+(c.id===selected?' selected':'')+'>'+esc(disCatLabel(c))+'</option>';}).join("");
+  }
+  function opts(g,category,selected){
+    var h='<option value="">'+esc(t("disNone"))+'</option>';
+    d.cats.filter(function(c){return c.group===g&&(!category||c.id===category)&&c.items.length;}).forEach(function(c){ h+='<optgroup label="'+esc(disCatLabel(c))+'">'+c.items.map(function(x){ return '<option value="'+esc(x.id)+'"'+(String(x.id)===selected?" selected":"")+'>'+esc(x.name)+'</option>'; }).join("")+'</optgroup>'; });
+    return h;
+  }
+  var today=new Date(), ds=today.getFullYear()+"-"+("0"+(today.getMonth()+1)).slice(-2)+"-"+("0"+today.getDate()).slice(-2);
+  ui.nextKind="set";
+  openSheetRaw(k?t("disCaseEdit"):t("disAddCase"),
+    '<div class="field"><label for="dc_text">'+esc(t("disCaseText"))+'</label><textarea id="dc_text" rows="4" dir="auto">'+esc(k?k.text:"")+'</textarea></div>'
+    +'<div class="field"><label for="dc_date">'+esc(t("disDate"))+'</label><input id="dc_date" type="date" value="'+esc(k?k.date:ds)+'"></div>'
+    +'<div class="field"><label for="dc_group">'+esc(t("disGroup"))+'</label><select id="dc_group">'+disGroupOpts(group,!group)+'</select></div>'
+    +'<div class="field"><label for="dc_cat">'+esc(t("disCaseCat"))+'</label><select id="dc_cat">'+catsFor(group,cat)+'</select></div>'
+    +'<div class="field"><label for="dc_dis">'+esc(t("disLink"))+'</label><select id="dc_dis">'+opts(group,cat,k?String(k.dis):"")+'</select></div>'
+    +(k&&k.source?'<div class="field"><label>'+esc(t("disSource"))+'</label><div class="muted" dir="ltr">'+esc(k.source)+'</div></div>':"")
+    +'<div class="field"><label>'+esc(t("disPhoto"))+'</label><input id="dc_file" type="file" accept="image/*"><div id="dc_prev">'+(disPhotoTmp?'<img class="disprev" alt="" src="'+esc(disPhotoTmp)+'">':'')+'</div></div>',
+    t("save"),function(){
+      var tx=String((document.getElementById("dc_text")||{}).value||"").trim();
+      if(!tx){ toast(t("constNameNeeded")); return; }
+      var rec={text:tx,group:document.getElementById("dc_group").value,date:String((document.getElementById("dc_date")||{}).value||""),dis:String((document.getElementById("dc_dis")||{}).value||""),photo:disPhotoTmp,cat:document.getElementById("dc_cat").value};
+      if(rec.dis){var linked=d.cats.find(function(c){return c.group===rec.group&&c.items.some(function(x){return x.id===rec.dis;});}); if(linked) rec.cat=linked.id;}
+      if(k){ k.text=rec.text; k.group=rec.group; k.date=rec.date; k.dis=rec.dis; k.photo=rec.photo; k.cat=rec.cat; } else { rec.id=uid(); d.cases.push(rec); }
+      save(); refsBack(); toast(t("saved"));
+    },false);
+  var gp=document.getElementById("dc_group"), ct=document.getElementById("dc_cat"), ln=document.getElementById("dc_dis");
+  gp.addEventListener("change",function(){ct.innerHTML=catsFor(gp.value,""); ln.innerHTML=opts(gp.value,"","");});
+  ct.addEventListener("change",function(){ln.innerHTML=opts(gp.value,ct.value,ln.value);});
+  ln.addEventListener("change",function(){
+    if(!ln.value||ct.value) return;
+    var link=d.cats.find(function(c){return c.group===gp.value&&c.items.some(function(x){return x.id===ln.value;});});
+    if(link){var selected=ln.value; ct.value=link.id; ln.innerHTML=opts(gp.value,ct.value,selected);}
+  });
+  var fe=document.getElementById("dc_file");
+  if(fe) fe.addEventListener("change",function(){
+    var f=fe.files&&fe.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){ var im=new Image(); im.onload=function(){
+      var m=Math.min(1,900/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*m); cv.height=Math.round(im.height*m);
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); disPhotoTmp=cv.toDataURL("image/jpeg",0.7);
+      var pv=document.getElementById("dc_prev"); if(pv) pv.innerHTML='<img class="disprev" alt="" src="'+disPhotoTmp+'">';
+    }; im.src=String(rd.result); };
+    rd.readAsDataURL(f);
+  });
+}
+function refsClick(closest){
+  var c;
+  if((c=closest("[data-abxdel]"))!==null&&c){ var ai=String(c.getAttribute("data-abxdel")); if(confirm(t("constDelQ"))){ state.abx=abxList().filter(function(x){ return String(x.id)!==ai; }); save(); refsBack(); } return true; }
+  if((c=closest("[data-abxadd]"))!==null&&c){ abxSheet(""); return true; }
+  if((c=closest("[data-abxrow]"))!==null&&c){ abxSheet(String(c.getAttribute("data-abxrow"))); return true; }
+  if((c=closest("[data-disgnew]"))!==null&&c){ var fam=c.getAttribute("data-disgnew")==="poultry"?"poultry":"large"; disNameSheet(t("disNewGroup"),"",function(nm){disData().groups.push({id:uid(),name:nm,key:"",family:fam});}); return true; }
+  if((c=closest("[data-disgrename]"))!==null&&c){ var gr=disData().groups.filter(function(g){return g.id===c.getAttribute("data-disgrename");})[0]; if(gr) disNameSheet(t("disEditGroup"),disGroupLabel(gr),function(nm){gr.name=nm;}); return true; }
+  if((c=closest("[data-disdel]"))!==null&&c){ var p=String(c.getAttribute("data-disdel")).split("|"); if(confirm(t("constDelQ"))){ disData().cats.forEach(function(g){ if(String(g.id)===p[0]) g.items=g.items.filter(function(x){ return String(x.id)!==p[1]; }); }); disData().cases.forEach(function(k){if(k.dis===p[1]) k.dis="";}); save(); refsBack(); } return true; }
+  if((c=closest("[data-disgdel]"))!==null&&c){ var gi=String(c.getAttribute("data-disgdel")); if(confirm(t("constDelGroupQ"))){ var d0=disData(), deleted=d0.cats.find(function(g){return g.id===gi;}); d0.cats=d0.cats.filter(function(g){return g.id!==gi;}); d0.cases.forEach(function(k){if(k.cat===gi) k.cat=""; if(deleted&&deleted.items.some(function(x){return x.id===k.dis;})) k.dis="";}); save(); refsBack(); } return true; }
+  if((c=closest("[data-discdel]"))!==null&&c){ var ci=String(c.getAttribute("data-discdel")); if(confirm(t("constDelQ"))){ disData().cases=disData().cases.filter(function(x){ return String(x.id)!==ci; }); save(); refsBack(); } return true; }
+  if((c=closest("[data-discedit]"))!==null&&c){ var ce=String(c.getAttribute("data-discedit")); var g1=null; disData().cats.forEach(function(g){ if(String(g.id)===ce) g1=g; }); if(g1) disCatSheet(g1,g1.group); return true; }
+  if((c=closest("[data-disnewcat]"))!==null&&c){ disCatSheet(null,c.getAttribute("data-disnewcat")); return true; }
+  if((c=closest("[data-disadd]"))!==null&&c){ var ga=String(c.getAttribute("data-disadd")); var g2=null; disData().cats.forEach(function(g){ if(String(g.id)===ga) g2=g; }); if(g2) disNameSheet(t("disAdd"),"",function(nm){ g2.items.push({id:uid(),name:nm}); }); return true; }
+  if((c=closest("[data-disedit]"))!==null&&c){ var pp=String(c.getAttribute("data-disedit")).split("|"); var it=disFind(pp[1]); if(it) disNameSheet(t("disEdit"),it.name,function(nm){ it.name=nm; },it.source); return true; }
+  if((c=closest("[data-discnew]"))!==null&&c){ disCaseSheet("",c.getAttribute("data-discnew"),c.getAttribute("data-disccat")); return true; }
+  if((c=closest("[data-discase]"))!==null&&c){ disCaseSheet(String(c.getAttribute("data-discase"))); return true; }
+  return false;
+}
+/* ===================== REFERENCES END ===================== */
+/* ===================== CONSTANTS END ===================== */
 function setSecSaveable(k){ return k==="clinic"||k==="account"||k==="backup"; }
 function openSetSec(k){
   ui.setSec=String(k||"clinic");
@@ -9359,7 +9839,7 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
-var APP_BUILD="2026-12-11 17:15 \u00b7 v6r190";
+var APP_BUILD="2026-12-11 22:15 \u00b7 v6r205";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
@@ -10882,8 +11362,9 @@ function wire(){
     if((c=closest("#repFixAll"))!==null&&c){ repFixAll(); return; }
     if((c=closest("[data-rsec]"))!==null&&c){ var fw0=c.parentNode; if(fw0&&fw0.classList){
       var box0=fw0.parentNode, was0=fw0.classList.contains("closed"), sid0=String(c.getAttribute("data-rsec")||"");
-      if(box0&&box0.querySelectorAll){ var sib0=box0.querySelectorAll(".ratsec"); for(var sj=0;sj<sib0.length;sj++){ if(sib0[sj]!==fw0){ sib0[sj].classList.add("closed"); var hb0=sib0[sj].querySelector("[data-rsec]"); if(hb0){ var kb0=String(hb0.getAttribute("data-rsec")||""); if(kb0) RAT_SECS[kb0]=false; } } } }
+      if(box0&&box0.querySelectorAll){ var sib0=Array.prototype.filter.call(box0.children,function(x){return x.classList.contains("ratsec");}); for(var sj=0;sj<sib0.length;sj++){ if(sib0[sj]!==fw0){ sib0[sj].classList.add("closed"); var hb0=sib0[sj].querySelector("[data-rsec]"); if(hb0){ hb0.setAttribute("aria-expanded","false"); var kb0=String(hb0.getAttribute("data-rsec")||""); if(kb0) RAT_SECS[kb0]=false; } } } }
       if(was0){ fw0.classList.remove("closed"); } else { fw0.classList.add("closed"); }
+      c.setAttribute("aria-expanded",String(was0));
       if(sid0) RAT_SECS[sid0]=!fw0.classList.contains("closed");
     } return; }
     if((c=closest("[data-fsec]"))!==null&&c){
@@ -10935,6 +11416,7 @@ function wire(){
     }
     if((c=closest("[data-go]"))!==null&&c){ openCardPeek("patient",c.getAttribute("data-id")); return; }
     if((c=closest("[data-tab]"))!==null&&c){ resetTab(c.getAttribute("data-tab")); return; }
+    if((c=closest("#resBtn"))!==null&&c){ go("res"); return; }
     if((c=closest("#cliBtn"))!==null&&c){
       if(hdrTipShown){ hdrTipShown=false; return; }
       go("patients"); return;
@@ -11192,6 +11674,14 @@ function wire(){
     }
     if((c=closest("[data-invback]"))!==null&&c){ openSetSec("invoices"); return; }
     if((c=closest("[data-invret]"))!==null&&c){ openReturnSheetById(String(c.getAttribute("data-invret"))); return; }
+    if(refsClick(closest)) return;
+    if((c=closest("[data-constdel]"))!==null&&c){ var cdd=String(c.getAttribute("data-constdel")||"").split("|"), cg=constGroup(cdd[0]); if(cg&&confirm(t("constDelQ"))){ cg.items=(cg.items||[]).filter(function(x){ return String(x.id)!==String(cdd[1]); }); save(); refsBack(); } return; }
+    if((c=closest("[data-constgdel]"))!==null&&c){ var cgd=String(c.getAttribute("data-constgdel")||""); if(confirm(t("constDelGroupQ"))){ state.consts=constsGroups().filter(function(g){ return String(g.id)!==cgd; }); save(); refsBack(); } return; }
+    if((c=closest("[data-constgname]"))!==null&&c){ constGroupSheet(String(c.getAttribute("data-constgname")||"")); return; }
+    if((c=closest("[data-constadd]"))!==null&&c){ constItemSheet(String(c.getAttribute("data-constadd")||""),""); return; }
+    if((c=closest("[data-constrow]"))!==null&&c){ var crr=String(c.getAttribute("data-constrow")||"").split("|"); constItemSheet(crr[0],crr[1]); return; }
+    if((c=closest("[data-constnewgroup]"))!==null&&c){ constGroupSheet(""); return; }
+    if((c=closest("[data-notecols]"))!==null&&c){ state.settings.noteCols=nextNoteCols(); save(); renderView(); return; }
     if((c=closest("[data-colskey]"))!==null&&c){ var ck=String(c.getAttribute("data-colskey")||""), cdv=toNum(c.getAttribute("data-colsdef"))||1; if(ck){ state.settings[ck]=nextColsOf(ck,cdv); save(); renderView(); } return; }
     if((c=closest("[data-ordkey]"))!==null&&c){ openOrderForKey(String(c.getAttribute("data-ordkey")||"")); return; }
     if((c=closest("[data-omv]"))!==null&&c){ moveOrd(String(c.getAttribute("data-okey")||""),String(c.getAttribute("data-oid")||""),String(c.getAttribute("data-omv")||"")); return; }
@@ -11719,6 +12209,10 @@ function nextDrugCols(){ var v=drugCols(); return v===1?2:(v===2?"auto":1); }
 function colsOf(key,def){ var v=(state&&state.settings)?state.settings[key]:null; if(v===null||v===undefined||v==="") return def; if(String(v)==="auto") return "auto"; return toNum(v)===1?1:2; }
 function nextColsOf(key,def){ var v=colsOf(key,def); return v===1?2:(v===2?"auto":1); }
 function colsBtnHtml(id,key,def){ var v=colsOf(key,def); return '<button class="chip-btn sqbtn" type="button" id="'+id+'" data-colskey="'+key+'" data-colsdef="'+def+'" data-cols="'+v+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(v===1?"onePerRow":(v==="auto"?"autoLayout":"twoPerRow")))+'">'+(v===1?IC.cols1:(v==="auto"?IC.colsAuto:IC.cols2))+'</button>'; }
+function noteCols(){ var v=(state&&state.settings&&state.settings.noteCols!==undefined&&state.settings.noteCols!==null)?String(state.settings.noteCols):"alt"; return (v==="1"||v==="2"||v==="3"||v==="alt")?v:"alt"; }
+function nextNoteCols(){ var v=noteCols(); if(v==="alt") return "2"; if(v==="2") return "3"; if(v==="3") return "1"; return "alt"; }
+function noteColsCls(){ var v=noteCols(); return v==="alt"?"gridalt":"grid"+v; }
+function noteColsBtnHtml(){ var v=noteCols(), ic=(v==="alt"?IC.colsAlt:(v==="3"?IC.cols3:(v==="1"?IC.cols1:IC.cols2))); return '<button class="chip-btn sqbtn" type="button" id="colsBtnNote" data-notecols="1" data-cols="'+v+'" aria-label="'+esc(t("clientsLayout"))+'" title="'+esc(t(colsModeKey(v)))+'">'+ic+'</button>'; }
 function colsCls(key,def){ var v=colsOf(key,def); return v===1?"grid1":(v==="auto"?"grid2 auto2":"grid2"); }
 function ordBtnHtml(id,key){ return '<button class="chip-btn sqbtn" type="button" id="'+id+'" data-ordkey="'+key+'" aria-label="'+esc(t("ordTitle"))+'" title="'+esc(t("ordTitle"))+'">&#8645;</button>'; }
 function ordArr(key){ if(!state.orders||typeof state.orders!=="object") state.orders={}; if(!Array.isArray(state.orders[key])) state.orders[key]=[]; return state.orders[key]; }
@@ -13796,7 +14290,7 @@ var RAT_SECS={};
 function ratSecHtml(id,title,inner,openDefault){
   var open=RAT_SECS.hasOwnProperty(id)?!!RAT_SECS[id]:!!openDefault;
   return '<div class="fsec ratsec'+(open?"":" closed")+'">'
-    +'<button class="fsech" type="button" data-rsec="'+esc(id)+'"><span dir="auto">'+esc(title)+'</span><span class="fsechv">\u25BE</span></button>'
+    +'<button class="fsech" type="button" data-rsec="'+esc(id)+'" aria-expanded="'+String(open)+'"><span dir="auto">'+esc(title)+'</span><span class="fsechv">\u25BE</span></button>'
     +'<div class="rsecb">'+inner+'</div></div>';
 }
 function shellRations(){
@@ -14945,7 +15439,7 @@ function notesRows(){
 function notesHtml(){
   var rows=notesRows();
   if(!rows.length) return '<p class="muted" style="margin:0">'+esc(t("notesEmpty"))+'</p>';
-  return '<div class="noteslist '+colsCls("noteCols",1)+'">'+rows.map(function(r){
+  return '<div class="noteslist '+noteColsCls()+'">'+rows.map(function(r){
     var kk=r.kind+':'+r.id;
     return '<div class="noterow'+(r.done?" done":"")+'" role="button" tabindex="0" data-noteopen="'+esc(kk)+'">'
       +'<div class="item-top"><span class="item-name" dir="auto">'+esc(r.name)+'</span>'
@@ -14970,7 +15464,7 @@ function notesCardHtml(){ var rows=notesRows(), n=rows.length, un=rows.filter(fu
     +'<div class="nstat"><b>'+n+'</b><span>'+esc(t("noteStatAll"))+'</span></div>'
     +'<div class="nstat"><b>'+un+'</b><span>'+esc(t("noteStatUnread"))+'</span></div>'
     +'<div class="nstat"><b>'+(n-un)+'</b><span>'+esc(t("noteStatRead"))+'</span></div>'
-    +'</div>'+'<div class="catbar" style="margin:8px 0 6px">'+colsBtnHtml("colsBtnNote","noteCols",1)+'</div>'+notesHtml(); }
+    +'</div>'+'<div class="catbar" style="margin:8px 0 6px">'+noteColsBtnHtml()+'</div>'+notesHtml(); }
 function openNotes(){ openSheetRaw(t("notesTitle"),notesHtml(),t("close"),function(){ closeSheet(); },false); }
 function autoNotes(){ try{ if(!isLocked()&&notesRows().length) openNotes(); }catch(e){} }
 /* ==================== NOTES - END ==================== */
