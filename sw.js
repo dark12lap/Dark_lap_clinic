@@ -1,11 +1,11 @@
 /* Clinic app - offline shell */
-var CACHE = 'clinic-v355';
-var ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+var CACHE = 'clinic-v381';
+var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png.jpg', './icon-512.png.jpg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(ASSETS).catch(function () {});
+      return Promise.all(ASSETS.map(function (u) { return c.add(u).catch(function () {}); }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
