@@ -664,6 +664,14 @@ html[data-theme="dark"] .pkfilev .pkfile{color:#63d47f}
 .cmenu{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.16)}
 .cmenubox{position:fixed;min-width:186px;padding:4px 6px;border-radius:16px;background:rgba(24,26,30,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:0;z-index:9999;animation:cMenuIn .16s cubic-bezier(.2,.9,.25,1)}
 @keyframes cMenuIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.phmenu{position:fixed;inset:0;z-index:9998;background:rgba(6,10,14,.40);display:flex;align-items:flex-end;animation:phFade .14s ease}
+.phpanel{width:100%;background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:6px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -12px 34px rgba(6,14,20,.30);animation:phUp .2s cubic-bezier(.2,.9,.25,1)}
+.phrow{display:flex;align-items:center;width:100%;min-height:56px;padding:0 22px;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phrow+.phrow{box-shadow:inset 0 1px 0 var(--line)}
+.phrow:active{background:rgba(127,127,127,.14)}
+.phgrab{width:38px;height:4px;border-radius:3px;background:var(--line);margin:6px auto 4px}
+@keyframes phUp{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
+@keyframes phFade{from{opacity:0}to{opacity:1}}
 .cmenub{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:#fff;padding:11px 14px;border-radius:11px;font-size:14px;font-weight:700;text-align:start;white-space:nowrap;font-family:inherit}
 .cmenub:active{background:rgba(255,255,255,.16)}
 .cmenub+.cmenub{border-top:1px solid rgba(255,255,255,.13);border-radius:0}
@@ -1283,6 +1291,12 @@ html[data-theme="dark"] .crow.danger{color:#ff8a80}
 .iin{unicode-bidi:plaintext}
 #sheet.dfrm .sheet-panel{padding-top:0}
 #sheet.dfrm .sheet-head{position:sticky;top:0;z-index:5;background:var(--surface);border-radius:22px 22px 0 0;padding-top:24px;box-shadow:0 1px 0 var(--line)}
+.usnum{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;min-width:56px;text-align:center;display:inline-block;flex:0 0 56px}
+.qtyline{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;grid-column:1/-1}
+.qtyline>label{flex:0 0 auto;margin:0;white-space:nowrap;font-size:10px;font-weight:700}
+.qtyline .segmini{flex:1 1 auto;display:flex;gap:5px;margin:0;min-width:0}
+.qtyline .segmini .mbtn{flex:1 1 0;min-width:0;height:34px;min-height:34px;padding:0 3px;font-size:9.5px;letter-spacing:0;white-space:nowrap;overflow:visible}
+.qtyline #d_qty{flex:0 0 56px;width:56px;min-width:56px;text-align:center;padding:0 4px;min-height:34px;height:34px}
 .ccchips{display:flex;flex-wrap:wrap;gap:8px}
 .ccchip{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;font-weight:700}
 .ccchip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -2687,7 +2701,7 @@ var I18N={
     ordTitle:"Order", ordHint:"Move an item up or down. Each screen keeps its own order.", orderTitle:"Species order", orderHint:"Move a species up or down. This order is used everywhere in the app.",
     catName:"Category name", newCat:"New category", editCat:"Edit category", addCategory:"+ Add category",
     confirmDeleteCat:"Delete this category? The drugs in it stay, they move to No type.",
-    dPhoto:"Photo", noPhoto:"No photo", dDose:"Dose", dDoseHint:"e.g. 2 ml, twice a day", doseAdd:"Add a dose", doseAmount:"Amount", doseAmountUnit:"Amount unit", doseUml:"ml", doseUcc:"cc", doseUins:"mark", doseInsEq:"1 mark =", doseInsTip:"Mark conversion", dosePer:"per", doseWeight:"Weight", doseWeightUnit:"Weight unit", doseUkg:"kg", doseUg:"gram", dUsage:"Usage", drugFormType:"Type", formAny:"Not set", formLiquid:"Liquid", formSolid:"Tablets", formPowder:"Powder", powderAsk:"Pure or mixed?", powderPure:"Pure", powderMixed:"Mixed", contentLabel:"What it contains", contentAdd:"Add another", contentPh:"Content", takenAsk:"Is the jar or bottle full?", takenFull:"Full", takenFrom:"Taken from it", takenLeft:"How much is left (cc)", takenHint:"Type what is actually left.", restockAdd:"Add this pack to the stock", restockNow:"On hand now", restockHint:"Adding the same drug again tops up what is already there instead of replacing it.", restockDone:"Stock topped up", cropTitle:"Adjust photo", cropHint:"Drag to move it. Pinch or use the slider to zoom.", cropUse:"Use photo", cropZoom:"Zoom", contAsk:"Container", ingLabel:"Ingredients", ingPh:"Ingredient", tabMats:"Resources", factorLbl:"Factor", photoHint:"Best photo: 800 × 800 square on a white background.", xfTitle:"More fields", noteOn:"Show in notes", noteDone:"Mark as done", newCategory:"New category", resType:"Type", resTypeNewPh:"New type, e.g. Bucket", resQtyPack:"By pack", resQtyBag:"By bag", resQtyOwn:"Type the number myself", resQtyHintPack:"Counted in packs.", resQtyHintBag:"Counted in bags.", statusAutoHint:"Follows the stock: none left is Shortage, one or less is Low stock.", qtyWholePack:"Whole pack", qtyTypeOwn:"Type the number myself", qtyPackHint:"Filled from the pack size.", qtyPackNoSize:"Set tablets per strip and strips per box first.", catsHead:"Categories", itemStraight:"An item straight away", noteStatAll:"Total", noteStatUnread:"Unread", noteStatRead:"Read", noteClear:"Remove from the list", notesTitle:"Notes", notesEmpty:"Nothing to buy right now.", noteDur:"How long", ndForever:"Forever", ndDay:"A day", ndWeek:"A week", ndMonth:"A month", ndDate:"Pick a date", xfEdit:"Edit", xfDone:"Done", xfAdd:"Add field", xfName:"Field name", xfText:"Text", xfNum:"Number", xfLong:"Long text", xfEmpty:"No extra fields yet.", reviewLbl:"Review", rvGood:"Good", rvBad:"Bad", rvOther:"Other", rvNotePh:"Any comment", matCat:"Category", resSize:"Size", matCatName:"Category name", matCatNew:"New resource category", matCatEdit:"Edit category", matCatNone:"No category", matCatAsk:"Would you like to add it inside this category, or add it normally?", matAddAsk:"Would you like to add a card, or an item?", matAddCard:"A card (a category inside)", matAddItem:"An item", matCatInside:"Inside {n}", matCatNormal:"Add it normally", matCatDeleteQ:"Delete this category? {n} items stay in the list without a category.", noPay:"No payment", fuDays:"After {n} days", fuPick:"Pick a date", cashDef:"Default cash per category", placeClinic:"Clinic", placeHome:"Home visit", setFees:"Fees", waterTitle:"Water", waterSub:"{n} kg = 1 L per 12 hours", waterBirds:"Birds", waterPerBird:"W (kg)", waterNeed:"Type the count and the weight.", waterTotal:"Total weight {v}", waterRule:"{n} kg of live weight = 1 litre every 12 hours.", water12:"{l} L / 12 h", water24:"{l} L / 24 h", waterRuleLbl:"Water: kg per litre",
+    dPhoto:"Photo", noPhoto:"No photo", dDose:"Dose", dDoseHint:"e.g. 2 ml, twice a day", doseAdd:"Add a dose", doseAmount:"Amount", doseAmountUnit:"Amount unit", doseUml:"ml", doseUcc:"cc", doseUins:"mark", doseInsEq:"1 mark =", doseInsTip:"Mark conversion", dosePer:"per", doseWeight:"Weight", doseWeightUnit:"Weight unit", doseUkg:"kg", doseUg:"gram", doseUL:"L", dUsage:"Usage", drugFormType:"Type", formAny:"Not set", formLiquid:"Liquid", formSolid:"Tablets", formPowder:"Powder", powderAsk:"Pure or mixed?", powderPure:"Pure", powderMixed:"Mixed", contentLabel:"What it contains", contentAdd:"Add another", contentPh:"Content", takenAsk:"Is the jar or bottle full?", takenFull:"Full", takenFrom:"Taken from it", takenLeft:"How much is left (cc)", takenHint:"Type what is actually left.", restockAdd:"Add this pack to the stock", restockNow:"On hand now", restockHint:"Adding the same drug again tops up what is already there instead of replacing it.", restockDone:"Stock topped up", cropTitle:"Adjust photo", cropHint:"Drag to move it. Pinch or use the slider to zoom.", cropUse:"Use photo", cropZoom:"Zoom", contAsk:"Container", ingLabel:"Ingredients", ingPh:"Ingredient", tabMats:"Resources", factorLbl:"Factor", photoHint:"Best photo: 800 × 800 square on a white background.", xfTitle:"More fields", noteOn:"Show in notes", noteDone:"Mark as done", newCategory:"New category", resType:"Type", resTypeNewPh:"New type, e.g. Bucket", resQtyPack:"By pack", resQtyBag:"By bag", resQtyOwn:"Type the number myself", resQtyHintPack:"Counted in packs.", resQtyHintBag:"Counted in bags.", statusAutoHint:"Follows the stock: none left is Shortage, one or less is Low stock.", qtyWholePack:"Whole pack", qtyTypeOwn:"Type the number myself", qtyPackHint:"Filled from the pack size.", qtyPackNoSize:"Set tablets per strip and strips per box first.", catsHead:"Categories", itemStraight:"An item straight away", noteStatAll:"Total", noteStatUnread:"Unread", noteStatRead:"Read", noteClear:"Remove from the list", notesTitle:"Notes", notesEmpty:"Nothing to buy right now.", noteDur:"How long", ndForever:"Forever", ndDay:"A day", ndWeek:"A week", ndMonth:"A month", ndDate:"Pick a date", xfEdit:"Edit", xfDone:"Done", xfAdd:"Add field", xfName:"Field name", xfText:"Text", xfNum:"Number", xfLong:"Long text", xfEmpty:"No extra fields yet.", reviewLbl:"Review", rvGood:"Good", rvBad:"Bad", rvOther:"Other", rvNotePh:"Any comment", matCat:"Category", resSize:"Size", matCatName:"Category name", matCatNew:"New resource category", matCatEdit:"Edit category", matCatNone:"No category", matCatAsk:"Would you like to add it inside this category, or add it normally?", matAddAsk:"Would you like to add a card, or an item?", matAddCard:"A card (a category inside)", matAddItem:"An item", matCatInside:"Inside {n}", matCatNormal:"Add it normally", matCatDeleteQ:"Delete this category? {n} items stay in the list without a category.", noPay:"No payment", fuDays:"After {n} days", fuPick:"Pick a date", cashDef:"Default cash per category", placeClinic:"Clinic", placeHome:"Home visit", setFees:"Fees", waterTitle:"Water", waterSub:"{n} kg = 1 L per 12 hours", waterBirds:"Birds", waterPerBird:"W (kg)", waterNeed:"Type the count and the weight.", waterTotal:"Total weight {v}", waterRule:"{n} kg of live weight = 1 litre every 12 hours.", water12:"{l} L / 12 h", water24:"{l} L / 24 h", waterRuleLbl:"Water: kg per litre",
  d2Unverified:"UNVERIFIED - not for clinical use", d2UnverifiedSub:"The inputs, units and dosing interval here still need Mohamed to confirm them.",
  d2Title:"Concentration % dose", d2Sub:"Dose = (count \u00d7 weight \u00f7 concentration) \u00d7 10", d2Conc:"Concentration %", d2Wt:"W (kg)", d2Dose:"Count", d2Freq:"Given every", d2Every24:"24 h", d2Every12:"12 h", d2Need:"Type the concentration and the weight. A blank count counts as 1.", d2Eq1:"Dose (ml) = (count \u00d7 weight kg \u00f7 concentration %) \u00d7 10", d2Eq2:"Blank count = 1 \u00b7 weight in g is converted to kg",
  spaceTitle:"Space", spaceSub:"{s} chicks/m\u00b2 summer, {w} winter", spaceChicks:"Chicks", spaceSummer:"Summer {v} m\u00b2", spaceWinter:"Winter {v} m\u00b2", spaceBetween:"between {a} and {b} m\u00b2", spaceNeed:"Type the number of chicks.", spaceRuleS:"Space: chicks per m\u00b2 (summer)",
@@ -2834,7 +2848,7 @@ var I18N={
     ordTitle:"ترتيب", ordHint:"حرك العنصر فوق أو تحت، وكل شاشة بتحفظ ترتيبها لوحدها.", orderTitle:"ترتيب الأنواع", orderHint:"حرّك النوع فوق أو تحت. الترتيب ده بيتستخدم في كل البرنامج.",
     catName:"اسم القسم", newCat:"قسم جديد", editCat:"تعديل القسم", addCategory:"+ إضافة قسم",
     confirmDeleteCat:"تحذف القسم؟ الأدوية اللي فيه هتتحول لبدون نوع.",
-    dPhoto:"صورة", noPhoto:"مفيش صورة", dDose:"الجرعة", dDoseHint:"مثال: ٢ سم مرتين في اليوم", doseAdd:"إضافة جرعة", doseAmount:"الكمية", doseAmountUnit:"وحدة الكمية", doseUml:"مل", doseUcc:"سي سي", doseUins:"شرطة", doseInsEq:"شرطة =", doseInsTip:"تحويل الشرطة", dosePer:"لكل", doseWeight:"الوزن", doseWeightUnit:"وحدة الوزن", doseUkg:"كجم", doseUg:"جرام", dUsage:"طريقة الاستخدام", drugFormType:"النوع", formAny:"مش محدد", formLiquid:"سائل", formSolid:"أقراص", formPowder:"بودرة", powderAsk:"صافي ولا مخلوط؟", powderPure:"صافي", powderMixed:"مخلوط", contentLabel:"المحتوى", contentAdd:"ضيف محتوى تاني", contentPh:"المحتوى", takenAsk:"العبوة مليانة؟", takenFull:"مليانة", takenFrom:"اتاخد منها", takenLeft:"فاضل كام (سي سي)", takenHint:"اكتب اللي فاضل فعلاً.", restockAdd:"ضيف العبوة دي على المخزون", restockNow:"المتاح دلوقتي", restockHint:"لو ضفت نفس الدوا تاني بيتزود على اللي موجود، مش بيستبدله.", restockDone:"تم زيادة المخزون", cropTitle:"تظبيط الصورة", cropHint:"اسحب لتحريكها. اقرّب بإصبعين أو بالشريط.", cropUse:"استخدم الصورة", cropZoom:"تكبير", contAsk:"العبوة", ingLabel:"المكونات", ingPh:"مكون", tabMats:"الموارد", factorLbl:"الفاكتور", photoHint:"أفضل صورة: ٨٠٠ × ٨٠٠ مربع وخلفية بيضا.", xfTitle:"حقول إضافية", noteOn:"اظهرها في النوتس", noteDone:"تم", newCategory:"كاتيجوري جديدة", resType:"النوع", resTypeNewPh:"نوع جديد، مثال: دلو", resQtyPack:"بالحزمة", resQtyBag:"بالكيس", resQtyOwn:"أكتب الرقم بنفسي", resQtyHintPack:"محسوبة بالحزمة.", resQtyHintBag:"محسوبة بالكيس.", statusAutoHint:"بيتبع المخزون: خلص = ناقص، واحد أو أقل = كمية قليلة.", qtyWholePack:"حزمة كاملة", qtyTypeOwn:"أكتب الرقم بنفسي", qtyPackHint:"بيتعبى من مقاس الحزمة.", qtyPackNoSize:"حدد عدد الأقراص في الشريط والشرائط في العلبة الأول.", catsHead:"كاتيجوري", itemStraight:"حاجة على طول", noteStatAll:"الإجمالي", noteStatUnread:"غير مقروء", noteStatRead:"مقروء", noteClear:"شيلها من الليستة", notesTitle:"النوتس", notesEmpty:"مفيش حاجة عايز تشتريها دلوقتي.", noteDur:"المدة", ndForever:"دايم", ndDay:"يوم", ndWeek:"أسبوع", ndMonth:"شهر", ndDate:"تاريخ محدد", xfEdit:"تعديل", xfDone:"خلصت", xfAdd:"ضيف حقل", xfName:"اسم الحقل", xfText:"نص", xfNum:"رقم", xfLong:"نص طويل", xfEmpty:"مفيش حقول إضافية لسه.", reviewLbl:"الريفيو", rvGood:"كويس", rvBad:"وحش", rvOther:"حاجة تانية", rvNotePh:"أي كومنت", matCat:"الكاتيجوري", resSize:"المقاس", matCatName:"اسم الكاتيجوري", matCatNew:"كاتيجوري موارد جديدة", matCatEdit:"تعديل الكاتيجوري", matCatNone:"من غير كاتيجوري", matCatAsk:"تحب تضيفه جوه الكاتيجوري دي ولا تضيفه عادي؟", matAddAsk:"تحب تضيف كارد ولا صنف؟", matAddCard:"كارد (كاتيجوري جواه)", matAddItem:"صنف", matCatInside:"جوه {n}", matCatNormal:"ضيفه عادي", matCatDeleteQ:"أمسح الكاتيجوري دي؟ {n} عنصر هيفضلوا في القايمة من غير كاتيجوري.", noPay:"مفيش مبلغ اتدفع", fuDays:"بعد {n} أيام", fuPick:"تاريخ أحدده", cashDef:"الكاش الافتراضي لكل كاتيجوري", placeClinic:"العيادة", placeHome:"زيارة منزلية", setFees:"الأسعار", waterTitle:"المياه", waterSub:"{n} كيلو = 1 لتر كل 12 ساعة", waterBirds:"الطيور", waterPerBird:"W (كجم)", waterNeed:"اكتب العدد والوزن.", waterTotal:"إجمالي الوزن {v}", waterRule:"كل {n} كيلو لحم = 1 لتر كل 12 ساعة.", water12:"{l} لتر / 12 ساعة", water24:"{l} لتر / 24 ساعة", waterRuleLbl:"المياه: كيلو لكل لتر",
+    dPhoto:"صورة", noPhoto:"مفيش صورة", dDose:"الجرعة", dDoseHint:"مثال: ٢ سم مرتين في اليوم", doseAdd:"إضافة جرعة", doseAmount:"الكمية", doseAmountUnit:"وحدة الكمية", doseUml:"مل", doseUcc:"سي سي", doseUins:"شرطة", doseInsEq:"شرطة =", doseInsTip:"تحويل الشرطة", dosePer:"لكل", doseWeight:"الوزن", doseWeightUnit:"وحدة الوزن", doseUkg:"كجم", doseUg:"جرام", doseUL:"لتر", dUsage:"طريقة الاستخدام", drugFormType:"النوع", formAny:"مش محدد", formLiquid:"سائل", formSolid:"أقراص", formPowder:"بودرة", powderAsk:"صافي ولا مخلوط؟", powderPure:"صافي", powderMixed:"مخلوط", contentLabel:"المحتوى", contentAdd:"ضيف محتوى تاني", contentPh:"المحتوى", takenAsk:"العبوة مليانة؟", takenFull:"مليانة", takenFrom:"اتاخد منها", takenLeft:"فاضل كام (سي سي)", takenHint:"اكتب اللي فاضل فعلاً.", restockAdd:"ضيف العبوة دي على المخزون", restockNow:"المتاح دلوقتي", restockHint:"لو ضفت نفس الدوا تاني بيتزود على اللي موجود، مش بيستبدله.", restockDone:"تم زيادة المخزون", cropTitle:"تظبيط الصورة", cropHint:"اسحب لتحريكها. اقرّب بإصبعين أو بالشريط.", cropUse:"استخدم الصورة", cropZoom:"تكبير", contAsk:"العبوة", ingLabel:"المكونات", ingPh:"مكون", tabMats:"الموارد", factorLbl:"الفاكتور", photoHint:"أفضل صورة: ٨٠٠ × ٨٠٠ مربع وخلفية بيضا.", xfTitle:"حقول إضافية", noteOn:"اظهرها في النوتس", noteDone:"تم", newCategory:"كاتيجوري جديدة", resType:"النوع", resTypeNewPh:"نوع جديد، مثال: دلو", resQtyPack:"بالحزمة", resQtyBag:"بالكيس", resQtyOwn:"أكتب الرقم بنفسي", resQtyHintPack:"محسوبة بالحزمة.", resQtyHintBag:"محسوبة بالكيس.", statusAutoHint:"بيتبع المخزون: خلص = ناقص، واحد أو أقل = كمية قليلة.", qtyWholePack:"حزمة كاملة", qtyTypeOwn:"أكتب الرقم بنفسي", qtyPackHint:"بيتعبى من مقاس الحزمة.", qtyPackNoSize:"حدد عدد الأقراص في الشريط والشرائط في العلبة الأول.", catsHead:"كاتيجوري", itemStraight:"حاجة على طول", noteStatAll:"الإجمالي", noteStatUnread:"غير مقروء", noteStatRead:"مقروء", noteClear:"شيلها من الليستة", notesTitle:"النوتس", notesEmpty:"مفيش حاجة عايز تشتريها دلوقتي.", noteDur:"المدة", ndForever:"دايم", ndDay:"يوم", ndWeek:"أسبوع", ndMonth:"شهر", ndDate:"تاريخ محدد", xfEdit:"تعديل", xfDone:"خلصت", xfAdd:"ضيف حقل", xfName:"اسم الحقل", xfText:"نص", xfNum:"رقم", xfLong:"نص طويل", xfEmpty:"مفيش حقول إضافية لسه.", reviewLbl:"الريفيو", rvGood:"كويس", rvBad:"وحش", rvOther:"حاجة تانية", rvNotePh:"أي كومنت", matCat:"الكاتيجوري", resSize:"المقاس", matCatName:"اسم الكاتيجوري", matCatNew:"كاتيجوري موارد جديدة", matCatEdit:"تعديل الكاتيجوري", matCatNone:"من غير كاتيجوري", matCatAsk:"تحب تضيفه جوه الكاتيجوري دي ولا تضيفه عادي؟", matAddAsk:"تحب تضيف كارد ولا صنف؟", matAddCard:"كارد (كاتيجوري جواه)", matAddItem:"صنف", matCatInside:"جوه {n}", matCatNormal:"ضيفه عادي", matCatDeleteQ:"أمسح الكاتيجوري دي؟ {n} عنصر هيفضلوا في القايمة من غير كاتيجوري.", noPay:"مفيش مبلغ اتدفع", fuDays:"بعد {n} أيام", fuPick:"تاريخ أحدده", cashDef:"الكاش الافتراضي لكل كاتيجوري", placeClinic:"العيادة", placeHome:"زيارة منزلية", setFees:"الأسعار", waterTitle:"المياه", waterSub:"{n} كيلو = 1 لتر كل 12 ساعة", waterBirds:"الطيور", waterPerBird:"W (كجم)", waterNeed:"اكتب العدد والوزن.", waterTotal:"إجمالي الوزن {v}", waterRule:"كل {n} كيلو لحم = 1 لتر كل 12 ساعة.", water12:"{l} لتر / 12 ساعة", water24:"{l} لتر / 24 ساعة", waterRuleLbl:"المياه: كيلو لكل لتر",
  d2Unverified:"غير متحقق — مش للاستخدام العلاجي", d2UnverifiedSub:"المدخلات والوحدات والفاصل الزمني هنا لسه محتاجين تأكيد من محمد.",
  d2Title:"حاسبة التركيز %", d2Sub:"الجرعة = (العدد × الوزن ÷ التركيز) × 10", d2Conc:"التركيز %", d2Wt:"W (كجم)", d2Dose:"العدد", d2Freq:"كل", d2Every24:"24 ساعة", d2Every12:"12 ساعة", d2Need:"اكتب التركيز والوزن. العدد فاضي = 1.", d2Eq1:"الجرعة (مل) = (العدد × الوزن كجم ÷ التركيز %) × 10", d2Eq2:"العدد فاضي = 1 · الوزن بالجرام يتحوّل لكجم",
  spaceTitle:"المساحة", spaceSub:"{s} فرخ/م² صيف، {w} شتاء", spaceChicks:"عدد الفراخ", spaceSummer:"صيف {v} م²", spaceWinter:"شتاء {v} م²", spaceBetween:"بين {a} و {b} م²", spaceNeed:"اكتب عدد الفراخ.", spaceRuleS:"المساحة: فرخ لكل م² (صيف)",
@@ -3062,18 +3076,18 @@ function doseParse(x){
   if(typeof x==="object"){
     if(x.a!==undefined||x.au!==undefined||x.b!==undefined||x.bu!==undefined){
       o.a=String(x.a||"").trim(); var auv=String(x.au||""); if(auv==="mark") auv="ins"; o.au=(auv==="cc"||auv==="ins")?auv:"ml";
-      o.b=String(x.b||"").trim(); o.bu=(String(x.bu||"")==="g"?"g":"kg");
+      o.b=String(x.b||"").trim(); var buv=String(x.bu||""); o.bu=(buv==="g"?"g":(buv==="L"?"L":"kg"));
       return o;
     }
     return doseParse(String(x.d||x.dose||""));
   }
   var str=String(x||"").trim(); if(!str) return o;
-  var m=str.match(/([0-9\u0660-\u0669]+(?:[.,][0-9\u0660-\u0669]+)?)\s*(\u0633\u0631\u0646\u062c\u0629 \u0623\u0646\u0633\u0648\u0644\u064a\u0646|\u0634\u0631\u0637\u0629|\u0645\u0644|\u0633\u0645|\u0633\u064a \u0633\u064a|cc|ml)?\s*(?:\u0644\u0643\u0644|\/|per)?\s*([0-9\u0660-\u0669]+(?:[.,][0-9\u0660-\u0669]+)?)?\s*(\u0643\u062c\u0645|\u0643\u062c|\u0643\u064a\u0644\u0648|\u062c\u0631\u0627\u0645|\u062c\u0645|kg|g)?/i);
+  var m=str.match(/([0-9\u0660-\u0669]+(?:[.,][0-9\u0660-\u0669]+)?)\s*(\u0633\u0631\u0646\u062c\u0629 \u0623\u0646\u0633\u0648\u0644\u064a\u0646|\u0634\u0631\u0637\u0629|\u0645\u0644|\u0633\u0645|\u0633\u064a \u0633\u064a|cc|ml)?\s*(?:\u0644\u0643\u0644|\/|per)?\s*([0-9\u0660-\u0669]+(?:[.,][0-9\u0660-\u0669]+)?)?\s*(\u0643\u062c\u0645|\u0643\u062c|\u0643\u064a\u0644\u0648|\u062c\u0631\u0627\u0645|\u062c\u0645|kg|g|ltr|\u0644\u062a\u0631|L)?/i);
   if(m){
     o.a=toAsciiDigits(m[1]||"");
     o.au=/\u0634\u0631\u0637|\u0633\u0631\u0646\u062c/.test(m[2]||"")?"ins":(/cc|\u0633\u0645|\u0633\u064a/i.test(m[2]||"")?"cc":"ml");
     o.b=toAsciiDigits(m[3]||"");
-    o.bu=(/^(\u062c\u0631\u0627\u0645|\u062c\u0645|g)$/i.test(String(m[4]||"").trim()))?"g":"kg";
+    o.bu=(/^(\u062c\u0631\u0627\u0645|\u062c\u0645|g)$/i.test(String(m[4]||"").trim()))?"g":((/^(ltr|\u0644\u062a\u0631|l)$/i.test(String(m[4]||"").trim()))?"L":"kg");
   }
   return o;
 }
@@ -3081,7 +3095,7 @@ function doseRowText(r){
   var o=doseParse(r);
   if(!o.a&&!o.b) return "";
   var au=(o.au==="ins")?t("doseUins"):((o.au==="cc")?t("doseUcc"):t("doseUml"));
-  var bu=(o.bu==="g")?t("doseUg"):t("doseUkg");
+  var bu=(o.bu==="g")?t("doseUg"):((o.bu==="L")?t("doseUL"):t("doseUkg"));
   var out=o.a?(o.a+" "+au):"";
   if(o.b) out+=(out?" ":"")+t("dosePer")+" "+o.b+" "+bu;
   return out;
@@ -3094,7 +3108,7 @@ function doseRowHtml(r){
     +'<button type="button" class="dosei" data-doseinfo'+(o.au==="ins"?"":" hidden")+' aria-label="'+esc(t("doseInsTip"))+'">i</button>'
     +'<span class="doseper">'+esc(t("dosePer"))+'</span>'
     +'<input type="text" class="doseb" inputmode="decimal" data-num="dec" value="'+esc(o.b)+'" placeholder="0" autocomplete="off" aria-label="'+esc(t("doseWeight"))+'">'
-    +'<select class="dosebu" aria-label="'+esc(t("doseWeightUnit"))+'"><option value="kg"'+(o.bu==="kg"?" selected":"")+'>'+esc(t("doseUkg"))+'</option><option value="g"'+(o.bu==="g"?" selected":"")+'>'+esc(t("doseUg"))+'</option></select>'
+    +'<select class="dosebu" aria-label="'+esc(t("doseWeightUnit"))+'"><option value="kg"'+(o.bu==="kg"?" selected":"")+'>'+esc(t("doseUkg"))+'</option><option value="g"'+(o.bu==="g"?" selected":"")+'>'+esc(t("doseUg"))+'</option><option value="L"'+(o.bu==="L"?" selected":"")+'>'+esc(t("doseUL"))+'</option></select>'
     +'<button type="button" class="dosex" data-dosedel aria-label="'+esc(t("del"))+'">&times;</button></div>';
 }
 function doseRowsHtml(d){
@@ -4033,7 +4047,7 @@ function paintWarn(){
    is taken first, in its own storage key, so every repair can be undone.
    ===================================================================== */
 var SNAP_KEY="clinic.v1.snapshots";
-var SW_CACHE_NAME="clinic-v349";
+var SW_CACHE_NAME="clinic-v355";
 var REP_FIXED=[], REP_PENDING=[], REP_SCANNED=false, REP_ATTN=false;
 
 function autoCheckOn(){ return !(state&&state.settings&&state.settings.autoCheck===false); }
@@ -4965,7 +4979,8 @@ function syncUnitsPerVis(){
   var baseCc=(leftNow>0)?leftNow:cc;
   if(baseCc>0&&us>0){
     var n=Math.floor(baseCc/us);
-    if(!window.__unitsPerManual&&nEl) nEl.value=(n>0?String(n):"");
+    if(nEl) nEl.value=(n>0?String(n):"");
+    var nv=document.getElementById("d_unitsPerView"); if(nv) nv.textContent=(n>0?String(n):"\u2014");
     if(hint) hint.textContent=t("unitsPerCalcHint",{cc:String(baseCc),u:String(us),n:String(Math.max(0,n))});
     var qEl0=document.getElementById("d_qty");
     if(qEl0&&leftNow>0&&!qEl0.readOnly){ qEl0.value=String(Math.max(0,n)); }
@@ -6483,6 +6498,24 @@ function putStock(rec,bx){
     rec.lots=ls; rec.qty=lotsTotal(rec);
   } else { rec.qty=Math.round((toNum(rec.qty)+add)*100)/100; }
 }
+function stockParties(it){
+  var out=[], seen={};
+  function add(rec,tag){ if(!rec) return; var k=tag+String(rec.id||""); if(seen[k]) return; seen[k]=1; out.push(rec); }
+  if(!it) return out;
+  add(it,"s");
+  var dg=linkedDrug(it); if(dg) add(dg,"d");
+  if(it.resId){ var rs=resById(it.resId); if(rs) add(rs,"r"); }
+  return out;
+}
+function stockMove(it,base,sign){
+  var parts=stockParties(it), amt=Math.abs(toNum(base));
+  if(!parts.length||!(amt>0)) return 0;
+  for(var i=0;i<parts.length;i++){
+    if(sign<0) takeStock(parts[i],amt); else putStock(parts[i],amt);
+    try{ syncDrugStatus(parts[i]); }catch(eS){}
+  }
+  return amt;
+}
 function lotsBoxInner(rec){
   var ls=lotsSorted(rec), out='';
   if(ls.length){
@@ -7658,18 +7691,13 @@ function commitSale(doPrint,skipConfirm){
   if(!b.lines.length){ toast(t("billEmpty")); return; }
   askOwner(b,function(owner){
     if(!skipConfirm && !confirm(t(doPrint?"confirmCloseSalePrint":"confirmCloseSale"))) return;
+    if(b.committed){ return; }
+    b.committed=true;
     var lines=billLinesOf(b), sub=billSubtotal(b), disc=billDiscount(b), total=billTotal(b);
     var html=receiptHtml(lines,total,stampDate(),{owner:owner,subtotal:sub,discount:disc,discKind:b.disc.kind,discValue:toNum(b.disc.value)});
     for(var i=0;i<b.lines.length;i++){
       var it=saleById(b.lines[i].itemId);
-      if(it){
-        var bx0=lineBoxes(b.lines[i]);
-        takeStock(it,bx0); syncDrugStatus(it);
-        var dg0=linkedDrug(it);
-        if(dg0){ takeStock(dg0,bx0); syncDrugStatus(dg0); }
-        var rs0=it.resId?resById(it.resId):null;
-        if(rs0){ takeStock(rs0,bx0); if(!rs0.lots||!rs0.lots.length) rs0.qty=toNum(rs0.qty); }
-      }
+      if(it) stockMove(it,lineBoxes(b.lines[i]),-1);
     }
     var _sp2=patientByName(owner);
     var _spid=String(b.patientId||"")||(_sp2?String(_sp2.id):"");
@@ -7707,6 +7735,7 @@ function openBillName(){
 function openReturnSheet(ix){
   var g=state.log[ix];
   if(!g) return;
+  g.returnedLines=g.returnedLines||[];
   var done={}; (g.returnedLines||[]).forEach(function(i){ done[i]=1; });
   var rows=g.lines.map(function(l,i){
     var u=toNum(l.units)||1, unitMode=(l.mode==="unit"), q=toNum(l.qty);
@@ -7722,16 +7751,20 @@ function openReturnSheet(ix){
     if(!sel.length){ toast(t("nothingToReturn")); return; }
     if(!confirm(t("confirmReturn"))) return;
     for(var k=0;k<sel.length;k++){
-      var line=g.lines[sel[k]];
+      var li2=sel[k];
+      if(g.returnedLines.indexOf(li2)>=0) continue;
+      var line=g.lines[li2];
       var it=saleById(line.itemId);
-      if(!it){ for(var z=0;z<state.sales.length;z++){ if(String(state.sales[z].name||"")===String(line.name||"")){ it=state.sales[z]; break; } } }
-      if(it){
-        var bx=lineBoxes(line);
-        putStock(it,bx); syncDrugStatus(it);
-        var dg1=it.drugId?drugById(it.drugId):null;
-        if(dg1){ putStock(dg1,bx); syncDrugStatus(dg1); }
+      if(!it){
+        var c2=String(line.code||"").trim().toUpperCase();
+        for(var z=0;z<state.sales.length;z++){
+          var sz=state.sales[z];
+          if(c2&&String(sz.code||"").trim().toUpperCase()===c2){ it=sz; break; }
+          if(String(sz.name||"")===String(line.name||"")){ it=sz; }
+        }
       }
-      if(g.returnedLines.indexOf(sel[k])<0) g.returnedLines.push(sel[k]);
+      if(it) stockMove(it,lineBoxes(line),1);
+      g.returnedLines.push(li2);
     }
     g.returned = (g.returnedLines.length>=g.lines.length);
     save(); toast(t("saved"));
@@ -9947,13 +9980,64 @@ function cardMenuTarget(el){
 }
 I18N.en.phCamera="Camera"; I18N.en.phGallery="Gallery"; I18N.en.phFiles="Files";
 I18N.ar.phCamera="\u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627"; I18N.ar.phGallery="\u0627\u0644\u0645\u0639\u0631\u0636"; I18N.ar.phFiles="\u0627\u0644\u0645\u0644\u0641\u0627\u062a";
+function photoInputSet(base){
+  if(!base) return null;
+  if(base.__phSet) return base.__phSet;
+  function mk(kind,accept,capture){
+    var el=document.createElement("input");
+    el.type="file"; el.hidden=true; el.setAttribute("data-photokind",kind);
+    if(accept) el.setAttribute("accept",accept);
+    if(capture) el.setAttribute("capture",capture);
+    el.addEventListener("change",function(){
+      var f=el.files&&el.files[0];
+      if(f){
+        var routed=false;
+        try{
+          var dt=new DataTransfer(); dt.items.add(f);
+          base.files=dt.files;
+          base.dispatchEvent(new Event("change",{bubbles:true}));
+          routed=true;
+        }catch(eR){}
+        if(!routed){
+          try{ if(capture) base.setAttribute("capture",capture); else base.removeAttribute("capture"); base.click(); }catch(eC){}
+        }
+      }
+      setTimeout(function(){ try{ el.value=""; }catch(eV){} },900);
+    });
+    if(base.parentNode) base.parentNode.insertBefore(el,base.nextSibling);
+    return el;
+  }
+  base.__phSet={
+    camera:mk("camera","image/*","environment"),
+    gallery:mk("gallery","image/*",null),
+    files:mk("files","",null)
+  };
+  return base.__phSet;
+}
+function closePhotoMenu(){ var o=document.getElementById("photoMenu"); if(o&&o.parentNode) o.parentNode.removeChild(o); }
+function photoMenuPanel(items){
+  closePhotoMenu();
+  if(!items||!items.length) return;
+  var o=document.createElement("div");
+  o.className="phmenu"; o.id="photoMenu";
+  o.innerHTML='<div class="phpanel" role="menu"><div class="phgrab"></div>'+items.map(function(it,i){
+    return '<button class="phrow" type="button" role="menuitem" data-phi="'+i+'">'+esc(it.t)+'</button>';
+  }).join("")+'</div>';
+  document.body.appendChild(o);
+  o.addEventListener("click",function(e){
+    var b=(e.target&&e.target.closest)?e.target.closest("[data-phi]"):null;
+    if(b){ var i=parseInt(b.getAttribute("data-phi"),10); closePhotoMenu(); var it=items[i]; if(it&&it.on) it.on(); return; }
+    if(e.target===o) closePhotoMenu();
+  });
+}
 function photoPickMenu(anchorEl,inp){
   if(!inp) return;
-  var done=function(){ setTimeout(function(){ try{ inp.removeAttribute("capture"); }catch(eC){} },1500); };
-  openInlineMenu(anchorEl,[
-    {t:t("phCamera"),on:function(){ inp.setAttribute("capture","environment"); inp.click(); done(); }},
-    {t:t("phGallery"),on:function(){ inp.removeAttribute("capture"); inp.click(); done(); }},
-    {t:t("phFiles"),on:function(){ inp.removeAttribute("capture"); inp.click(); done(); }}
+  var set=photoInputSet(inp);
+  if(!set) return;
+  photoMenuPanel([
+    {t:t("phCamera"),on:function(){ set.camera.click(); }},
+    {t:t("phGallery"),on:function(){ set.gallery.click(); }},
+    {t:t("phFiles"),on:function(){ set.files.click(); }}
   ]);
 }
 function closeCardMenu(){ var o=document.getElementById("cardMenu"); if(o&&o.parentNode) o.parentNode.removeChild(o); }
@@ -10730,7 +10814,7 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
-var APP_BUILD="2026-12-11 02:31 · v6r272";
+var APP_BUILD="2026-12-11 03:44 · v6r278";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
@@ -10787,6 +10871,7 @@ function openReset(){
   },true);
 }
 function closeSheet(){
+  try{ closePhotoMenu(); }catch(ePM){}
   ui.frames=[]; ui.cur=null; ui.setSec="";
   var shC=document.getElementById("sheet");
   if(shC&&shC.classList){ shC.classList.remove("mini"); shC.classList.remove("cfm"); }
@@ -12208,7 +12293,6 @@ function openDrugForm(d0,preset){
   window.__lotsRefresh=function(){ var b2=document.getElementById("lotsBox"); if(b2&&window.__lotsRec) b2.innerHTML=lotsBoxInner(window.__lotsRec); };
   var pv0=initialPriceVals(d); PV=pv0;
   window.__routes=Array.isArray(d.route)?d.route.map(String).filter(function(x){ return ROUTES.indexOf(x)>=0; }):[];
-  window.__unitsPerManual=false;
   window.__ccSizes=ccSizesOf(d);
   window.__ccBase=(toNum(d.cc)>0)?toNum(d.cc):(window.__ccSizes.length?window.__ccSizes[0]:0);
   var doseUnitInit=(DOSE_BASES.map(function(b){ return b[0]; }).indexOf(String(d.doseUnit||""))>=0)?String(d.doseUnit):doseBasisGuess(d.dose);
@@ -12302,17 +12386,17 @@ function openDrugForm(d0,preset){
       +'<div class="usline"><input id="d_unitSize" type="text" inputmode="decimal" data-num="dec" value="'+(toNum(d.unitSize)>0?toNum(d.unitSize):"")+'">'
       +'<span class="usrem" id="unitRem"></span></div>'
       +'<div class="authsub" id="unitsPerCalc" style="margin-top:6px">'+esc(t("unitsPerNeed"))+'</div>'
-      +'<div class="usline" style="margin-top:12px"><label for="d_unitsPer" class="uslbl">'+esc(t("unitsPerLbl"))+'</label>'
-      +'<input id="d_unitsPer" type="text" inputmode="numeric" data-num="int" value="'+(toNum(d.unitsPer)>0?toNum(d.unitsPer):"")+'">'
+      +'<div class="usline" style="margin-top:12px"><span class="uslbl">'+esc(t("unitsPerLbl"))+'</span>'
+      +'<input id="d_unitsPer" type="hidden" value="'+(toNum(d.unitsPer)>0?toNum(d.unitsPer):"")+'"><span class="usnum" id="d_unitsPerView">'+((toNum(d.unitsPer)>0)?String(toNum(d.unitsPer)):'\u2014')+'</span>'
       +'<span class="usrem" id="stockNow"></span></div>'
       +'<div class="authsub">'+esc(t("unitsPerFirst"))+'</div></div></div>'
-    +'<div class="pgrid" id="priceWrap">'+priceFieldsHtml(pv0,drugUnitOpts(d))+'</div>'
-    +'<div class="field"><label for="d_qty">'+esc(t("dQtyFull"))+'</label>'
-    +'<div class="segmini" id="qtyMode" style="display:flex;gap:8px;margin-bottom:8px">'
+    +'<div class="field qtyline"><label for="d_qty">'+esc(t("dQtyFull"))+'</label>'
+    +'<div class="segmini" id="qtyMode">'
     +'<button class="mbtn'+(((d.qtyMode||"own")==="pack")?" on":"")+'" type="button" data-qmode="pack">'+esc(t("qtyWholePack"))+'</button>'
     +'<button class="mbtn'+(((d.qtyMode||"own")==="own")?" on":"")+'" type="button" data-qmode="own">'+esc(t("qtyTypeOwn"))+'</button></div>'
-    +'<input id="d_qty" type="text" inputmode="numeric" data-num="int" value="'+esc(d.qty)+'"'+(((d.qtyMode||"own")==="pack")?' readonly':'')+'>'
-    +'<div class="authsub" id="qtyHint">'+esc(((d.qtyMode||"own")==="pack")?t("qtyPackHint"):"")+'</div></div>'
+    +'<input id="d_qty" type="text" inputmode="numeric" data-num="int" value="'+esc(d.qty)+'"'+(((d.qtyMode||"own")==="pack")?' readonly':'')+'></div>'
+    +'<div class="authsub" id="qtyHint"'+(((d.qtyMode||"own")==="pack")?'':' hidden')+'>'+esc(((d.qtyMode||"own")==="pack")?t("qtyPackHint"):"")+'</div>'
+    +'<div class="pgrid" id="priceWrap">'+priceFieldsHtml(pv0,drugUnitOpts(d))+'</div>'
     +'<input id="d_date" type="hidden" value="'+esc(String(d.date||todayISO()).slice(0,10))+'">'
     +'<div class="field"><label for="d_prod">'+esc(t("prodDate"))+'</label>'
     +'<input id="d_prod" type="date" value="'+esc((d0?drugProdDate(d0):"")||todayISO())+'"></div>'
@@ -13671,8 +13755,8 @@ function wire(){
       if(qm==="pack"){ var ps=toNum((document.getElementById("d_pers")||{}).value), pb=toNum((document.getElementById("d_perb")||{}).value);
         var pk=(ps>0&&pb>0)?ps*pb:0;
         if(qIn){ qIn.readOnly=true; if(pk>0) qIn.value=String(pk); }
-        if(hint) hint.textContent=(pk>0)?t("qtyPackHint"):t("qtyPackNoSize"); }
-      else { if(qIn) qIn.readOnly=false; if(hint) hint.textContent=""; }
+        if(hint){ hint.textContent=(pk>0)?t("qtyPackHint"):t("qtyPackNoSize"); hint.hidden=false; } }
+      else { if(qIn) qIn.readOnly=false; if(hint){ hint.textContent=""; hint.hidden=true; } }
       return; }
     if((c=closest("#d_noteOn"))!==null&&c){ var nw=document.getElementById("noteDurWrap"); if(nw) nw.hidden=!c.checked; return; }
     if((c=closest("#d_noteDur"))!==null&&c){ var du=document.getElementById("d_noteUntil"); if(du) du.hidden=(c.value!=="date"); return; }
@@ -13828,8 +13912,7 @@ function wire(){
     if(ev.target&&ev.target.id==="dq"){ ui.drugSearch=ev.target.value; renderView(); return; }
     if(ev.target&&(ev.target.id==="d_ccOther"||ev.target.id==="d_price"||ev.target.id==="d_cur")){ ccHintUpdate(); curChipSync(); return; }
     if(ev.target&&(ev.target.id==="d_price"||ev.target.id==="d_pstrip"||ev.target.id==="d_punit")){ pnumFit(ev.target); }
-    if(ev.target&&ev.target.id==="d_unitSize"){ try{ window.__unitsPerManual=false; syncUnitsPerVis(); syncPriceFields(); unitPriceVis(); }catch(eU2){} }
-    if(ev.target&&ev.target.id==="d_unitsPer"){ try{ window.__unitsPerManual=true; syncPriceFields(); unitPriceVis(); }catch(eU2){} }
+    if(ev.target&&ev.target.id==="d_unitSize"){ try{ syncUnitsPerVis(); syncPriceFields(); unitPriceVis(); }catch(eU2){} }
     if(ev.target&&ev.target.id==="d_left"){ try{ syncUnitsPerVis(); }catch(eU3){} }
     if(ev.target&&ev.target.id==="d_qty"){ var snE=document.getElementById("stockNow"); if(snE) snE.textContent=(String(ev.target.value||"").trim()!=="")?t("stockNow",{v:String(ev.target.value)}):""; }
     if(ev.target&&ev.target.classList&&(ev.target.classList.contains("softbox")||ev.target.classList.contains("grow"))){ autoGrow(ev.target); return; }
