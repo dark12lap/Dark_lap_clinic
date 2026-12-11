@@ -3608,6 +3608,26 @@ function byDateAsc(a,b){
 
 /* ============================ storage ============================ */
 var COLS_KEYS=["cardCols","drugCols","resCols","vacCols","protoCols","catCols","invCols","matCols","ratCols","totCols"];
+function safeNormalize(raw){
+  try{ return normalize(raw); }
+  catch(eN){
+    try{ window.__NORMERR=String((eN&&eN.message)||eN).slice(0,120); }catch(eL){}
+    var out=null;
+    try{ out=normalize({}); }catch(eN2){ out={patients:[],visits:[],reservations:[],drugs:[],vaccines:[],protocols:[],resources:[],materials:[],rations:[],categories:[],sales:[],bills:[],log:[],settings:{}}; }
+    var keep=["patients","visits","reservations","drugs","vaccines","protocols","resources","materials","rations","categories","sales","bills","log","mcodes","codeBook","resources"];
+    for(var i=0;i<keep.length;i++){
+      var k=keep[i];
+      if(raw&&Array.isArray(raw[k])) out[k]=raw[k];
+      else if(raw&&raw[k]&&typeof raw[k]==="object"&&!Array.isArray(raw[k])&&k!=="patients"&&k!=="visits") out[k]=raw[k];
+    }
+    try{
+      if(raw&&raw.settings&&typeof raw.settings==="object"){
+        for(var sk in raw.settings){ if(Object.prototype.hasOwnProperty.call(raw.settings,sk)) out.settings[sk]=raw.settings[sk]; }
+      }
+    }catch(eS){}
+    return out;
+  }
+}
 function normalize(raw){
   var out={patients:[],visits:[],reservations:[],drugs:[],vaccines:[],protocols:[],resources:[],factors:[],materials:[],rations:[],vacForms:["vial","ampoule"],matTypes:["bottle","drinker","feeder"],drugFields:[],noteDone:{},noteHide:{},categories:[],sales:[],bills:[],active:"",bill:[],log:[],codeBook:{d:{},v:{}},signOpts:{diarrhea:SIGN_DEF.slice()},labOpts:{tests:labDefClone()},settings:{lang:"en",theme:"auto",sort:"new"}};
   out.pm={photos:[],blobs:{}};
@@ -4135,9 +4155,13 @@ function idbGet(k,cb){
     }catch(e){ cb(null); }
   });
 }
-function idbPut(k,v){
+function idbPut(k,v,cb){
   idbWhenReady(function(){
-    try{ IDB_DB.transaction("kv","readwrite").objectStore("kv").put(v,k); }catch(e){}
+    try{
+      var tx=IDB_DB.transaction("kv","readwrite");
+      tx.objectStore("kv").put(v,k);
+      if(cb){ tx.oncomplete=function(){ cb(true); }; tx.onerror=function(){ cb(false); }; tx.onabort=function(){ cb(false); }; }
+    }catch(e){ if(cb) cb(false); }
   });
 }
 function storageIsOpaque(){
@@ -4159,7 +4183,7 @@ function load(){
     if(BOOT_RAW===null&&raw) BOOT_RAW=raw;
     if(!raw){ state=normalize(SEED); save(); return; }
     var parsed=JSON.parse(raw);
-    state=normalize(parsed);
+    state=safeNormalize(parsed);
     if(state.codesFixed||!parsed||!parsed.dis||parsed.dis.pdfCatalog!==1||parsed.dis.petCategories!==1||parsed.dis.allSpecies!==1||parsed.dis.necro!==1){ delete state.codesFixed; try{ save(); }catch(eCF){} }
     if(!toNum(state.lastSaved)) state.lastSaved=Date.now();
     lastPayload=JSON.stringify(state);
@@ -4171,7 +4195,7 @@ function load(){
     idbGet(KEY,function(v){
       if(v){
         try{
-          state=normalize(JSON.parse(v));
+          state=safeNormalize(JSON.parse(v));
           lastPayload=String(v);
           loadFailed=false; storageOK=true;
           if(!toNum(state.lastSaved)) state.lastSaved=Date.now();
@@ -4184,8 +4208,30 @@ function load(){
     });
   }
 }
+/* ---- boot: if IndexedDB holds a newer copy than local storage, take it ---- */
+function adoptIfNewer(){
+  try{
+    idbGet(KEY,function(v){
+      if(!v) return;
+      var cur=lastPayload||"";
+      if(String(v)===String(cur)) return;
+      var a=0,b=0;
+      try{ a=toNum(JSON.parse(v).lastSaved)||0; }catch(e){ a=0; }
+      try{ b=toNum(JSON.parse(cur).lastSaved)||0; }catch(e){ b=0; }
+      if(a>b||(a===b&&String(v).length>String(cur).length)){
+        try{
+          state=safeNormalize(JSON.parse(v));
+          lastPayload=String(v);
+          loadFailed=false;
+          try{ renderView(); }catch(eR){}
+          paintWarn();
+        }catch(e2){}
+      }
+    });
+  }catch(e){}
+}
 /* ---- the write path: local storage when it takes it, IndexedDB always ---- */
-var LS_FULL=false, LS_WHY="", STORE_H={ls:null,idb:null,at:0,size:0};
+var LS_FULL=false, LS_WHY="", SAVE_FAIL_SAID=false, STORE_H={ls:null,idb:null,at:0,size:0};
 function storeWrite(payload){
   var lsOk=false;
   if(!LS_FULL){
@@ -4197,9 +4243,19 @@ function storeWrite(payload){
       lsOk=false;
     }
   }
-  idbPut(KEY,payload);
+  var once=false;
+  var fin=function(ok){
+    if(once) return; once=true;
+    STORE_H.idb=!!ok;
+    if(!lsOk&&!ok){
+      storageOK=false;
+      try{ paintWarn(); }catch(eW){}
+      if(!SAVE_FAIL_SAID){ SAVE_FAIL_SAID=true; try{ toast(t("repStoreDead")); }catch(eT){} }
+    } else { storageOK=true; }
+  };
+  idbPut(KEY,payload,fin);
+  setTimeout(function(){ fin(false); },2500);
   STORE_H.ls=lsOk; STORE_H.size=payload?String(payload).length:0; STORE_H.at=Date.now();
-  storageOK=lsOk||IDB_READY;
   return lsOk;
 }
 function storeVerify(payload,cb){
@@ -4251,7 +4307,7 @@ function paintWarn(){
    is taken first, in its own storage key, so every repair can be undone.
    ===================================================================== */
 var SNAP_KEY="clinic.v1.snapshots";
-var SW_CACHE_NAME="clinic-v380";
+var SW_CACHE_NAME="clinic-v382";
 var REP_FIXED=[], REP_PENDING=[], REP_SCANNED=false, REP_ATTN=false;
 
 function autoCheckOn(){ return !(state&&state.settings&&state.settings.autoCheck===false); }
@@ -6466,12 +6522,25 @@ function fitSpeciesRow(){
 function swipePages(){ var ps=pinFirst("client",applyOrder("clients",visiblePatients())); var ppg=cliPerPage(); if(!ppg) return 0; return Math.max(1,Math.ceil(ps.length/ppg)); }
 function swipePage(dir){
   if(ui.view!=="patients") return;
-  var pages=swipePages(); if(pages<2) return;
+  /* the pager arrows are the single source of truth: if one is there and enabled, page with it */
+  try{
+    var pb=document.querySelector('#cliPager [data-pg="'+(dir>0?"next":"prev")+'"]');
+    if(pb&&!pb.disabled){ pb.click(); return; }
+  }catch(eS){}
+  var pages=0; try{ pages=swipePages(); }catch(eP){ pages=0; }
+  if(pages<2) return;
+
   var cur=Math.min(Math.max(0,ui.cliPg||0),pages-1), nxt;
   if(pages===2){ nxt=cur===0?1:0; }
   else { nxt=Math.min(pages-1,Math.max(0,cur+dir)); }
   if(nxt===cur) return;
   ui.cliPg=nxt; pgSlideNext=nxt>cur?1:-1; paint();
+}
+function swipeBlocked(t){
+  try{
+    if(!t||!t.closest) return false;
+    return !!t.closest(".topbar,.tabbar,#filters,.subbar,#sheet,.sheet,.modal,.cmenu,.smenu,.segmini,input,textarea,select,canvas,[data-noswipe]");
+  }catch(e){ return false; }
 }
 function bindListSwipe(list){
   if(!list||list.__swipeOn) return; list.__swipeOn=1;
@@ -6482,7 +6551,7 @@ function bindListSwipe(list){
     list.__swallowUntil=Date.now()+500;
     swipePage(dx<0?1:-1);
   }
-  list.addEventListener("touchstart",function(e){ var p=pt(e); sx=p.clientX; sy=p.clientY; st=Date.now(); act=true; },{passive:true});
+  list.addEventListener("touchstart",function(e){ if(swipeBlocked(e.target)){ act=false; return; } var p=pt(e); sx=p.clientX; sy=p.clientY; st=Date.now(); act=true; },{passive:true});
   list.addEventListener("touchmove",function(e){ if(!act) return; var p=pt(e); var dy=p.clientY-sy; if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(p.clientX-sx)) act=false; },{passive:true});
   list.addEventListener("touchend",function(e){ if(!act) return; act=false; var p=pt(e); fire(p.clientX-sx,p.clientY-sy,Date.now()-st); });
   list.addEventListener("touchcancel",function(){ act=false; });
@@ -6534,7 +6603,7 @@ function paint(){
     var sb=document.getElementById("sortBtn");
     if(sb) sb.textContent=t(ui.sort==="old"?"sortOld":"sortNew");
     try{ bindListSwipe(list); }catch(e){}
-    try{ var mEl=document.querySelector("main"); if(mEl&&!mEl.__swipeOn){ bindListSwipe(mEl); mEl.__swipeMain=1; } }catch(e){}
+    try{ if(!document.__swipeOn){ bindListSwipe(document); document.__swipeOn=1; } }catch(e){}
     try{ requestAnimationFrame(function(){ try{ applyPhonePaging(); }catch(e){} }); }catch(e){ applyPhonePaging(); }
     setTimeout(function(){ try{ applyPhonePaging(); }catch(e){} },90);
     return;
@@ -10487,11 +10556,8 @@ function routePhotoFile(inp,f){
 }
 function photoPickMenu(anchorEl,inp){
   if(!inp) return;
-  inlineChoices(anchorEl,[
-    {t:t("phCamera"),on:function(){ photoPickInput("camera",function(f){ routePhotoFile(inp,f); }); }},
-    {t:t("phGallery"),on:function(){ photoPickInput("gallery",function(f){ routePhotoFile(inp,f); }); }},
-    {t:t("phFiles"),on:function(){ photoPickInput("files",function(f){ routePhotoFile(inp,f); }); }}
-  ]);
+  /* straight to the Android photo picker: one input, accept exactly image/*, no capture */
+  photoPickInput("gallery",function(f){ routePhotoFile(inp,f); });
 }
 function closeCardMenu(){ var o=document.getElementById("cardMenu"); if(o&&o.parentNode) o.parentNode.removeChild(o); }
 function showCardMenu(items,x,y,back,del){
@@ -11267,7 +11333,7 @@ function ctOpen(k){
   try{ window.open(u,"_blank","noopener"); }catch(e){ try{ location.href=u; }catch(e2){} }
   return false;
 }
-var APP_BUILD="2026-12-11 05:02 · v6r303";
+var APP_BUILD="2026-12-11 13:52 · v6r305";
 function copyrightHtml(){
   return '<div class="copyblock" id="copyBlock">'
     +'<div class="copyname" dir="ltr">Mohamed Amer</div>'
@@ -11829,7 +11895,7 @@ function peExport(maxSide){
   oc.fillStyle="#fff"; oc.fillRect(0,0,ow,oh);
   oc.drawImage(full, Math.round(fx*k), Math.round(fy*k), ow, oh, 0, 0, ow, oh);
   var q=0.9, url=out.toDataURL("image/jpeg",q);
-  while(url.length>420000&&q>0.5){ q-=0.1; url=out.toDataURL("image/jpeg",q); }
+  while(url.length>240000&&q>0.5){ q-=0.1; url=out.toDataURL("image/jpeg",q); }
   return url;
 }
 function peBake(){
@@ -11940,7 +12006,7 @@ function loadDrugPhoto(file){
     var img=new Image();
     img.onload=function(){
       var data="";
-      try{ data=compressPhoto(img,1280,420000); }catch(e){ data=""; }
+      try{ data=compressPhoto(img,1000,240000); }catch(e){ data=""; }
       try{ URL.revokeObjectURL(url); }catch(e2){}
       if(!data){ toast(t("logoFailed")); return; }
       openCropSheet(data);
@@ -11954,7 +12020,7 @@ function loadDrugPhoto(file){
     var im2=new Image();
     im2.onload=function(){
       var d2="";
-      try{ d2=compressPhoto(im2,1280,420000); }catch(e4){ d2=""; }
+      try{ d2=compressPhoto(im2,1000,240000); }catch(e4){ d2=""; }
       if(!d2){ toast(t("logoFailed")); return; }
       openCropSheet(d2);
     };
@@ -12233,7 +12299,7 @@ function mcodeCamNoNote(){ toast(t("camNo")+" "+t("camHintFile")); }
 function mcodeBoxPhotoApply(img){
   if(!img) return;
   var data="";
-  try{ data=compressPhoto(img,1280,420000); }catch(e){ data=""; }
+  try{ data=compressPhoto(img,1000,240000); }catch(e){ data=""; }
   if(!data) return;
   drugPhotoTmp=data;
   try{ drugPhotoPreview(); }catch(e){}
@@ -13209,7 +13275,7 @@ function openDrugForm(d0,preset){
     var routesSel=(window.__routes||[]).map(String).filter(function(k){ return ROUTES.indexOf(k)>=0; });
     if(isNew){
       state.drugs.push({id:uid(),drug:drug,status:(toNum(qtyEl&&qtyEl.value)<=0?"Shortage":"Available"),price:priceRound(priceEl&&priceEl.value),qty:toNum(qtyEl&&qtyEl.value),
-        date:date,dose:dose,doseUnit:doseUnitSel,doses:dosesArr,markCc:(toNum((document.getElementById("d_markCc")||{}).value)>0?toNum((document.getElementById("d_markCc")||{}).value):0.1),route:routesSel,usage:usage,type:type,cat:cat,photo:drugPhotoTmp||"",code:code,mcode:mcode,cc:cc,ccSizes:ccList,group:"",uses:uses,unitOpts:uopt,unitsPer:toNum((document.getElementById("d_unitsPer")||{}).value),unitSize:toNum((document.getElementById("d_unitSize")||{}).value),
+        photo:String(drugPhotoTmp||""),date:date,dose:dose,doseUnit:doseUnitSel,doses:dosesArr,markCc:(toNum((document.getElementById("d_markCc")||{}).value)>0?toNum((document.getElementById("d_markCc")||{}).value):0.1),route:routesSel,usage:usage,type:type,cat:cat,photo:drugPhotoTmp||"",code:code,mcode:mcode,cc:cc,ccSizes:ccList,group:"",uses:uses,unitOpts:uopt,unitsPer:toNum((document.getElementById("d_unitsPer")||{}).value),unitSize:toNum((document.getElementById("d_unitSize")||{}).value),
         flag:stSel,cur:String((document.getElementById("d_cur")||{}).value||"EGP"),createdAt:Date.now(),form:formSel,injUnit:injUnit,injSize:injSizeV,injRes:injResV,cont:contSel,ingredients:ings,xf:xfVals,factor:facTxt,review:rvVal,reviewNote:rvNote,noteOn:noteOn,noteDur:noteDur,noteUntil:noteUntil,noteSavedAt:noteSavedAt,qtyMode:qtyMode,powderMix:pmix,contents:contents,taken:takenOn,left:(takenOn?leftVal:0),
         prod:prod,exp:exp,expCalc:expCalc,pstrip:priceRound(pstrip),punit:priceRound(punit),pu:pu,perStrip:perStrip,perBox:perBox});
     }else{
@@ -13218,7 +13284,7 @@ function openDrugForm(d0,preset){
       d0.cur=String((document.getElementById("d_cur")||{}).value||d0.cur||"EGP");
       d0.cc=cc; d0.ccSizes=ccList; d0.uses=uses; d0.code=code; d0.mcode=mcode; d0.form=formSel; d0.injUnit=injUnit; d0.injSize=injSizeV; d0.injRes=injResV; d0.powderMix=pmix; d0.contents=contents;
       d0.unitOpts=uopt; d0.drug=drug; d0.price=priceRound(priceEl&&priceEl.value); d0.qty=(d0.lots&&d0.lots.length)?lotsTotal(d0):toNum(qtyEl&&qtyEl.value); syncDrugStatus(d0);
-      d0.date=date; d0.dose=dose; d0.doseUnit=doseUnitSel; d0.doses=dosesArr; d0.markCc=(toNum((document.getElementById("d_markCc")||{}).value)>0?toNum((document.getElementById("d_markCc")||{}).value):0.1); d0.route=routesSel; d0.usage=usage; d0.type=type; d0.cat=cat; d0.photo=drugPhotoTmp||"";
+      d0.photo=String(drugPhotoTmp||""); d0.date=date; d0.dose=dose; d0.doseUnit=doseUnitSel; d0.doses=dosesArr; d0.markCc=(toNum((document.getElementById("d_markCc")||{}).value)>0?toNum((document.getElementById("d_markCc")||{}).value):0.1); d0.route=routesSel; d0.usage=usage; d0.type=type; d0.cat=cat; d0.photo=drugPhotoTmp||"";
       d0.taken=takenOn; d0.left=takenOn?leftVal:0; d0.cont=contSel; d0.ingredients=ings; d0.xf=xfVals; d0.factor=facTxt; d0.review=rvVal; d0.reviewNote=rvNote; d0.qtyMode=qtyMode; d0.noteOn=noteOn; d0.noteDur=noteDur; d0.noteUntil=noteUntil; d0.noteSavedAt=noteSavedAt;
     }
     state.codeBook.d[codeKey(drug)]=code;
@@ -19443,6 +19509,36 @@ ui.view=startView();
 try{ syncResSales(); }catch(e){}
 if(!isLocked()){ try{ renderView(); }catch(e){} }
 try{ if(window.__bsOff) __bsOff(); }catch(eBS){}
+setTimeout(function(){ try{ adoptIfNewer(); }catch(eAD){} },80);
+/* ---- Android hardware back: handled inside the app, never closes it by surprise ---- */
+(function(){
+  var guard=0;
+  function push(){ try{ history.pushState({clinic:1},""); guard=1; }catch(e){} }
+  function popTop(){
+    try{
+      if(document.getElementById("cardMenu")){ closeCardMenu(); return true; }
+      if(document.getElementById("ichoiceRow")){ closeInlineChoices(); return true; }
+      if(document.getElementById("rtPop")){ try{ __rtPopClose(); }catch(e1){} return true; }
+      if(document.getElementById("routeMenu")&&!document.getElementById("routeMenu").hidden){ document.getElementById("routeMenu").hidden=true; return true; }
+    }catch(e2){}
+    var sh=document.getElementById("sheet");
+    if(sh&&!sh.hidden){ try{ closeSheet(); return true; }catch(e3){} }
+    return false;
+  }
+  function atRoot(){
+    try{ if(ui.view!==startView()) return false; }catch(e){ return false; }
+    return true;
+  }
+  try{ history.replaceState({clinic:1},""); }catch(e0){}
+  push();
+  window.addEventListener("popstate",function(){
+    if(!guard) return;
+    if(popTop()){ push(); return; }
+    if(!atRoot()){ try{ go(startView()); }catch(e4){} push(); return; }
+    guard=0;
+    try{ history.back(); }catch(e5){}
+  });
+})();
 try{ if(!isLocked()&&notesUnread().length){ ui.view="backup"; renderView(); setTimeout(function(){ try{ var w=document.getElementById("notesSlot"); if(w) w.scrollIntoView({block:"center"}); }catch(e){} },120); } }catch(e){}
 })();
 
